@@ -234,7 +234,7 @@
    "phone": "269-927-6713"
   },
   {
-   "id": "aescrima",
+   "id": "ascrima",
    "name": "Amy Scrima",
    "title": "Faculty, Psychology",
    "dept": "Arts & Sciences Education",
@@ -245,7 +245,7 @@
    "phone": "269-927-8777"
   },
   {
-   "id": "ascrima",
+   "id": "aescrima",
    "name": "Amy Scrima",
    "title": "Faculty, Psychology",
    "dept": "Arts & Sciences Education",
@@ -3947,9 +3947,9 @@
    "dept": "Financial Services",
    "campus": "Benton Harbor Campus",
    "building": "Main Building",
-   "room": "",
+   "room": "B-202E",
    "email": "mwednig@lakemichigancollege.edu",
-   "phone": ""
+   "phone": "269-927-6759"
   },
   {
    "id": "mlowe",
@@ -5899,5 +5899,5 @@
    "phone": "269-927-8133"
   }
  ],
- "updated": "2026-12-07T20:44:30.450Z"
+ "updated": "2026-12-09T22:24:25.988Z"
 }
