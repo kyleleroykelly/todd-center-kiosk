@@ -2,20 +2,9 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "Todd Center",
   "dates": [
-    "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
   ],
-  "events": [
-    {
-      "date": "2026-12-08",
-      "start": "18:00",
-      "end": "21:00",
-      "title": "Project Management Accelerator",
-      "location": "TC-1413 (Classroom)",
-      "room": "TC-1413",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG14"
-    }
-  ],
-  "updated": "2026-12-08T10:47:54.107Z"
+  "events": [],
+  "updated": "2026-12-09T07:01:31.867Z"
 }
