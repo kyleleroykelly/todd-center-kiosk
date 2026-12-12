@@ -116,7 +116,7 @@
    "id": "abrandow",
    "name": "Alexandria Brandow",
    "title": "Advisor - Academic, Transfer & Career Pathways",
-   "dept": "Student Services",
+   "dept": "Advising",
    "campus": "Benton Harbor Campus",
    "building": "Main",
    "room": "C201K",
@@ -379,7 +379,7 @@
   {
    "id": "ajones",
    "name": "Ashley Jones",
-   "title": "Maintenance Technician I - PT",
+   "title": "Maintenance Technician I",
    "dept": "Facilities Management",
    "campus": "Benton Harbor Campus",
    "building": "Main Building",
@@ -5899,5 +5899,5 @@
    "phone": "269-927-8133"
   }
  ],
- "updated": "2026-12-11T00:03:06.267Z"
+ "updated": "2026-12-12T00:27:32.387Z"
 }
