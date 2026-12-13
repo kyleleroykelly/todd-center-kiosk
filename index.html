@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">   <!-- the kiosk has its own language choice; browsers shouldn't translate it -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Todd Center Directory</title>
 <meta name="color-scheme" content="only light">
@@ -482,11 +483,12 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
 </div>
 
 <script>
-/* Load data.js fresh every time, so an edit (or a new kiosk version) never runs with an old saved copy. */
+/* Load data.js and lang.js fresh every time, so an edit (or a new kiosk version) never runs
+   with an old saved copy. */
 document.write('<script src="data.js?_=' + Date.now() + '"><\/script>');
+document.write('<script src="lang.js?_=' + Date.now() + '"><\/script>');
 </script>
 <script src="lib/qrcode.js"></script>
-<script src="lang.js"></script>
 <script>
 if (typeof PLACES === "undefined" || typeof ROOMS === "undefined" || typeof DIRECTORY_FIX === "undefined"){
   document.body.innerHTML = '<div style="font:600 1.6rem/1.5 system-ui,sans-serif;padding:3rem;max-width:40ch">The kiosk could not read <b>data.js</b>. The most recent edit to that file has a typo. Undo it in GitHub (History, then revert) and the kiosk will recover.</div>';
@@ -1621,7 +1623,7 @@ function renderCalendar(){
 
 /* Auto-update: reload when index.html or data.js changes on the server */
 /* Kiosk version: update this and CHANGELOG.md with every release. */
-const KIOSK_VERSION = "2.18.0";
+const KIOSK_VERSION = "2.18.1";
 
 /* Look: THEME in data.js. "lmc" uses the LMC brand look of the program pages (theme-lmc.css).
    Adding ?theme=lmc or ?theme=classic to the kiosk's address overrides it, for previewing. */
