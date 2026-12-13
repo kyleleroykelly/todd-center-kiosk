@@ -29,7 +29,8 @@ Current version: see `CHANGELOG.md` (also shown in the kiosk footer).
 | File | What it is | Edit it? |
 |---|---|---|
 | `data.js` | Corrections to the directory, program tags, Todd Center rooms and directions, kiosk settings | Yes, this is the file you update |
-| `lang.js` | The kiosk's own wording (buttons, headings, messages), by language | Only to change wording or add a translation |
+| `lang.js` | The kiosk's own wording (buttons, headings, messages) in English and Spanish. Preview Spanish by adding `?lang=es` to the kiosk's address | Only to change wording or a translation |
+| `docs/kiosk-spanish-review.xlsx` | The Spanish review sheet: every phrase in English and Spanish, for reviewers' corrections | Reviewers fill it in |
 | `index.html` | The kiosk app (holds `KIOSK_VERSION`) | Only for design or feature changes |
 | `CHANGELOG.md` | Version history | Add an entry with every release |
 | `directory.json` | People and offices from the LMC website | No, updated nightly by the `Update directory` Action |

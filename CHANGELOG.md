@@ -8,6 +8,11 @@ Versions use MAJOR.MINOR.PATCH. The current version shows in the kiosk footer an
 
 When you release a change, update `KIOSK_VERSION`, add an entry here, and start the commit message with the version, for example `v2.0.1: fix room for Financial Aid`.
 
+## v2.18.0 (2026-12-13)
+- Spanish stage 2: draft Spanish for all of the kiosk's own wording in `lang.js` (not yet reviewed). Preview it by adding `?lang=es` to the kiosk's address; the board itself stays in English
+- In Spanish, the clock uses the same time style as the events ("10:30 a. m.")
+- `docs/kiosk-spanish-review.xlsx`: every phrase in English and Spanish, with columns for reviewers' corrections
+
 ## v2.17.2 (2026-12-13)
 - Preparing for Spanish (stage 1 of 6): all of the kiosk's own wording moved into `lang.js`, and dates and times follow the chosen language. Nothing looks different yet; every screen was checked against the previous version
 
