@@ -2,12 +2,12 @@
 
 Touch-screen directory and wayfinding kiosk for the Todd Center at Lake Michigan College, built for a Clevertouch display.
 
-This is Kyle Kelly's working copy. It shares history with the copy at [jmbenak71/todd-center-kiosk](https://github.com/jmbenak71/todd-center-kiosk), and merges in its changes from time to time.
+This is Kyle Kelly's working copy, forked from [jmbenak-lmc/todd-center-kiosk](https://github.com/jmbenak-lmc/todd-center-kiosk).
 
 | Site | Address | Built from |
 |---|---|---|
 | This copy | https://kyleleroykelly.github.io/todd-center-kiosk/ | `kyle_dev` branch of this repository (for testing) |
-| jmbenak71 copy | https://jmbenak71.github.io/todd-center-kiosk/ | `main` branch of jmbenak71/todd-center-kiosk |
+| Original | https://jmbenak-lmc.github.io/todd-center-kiosk/ | `main` branch of jmbenak-lmc/todd-center-kiosk |
 
 ## Branches
 
