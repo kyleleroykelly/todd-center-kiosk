@@ -1,0 +1,90 @@
+/* LMC brand theme: the look of the LMC program pages (jmbenak71.github.io/lmc-programs)
+   applied to the whole kiosk. Turned on by THEME = "lmc" in data.js, or by adding
+   ?theme=lmc to the kiosk's address to preview it.
+   Open Sans comes from Google Fonts like on the program pages; if it can't load, Arial is used. */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap");
+
+:root{
+  --bg:#F1F2F2; --panel:#FFFFFF; --ink:#000104; --muted:#5F6369;
+  --plate:#00437B; --plate-ink:#FFFFFF; --red:#DE1C24; --red-ink:#FFFFFF;
+  --line:#C7C9C8; --key:#F1F2F2; --focus:#0081C6;
+  --navy:#00437B; --sky:#96D1F2;
+}
+body{font-family:"Open Sans",Arial,sans-serif}
+
+/* Headings: heavy italic capitals, like "FIND YOUR PROGRAM" */
+.bldg h1,.vhead h2,.tile b,.ev-head h2,.info h2,.calnav h3,.a-banner h1,.contact h2,.grouphead,.ev-promo h3,.phonedir b{
+  font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:0}
+
+/* Square corners everywhere */
+.tile,.row,.events-panel,.qb,.search-launch,.chip,.seg,.searchbtn,.nb,.k,.kbd,.plate,.mapcard,.calcard,.cday,
+.ev-promo,.ev-promo img,.empty,.searchbox,.morebtn,.ev-more,.calnav button,.phonedir,.info .note,.a-video,.a-partner,
+.a-partner .qrbox,.phonedir .qrbox,.contact .card,.contact .close,.a-start,.a-pause,.ev.now,.ev-map,.cday .cnt,.ft .tag,.pin .lbl{border-radius:0}
+
+/* Button text: bold capitals with a little letter spacing, like the program pages' buttons */
+.qb,.nb,.searchbtn,.seg button,.ev-more,.calnav button,.a-start,.contact .close,.mapx,.mapz,.ft,.morebtn{
+  text-transform:uppercase;letter-spacing:.05em}
+
+/* Header: white bar with the LMC logo, red rule underneath */
+.brandlogo{display:block !important;flex:none;height:clamp(40px,4.6vw,68px);width:auto}
+header{align-items:center;border-bottom:6px solid var(--red)}
+.bldg{flex:1;min-width:0;padding-left:clamp(1rem,2vw,2rem);border-left:1px solid var(--line);line-height:1}
+.bldg h1{font-size:clamp(1.8rem,3.2vw,3.2rem)}
+.bldg p{text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:clamp(.75rem,1vw,1rem);margin-top:.45rem}
+.clock .t{font-weight:800}
+.clock .d{text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:clamp(.75rem,1vw,1rem)}
+
+/* Home tiles: navy cards with a red top edge */
+.tile{background:var(--navy);border-top:8px solid var(--red)}
+.tile span{opacity:1;color:#fff;font-weight:600}
+.qb{border:2px solid var(--navy);color:var(--navy);background:#fff;font-weight:800}
+.search-launch{border:2px solid var(--navy)}
+
+/* Lists */
+.row{border-left:6px solid var(--navy)}
+.row .n{font-weight:800}
+.grouphead{border-bottom:3px solid var(--red);color:var(--navy)}
+.searchbtn{background:var(--red)}
+.seg{border:2px solid var(--navy)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.chip{border:2px solid var(--line)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.morebtn{border:2px dashed var(--navy);color:var(--navy)}
+
+/* Today's events */
+.events-panel{border-top:6px solid var(--red)}
+.ev-more{border:2px solid var(--navy);color:var(--navy)}
+.ev-map{background:var(--navy)}
+.ev-promo{background:var(--navy)}
+
+/* Room plate, map and calendar */
+.plate{background:var(--navy);border-bottom:10px solid var(--red)}
+.ft[aria-pressed="true"]{background:var(--navy)}
+.ft .tag,.mapx,.pin .lbl{background:var(--red)}
+.pin.target .dot{background:var(--red);box-shadow:0 0 0 3px var(--red)}
+.pin.target .ring{border-color:var(--red)}
+.pin.elev .lbl{background:var(--navy)}
+.cday[aria-pressed="true"]{background:var(--navy)}
+.calnav button{border:2px solid var(--navy);color:var(--navy)}
+.searchbox{border:2px solid var(--navy)}
+
+/* Footer: navy band with white outline buttons */
+footer{background:var(--navy);border-top:0}
+.nb{border:2px solid #fff;color:#fff}
+.nb.solid{background:#fff;color:var(--navy)}
+footer small{color:#fff;opacity:.85}
+
+/* Start screen: white logo bar, red welcome band, navy body */
+.attract{background:var(--navy)}
+.a-banner{background:#fff;color:var(--ink);border-bottom:0;position:relative}
+.a-banner::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:var(--red)}
+.a-banner .brandlogo{height:clamp(56px,6.4vw,96px)}
+.a-banner > div:not(.clockA){flex:1;min-width:0;padding-left:clamp(1.2rem,2.4vw,2.4rem);border-left:1px solid var(--line)}
+.a-banner h1{font-size:clamp(1.8rem,2.9vw,3.4rem)}
+.a-banner p{text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:clamp(.85rem,1.2vw,1.2rem);opacity:1;color:var(--muted)}
+.clockA small{color:var(--muted);opacity:1;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.a-body{padding-top:calc(clamp(1.2rem,2.6vh,2.4rem) + 8px)}
+.a-start{background:#fff;color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1.15rem,1.75vw,1.8rem)}
+.a-partner{border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.contact .card{border-top:10px solid var(--red)}
+.contact .close{background:var(--navy);border-color:var(--navy)}

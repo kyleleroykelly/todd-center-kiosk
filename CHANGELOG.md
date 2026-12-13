@@ -8,6 +8,40 @@ Versions use MAJOR.MINOR.PATCH. The current version shows in the kiosk footer an
 
 When you release a change, update `KIOSK_VERSION`, add an entry here, and start the commit message with the version, for example `v2.0.1: fix room for Financial Aid`.
 
+## v2.17.1 (2026-12-12)
+- Berrien Talent Collaborative site: touching an email address shows a QR code that opens a new email to that address on the visitor's phone
+- The rebuilt pages end with a Contact Us section (address, phone, Craig@ and jbauer@ emails) from `PARTNER.contact` in `data.js`, since the site's footer isn't in its content feed
+
+## v2.17.0 (2026-12-12)
+- New: touching the Berrien Talent Collaborative box on the start screen opens berrientalent.org inside the kiosk. Pages within the site work and go on the Back stack; links that leave the site, email links and the Request Info form are turned off, and touches keep the kiosk from timing out
+- Two ways to show it (`PARTNER.mode` in `data.js`). "auto" (the default) shows the full site once the site allows it (`docs/berrientalent-web-team.md` is the note for LMC's web team), and until then rebuilds each page from the site's WordPress content feed: the site's menu, banner photo, title and content, in its own styles (`media/btc-site.css`)
+- If the site can't be reached, the kiosk shows its QR code instead
+
+## v2.16.0 (2026-12-11)
+- New: Mendel Center floor plans (first, second and third floor, from the Mendel Center emergency plans). Rooms listed in the directory (such as MC-125, F127, F128, F129B, F-106B and the Box Office at Door 1) get a pin
+- New: Benton Harbor campus map (from the campus wayfinding map, updated 4-22-24). Anyone in another Benton Harbor building gets a Campus map tab next to the floor plans, with the Todd Center starred and their building marked. People with no room on a plan (and everyone in Beckwith Hall) open on the campus map
+- The Building map screen lists the campus map and the Mendel Center
+- Directions for every building outside the Todd Center, like the Welch Center has: written directions plus a "Directions on your phone" QR code that opens Google Maps. Walking directions for the Main Building, Hanson Technology Center, Mendel Center and Beckwith Hall; driving directions for the South Haven Campus, the Bertrand Innovation Center in Niles and the Allegan Tech Center (`BUILDING_DIRECTIONS` in `data.js`)
+- The Niles and Allegan locations show as the Bertrand Innovation Center and the Allegan Tech Center
+
+## v2.15.2 (2026-12-11)
+- Fixed: on the Clevertouch (its browser runs at about 1280x720), the "Host your event here" box was cut off at the bottom of Today's events when there were no events. On shorter screens the box is now more compact and leaves out the web address (the QR code links to the same page)
+
+## v2.15.1 (2026-12-10)
+- Start screen button now reads "Touch here to search people, places or Career and Workforce academic programs"
+
+## v2.15.0 (2026-12-08)
+- New optional LMC brand look (`theme-lmc.css`), matching the LMC program pages: LMC logo in the header and on the start screen, LMC red and navy, Open Sans with heavy italic capital headings, square corners, and a navy footer
+- Turn it on with `THEME = "lmc"` in `data.js`. To preview it without changing the kiosk, add `?theme=lmc` to the kiosk's address
+- The original look stays the default
+
+## v2.14.0 (2026-12-08)
+- **Programs** now shows the LMC program finder (degrees and certificates by area, from `PROGRAMS_SITE` in `data.js`, https://jmbenak71.github.io/lmc-programs/) inside the kiosk, in place of the faculty-by-program list. Program pages open in the kiosk, and Back returns to the finder
+- On the kiosk, the printable PDF links and the Apply / Talk to an advisor buttons are hidden, and links that leave the program site (catalog, email, phone, job sites) show as plain text and do nothing
+- The finder's search box uses the kiosk's own on-screen keyboard
+- Touches inside the program pages keep the kiosk awake, so it does not return to the start screen while someone is reading
+- Program tags in `data.js` still show on a person's page and still work in search
+
 ## v2.13.9 (2026-11-12)
 - The events updates also read the newer page format, where the calendar data sits in a `__NUXT_DATA__` block
 - Safety check: if a run finds no events anywhere on campus on any weekday, it stops and keeps the old file instead of saving an empty list, and logs what the page held

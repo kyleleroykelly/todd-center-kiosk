@@ -56,6 +56,7 @@ header{
 main{overflow:hidden;position:relative}
 .view{position:absolute;inset:0;overflow-y:auto;padding:clamp(1rem,2.4vw,2.4rem) clamp(1.2rem,3vw,3rem)}
 .hidden{display:none !important}
+.brandlogo{display:none}
 
 /* Home */
 .search-launch{
@@ -134,7 +135,10 @@ main{overflow:hidden;position:relative}
 .info ul{margin:.6rem 0 0;padding-left:1.2rem;font-size:clamp(1.05rem,1.5vw,1.35rem);line-height:1.5}
 
 .mapcard{background:#FFFFFF;border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden;border:3px solid var(--line)}
-.floortabs{display:flex;border-bottom:3px solid #D5DBE0}
+.floortabs{display:flex;flex-wrap:wrap;border-bottom:3px solid #D5DBE0}
+/* Many tabs (3 floors + Campus map + Zoom + Full screen) wrap to a second row instead of running off the edge */
+.floortabs > *{flex:1 1 auto}
+@media (max-height:820px){.ft,.mapz,.mapx{padding:.6rem .8rem;font-size:clamp(.95rem,1.25vw,1.25rem)}}
 .ft{flex:1;border:0;background:#EEF1F3;color:#18212B;font-weight:800;font-size:clamp(1.05rem,1.6vw,1.45rem);padding:.85rem 1rem}
 .ft[aria-pressed="true"]{background:#22303E;color:#FFFFFF}
 .ft .tag{display:inline-block;margin-left:.5rem;background:#A8192C;color:#fff;border-radius:999px;font-size:.72em;padding:.1em .6em;vertical-align:.12em}
@@ -155,6 +159,7 @@ main{overflow:hidden;position:relative}
 @keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.7);opacity:0}}
 .pin .lbl{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;background:#A8192C;color:#fff;font-weight:900;font-size:clamp(.95rem,1.5vw,1.35rem);padding:.25em .65em;border-radius:8px}
 .pin.target.right .lbl{left:auto;right:-6px;transform:none}
+.pin.target.below .lbl{bottom:auto;top:calc(100% + 12px)}   /* pins near the top edge: label under the pin */
 .pin.yah .star{display:block;width:clamp(18px,1.4vw,26px);height:clamp(18px,1.4vw,26px);color:#1F5FB8;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
 .pin.elev .lbl{position:static;transform:none;display:inline-block;background:#22303E;font-size:clamp(.8rem,1.1vw,1rem)}
 .maplegend{display:flex;gap:1.4rem;flex-wrap:wrap;padding:.6rem 1rem;border-top:3px solid #D5DBE0;color:#3A4652;font-size:clamp(.85rem,1.15vw,1.05rem);font-weight:600}
@@ -207,6 +212,15 @@ main{overflow:hidden;position:relative}
 .ev-promo b{display:block;font-size:clamp(.95rem,min(1.3vw,2.2vh),1.3rem);line-height:1.3}
 .ev-promo .url{margin-top:.35rem;font-weight:600;font-size:clamp(.8rem,min(1vw,1.8vh),1.05rem);line-height:1.3;opacity:.9}
 .ev-empty{padding:clamp(.4rem,1.2vh,1rem) .5rem;font-size:clamp(1.1rem,1.6vw,1.4rem);color:var(--muted);line-height:1.4}
+/* Shorter screens (the Clevertouch browser runs at about 1280x720): keep "Host your event here" whole.
+   The web address is left out there; the QR code does the same job. */
+@media (max-height:820px){
+  .ev-empty{font-size:clamp(.95rem,min(1.3vw,2.4vh),1.2rem);line-height:1.3;padding:.3rem .5rem}
+  .ev-promo{gap:.8rem;padding:.6rem .8rem}
+  .ev-promo img{width:clamp(72px,12vh,120px)}
+  .ev-promo h3{margin-bottom:.25rem}
+  .ev-promo .url{display:none}
+}
 
 /* Home sizing fix: scale with screen height too, never let tiles shrink below their text */
 .search-launch{font-size:clamp(1.1rem,min(1.8vw,3.2vh),2rem);padding:clamp(.8rem,min(1.4vw,2.4vh),1.4rem) clamp(1rem,1.8vw,1.8rem)}
@@ -265,6 +279,16 @@ main{overflow:hidden;position:relative}
 .k:active{background:var(--line)}
 .k.wide{flex:4 1 0;max-width:none}
 .k.mid{flex:1.6 1 0;max-width:12rem;font-size:clamp(1rem,1.6vw,1.4rem)}
+
+/* Programs: the LMC program finder in a frame */
+.view.progview{display:flex;flex-direction:column;padding:0;overflow:hidden;background:#fff}
+#prog-frame,#ptn-frame{flex:1 1 auto;width:100%;min-height:0;border:0;background:#fff}
+
+.ptnmsg{display:flex;align-items:center;gap:1.5rem;max-width:60rem}
+.ptnmsg .qrbox{flex:none;width:180px;line-height:0}.ptnmsg .qrbox svg{width:100%;height:auto}
+.progmsg{margin:auto;padding:2rem;font-size:clamp(1.3rem,2.2vw,2rem);font-weight:700;color:var(--muted);text-align:center;max-width:40rem}
+#prog-kbd{flex:0 0 auto;border-radius:0;border-top:3px solid var(--line);background:var(--bg)}
+.k.done{background:var(--red);color:#fff}
 
 /* Footer nav */
 footer{
@@ -339,10 +363,12 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
   footer small{display:none}
 }
 </style>
+<link rel="stylesheet" href="theme-lmc.css" id="theme-css" media="not all">
 </head>
 <body>
 <div class="app">
   <header>
+    <img class="brandlogo" src="media/lmc-logo.png" alt="Lake Michigan College">
     <div class="bldg">
       <h1>Todd Center</h1>
       <p>Lake Michigan College, Benton Harbor Campus</p>
@@ -357,7 +383,7 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
       <div class="tiles">
         <button class="tile" data-go="people"><b>Find a person</b><span>Faculty and staff in the Todd Center, or anyone at LMC</span></button>
         <button class="tile" data-go="offices"><b>Offices &amp; rooms</b><span>Offices, classrooms, study areas, and meeting rooms in the Todd Center</span></button>
-        <button class="tile" data-go="programs"><b>Programs</b><span>Business, Computer Information Systems, Criminal Justice, Esports</span></button>
+        <button class="tile" data-go="programs"><b>Programs</b><span>Degrees and certificates at LMC, by area of study</span></button>
         <button class="tile" data-go="campus"><b>Elsewhere on campus</b><span>Financial Aid, Registration, Library, Bookstore, Tutoring</span></button>
       </div>
       <div class="quick">
@@ -397,6 +423,18 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
       <div class="calwrap" id="cal"></div>
     </section>
 
+    <section class="view progview hidden" id="v-programs">
+      <p class="progmsg" id="prog-msg"></p>
+      <iframe id="prog-frame" class="hidden" title="Lake Michigan College programs"></iframe>
+      <div class="kbd hidden" id="prog-kbd"></div>
+    </section>
+
+    <section class="view progview hidden" id="v-partner">
+      <p class="progmsg ptnmsg" id="ptn-msg"></p>
+      <iframe id="ptn-frame" class="hidden" title="Berrien Talent Collaborative website"></iframe>
+      <div class="contact hidden" id="ptn-qr"></div>
+    </section>
+
     <section class="view hidden" id="v-detail"><div class="detail" id="detail"></div></section>
   </main>
 
@@ -414,6 +452,7 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
 
 <div class="attract" id="attract">
   <div class="a-banner">
+    <img class="brandlogo" src="media/lmc-logo.png" alt="Lake Michigan College">
     <div><h1>Welcome to the Todd Center</h1><p>Lake Michigan College, Benton Harbor Campus</p></div>
     <div class="clockA"><span id="timeA"></span><small id="dateA"></small></div>
   </div>
@@ -426,7 +465,7 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
         </div>
         <span class="a-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Touch the video to contact us</span>
       </div>
-      <button class="a-start" id="a-start">Touch here to search people or places
+      <button class="a-start" id="a-start">Touch here to search people, places or Career and Workforce academic programs
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="a-side">
@@ -461,7 +500,7 @@ const byName = (a,b) => lastName(a.name).localeCompare(lastName(b.name)) || a.na
 /* ---------- Buildings and maps ---------- */
 const BH = "Benton Harbor Campus";
 const BUILDING_NAME = {todd:"Todd Center", main:"Main Building", hanson:"Hanson Technology Center", welch:"Welch Center",
-  mendel:"Mendel Center", beckwith:"Beckwith Hall", southhaven:"South Haven Campus", niles:"Niles Campus", allegan:"Allegan"};
+  mendel:"Mendel Center", beckwith:"Beckwith Hall", southhaven:"South Haven Campus", niles:"Bertrand Innovation Center", allegan:"Allegan Tech Center"};
 /* TODD_MAP_TURNED (data.js) shows the Todd Center plans turned 90 degrees to the right, to
    match the way people face the board. Room positions in data.js stay as measured on the
    printed plan; the map turns them here. */
@@ -475,7 +514,7 @@ const BUILDINGS = {
         {n:1, label:FLOOR_NAME[1], img:"floor-ground.jpg", w:1600, h:2079},
         {n:2, label:FLOOR_NAME[2], img:"floor-second.jpg", w:1600, h:2079}], rooms:{}}
 };
-const MAP_ORDER = ["todd","main","hanson","welch","southhaven"];
+const MAP_ORDER = ["todd","campus","main","hanson","mendel","welch","southhaven"];
 
 function buildingKey(campus, building, room){
   const b = (building || "").toLowerCase(), c = (campus || "").toLowerCase(), r = (room || "").toUpperCase();
@@ -493,8 +532,8 @@ function buildingKey(campus, building, room){
 function campusOf(campus, bkey){
   if (["todd","main","hanson","welch","mendel","beckwith"].includes(bkey)) return BH;
   if (bkey === "southhaven") return "South Haven Campus";
-  if (bkey === "niles") return "Niles Campus";
-  if (bkey === "allegan") return "Allegan";
+  if (bkey === "niles") return "Niles";
+  if (bkey === "allegan") return "Allegan Tech Center";
   const c = (campus || "").trim();
   if (/benton harbor/i.test(c)) return BH;
   return c && !/^[A-Z]-?\d/.test(c) ? c : "";
@@ -525,6 +564,12 @@ function lookupRoom(bkey, room){
     return hit("H" + m[1] + (m[2] || "")) || hit("H" + m[1], !!m[2]);
   }
   if (bkey === "welch"){ const m = r.match(/([AB])-?(\d{3})/); return m ? hit(m[1] + m[2]) : null; }
+  if (bkey === "mendel"){
+    /* The directory writes Mendel rooms as MC-125, MC-F128, F-106B or "Door 1" (the Box Office). */
+    if (/DOOR\s*1\b/.test(r)) return hit("DOOR1");
+    const m = r.replace(/^MC-?(?=F)/, "").match(/^(MC|F)-?(\d{3})([A-Z])?/); if (!m) return null;
+    return hit(m[1] + m[2] + (m[3] || "")) || hit(m[1] + m[2], !!m[3]);
+  }
   if (bkey === "southhaven"){ const m = r.match(/(\d{3})/); return m ? hit(m[1]) : null; }
   return null;
 }
@@ -563,7 +608,7 @@ async function loadDirectory(){
       try { const c = JSON.parse(localStorage.getItem("toddKioskDirectory") || "null"); if (c){ buildDirectory(c); dirLoaded = true; } } catch(_){}
     }
   }
-  if (current && ["people","programs","campus","offices","search"].includes(current.view)) render();
+  if (current && ["people","campus","offices","search"].includes(current.view)) render();
 }
 async function loadBuildings(){
   try {
@@ -588,7 +633,6 @@ Object.entries(ROOMS).forEach(([k, v]) => { BUILDINGS.todd.rooms[k] = v; });
 let stack = [];
 let current = null;
 let query = "";
-let progFilter = "Business";
 
 function show(id){
   document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
@@ -601,7 +645,7 @@ function go(state, push=true){
   $("#back").disabled = stack.length === 0;
 }
 function back(){ if (stack.length){ current = stack.pop(); render(); $("#back").disabled = stack.length === 0; } }
-function goHome(){ stack = []; current = {view:"home"}; query = ""; render(); $("#back").disabled = true; }
+function goHome(){ stack = []; current = {view:"home"}; query = ""; progShown = null; ptnShown = null; render(); $("#back").disabled = true; }
 
 /* ---------- Lists ---------- */
 const shortBuilding = it => it.bkey === "southhaven" ? "South Haven" : it.bkey === "niles" ? "Niles" :
@@ -646,11 +690,7 @@ function renderList(title, sub, items, opts = {}){
   $("#list-title").textContent = title;
   $("#list-sub").textContent = sub;
   const ch = $("#chips");
-  if (opts.programs){
-    ch.classList.remove("hidden");
-    ch.innerHTML = PROGRAMS.map(p => `<button class="chip" aria-pressed="${p===progFilter}" data-p="${p}">${esc(PROGRAM_LABEL[p])}</button>`).join("");
-    ch.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { progFilter = c.dataset.p; current.prog = progFilter; render(); }));
-  } else if (opts.letters){
+  if (opts.letters){
     ch.classList.remove("hidden");
     const have = new Set(items.filter(i => !i.header && i.campus === BH).map(i => lastName(i.name)[0]));
     ch.innerHTML = [..."abcdefghijklmnopqrstuvwxyz"].map(l => `<button class="chip letter" data-jump="${l}" ${have.has(l) ? "" : "disabled"}>${l.toUpperCase()}</button>`).join("");
@@ -687,18 +727,29 @@ const onMap = (B, p) => B.turned ? {x: 100 - p.y, y: p.x} : p;
 function pinStyle(B, p, inv){ const q = onMap(B, p); return `left:${pct(q.x,B.crop.x0,B.crop.x1)};top:${pct(q.y,B.crop.y0,B.crop.y1)};--inv:${inv}`; }
 const STAR = '<svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>';
 
-function mapHTML(bkey, floor, target, targetLabel, noElev){
-  const B = BUILDINGS[bkey];
-  const fl = B.floors.find(f => f.n === floor) || B.floors[0];
-  const isTodd = bkey === "todd";
+/* campusFor: the building (key) to mark on the Benton Harbor campus map, which then gets a
+   "Campus map" tab beside the building's floors. bkey "campus" shows the campus map alone. */
+function mapHTML(bkey, floor, target, targetLabel, noElev, campusFor){
+  const C = BUILDINGS.campus;
+  const withCampus = !!(campusFor && C && C.rooms[campusFor]);
+  const onCampus = !!C && (bkey === "campus" || (withCampus && floor === "campus"));
+  const P = bkey === "campus" ? null : BUILDINGS[bkey];   // the building whose floors are the tabs
+  const destF = target ? target.f : null;                 // the floor the room is on
+  const B = onCampus ? C : P;
+  const fl = onCampus ? C.floors[0] : (B.floors.find(f => f.n === floor) || B.floors[0]);
+  if (onCampus){ target = withCampus ? {...C.rooms[campusFor], f:fl.n} : null; targetLabel = withCampus ? (BUILDING_NAME[campusFor] || "") : ""; }
+  const isTodd = !onCampus && bkey === "todd";
   const tFloor = target ? target.f : null;
-  const wide = fl.w / fl.h > 1.2 && !isTodd;   // zoom in on wide building plans; the Todd Center fits as is
-  if (current.zoom == null) current.zoom = (target && wide) ? 2.4 : 1;
-  const z = (target && tFloor === fl.n) ? current.zoom : 1;
+  const wide = !onCampus && fl.w / fl.h > 1.2 && !isTodd;   // zoom in on wide building plans; the Todd Center fits as is
+  if (current.zoom == null) current.zoom = target ? (B.zoom || (wide ? 2.4 : 1)) : 1;   // B.zoom: start zoomed in on big plans (buildings.json)
+  const z = (!onCampus && target && tFloor === fl.n) ? current.zoom : 1;
   const inv = (1 / z).toFixed(3);
-  const tabs = B.floors.length > 1 ? B.floors.map(f => `<button class="ft" data-floor="${f.n}" aria-pressed="${f.n===fl.n}">${esc(f.label)}${f.n===tFloor?'<span class="tag">Destination</span>':''}${isTodd && f.n===YOU_ARE_HERE.floor && f.n!==tFloor?'<span class="tag" style="background:#1F5FB8">You are here</span>':''}</button>`).join("")
-    : `<div class="ft single">${esc(B.name)}</div>`;
+  let tabs = !P ? `<div class="ft single">${esc(C.name)}</div>`
+    : P.floors.length > 1 || withCampus ? P.floors.map(f => `<button class="ft" data-floor="${f.n}" aria-pressed="${!onCampus && f.n===fl.n}">${esc(f.label)}${f.n===destF?'<span class="tag">Destination</span>':''}${bkey === "todd" && f.n===YOU_ARE_HERE.floor && f.n!==destF?'<span class="tag" style="background:#1F5FB8">You are here</span>':''}</button>`).join("")
+    : `<div class="ft single">${esc(P.name)}</div>`;
+  if (withCampus && P) tabs += `<button class="ft" data-floor="campus" aria-pressed="${onCampus}">Campus map</button>`;
   let pins = "";
+  if (onCampus && C.rooms.todd) pins += `<div class="pin yah" style="${pinStyle(C, C.rooms.todd, inv)}" aria-label="You are here">${STAR}</div>`;
   if (isTodd && target && !noElev && target.f !== YOU_ARE_HERE.floor){
     const e = ROOMS["ELEV"+fl.n];
     if (e) pins += `<div class="pin elev" style="${pinStyle(B, e, inv)}"><span class="lbl">Elevator</span></div>`;
@@ -710,7 +761,7 @@ function mapHTML(bkey, floor, target, targetLabel, noElev){
   if (target && tFloor === fl.n){
     const tq = onMap(B, target);
     const xr = (tq.x - B.crop.x0) / (B.crop.x1 - B.crop.x0);
-    const right = xr > 0.84 ? " right" : "";
+    const right = (xr > 0.84 ? " right" : "") + ((tq.y - B.crop.y0) / (B.crop.y1 - B.crop.y0) < 0.16 ? " below" : "");
     pins += `<div class="pin target${right}${target.approx ? " approx" : ""}" style="${pinStyle(B, target, inv)}"><span class="ring"></span><div class="dot"></div><span class="lbl">${esc(targetLabel)}${target.approx ? " (area)" : ""}</span></div>`;
     origin = `${pct(tq.x,B.crop.x0,B.crop.x1)} ${pct(tq.y,B.crop.y0,B.crop.y1)}`;
   }
@@ -718,13 +769,15 @@ function mapHTML(bkey, floor, target, targetLabel, noElev){
   const icon = full
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-  const zoomBtn = (target && tFloor === fl.n) ? `<button class="mapz" id="mapz">${current.zoom > 1 ? "Zoom out" : "Zoom in"}</button>` : "";
-  const legend = isTodd
-    ? `<span><i style="background:#A8192C"></i>Destination</span><span class="yahkey">${STAR}${esc(YOU_ARE_HERE.label)}</span><span><i style="background:#F4B6B6"></i>Severe weather shelter</span>`
-    : `<span><i style="background:#A8192C"></i>Destination</span><span><i style="background:#F4B6B6"></i>Severe weather shelter</span><span>${esc(B.name)}</span>`;
+  const zoomBtn = (!onCampus && target && tFloor === fl.n) ? `<button class="mapz" id="mapz">${current.zoom > 1 ? "Zoom out" : "Zoom in"}</button>` : "";
+  const legend = onCampus
+    ? `${target ? '<span><i style="background:var(--red)"></i>Destination</span>' : ""}<span class="yahkey">${STAR}You are here (Todd Center)</span>`
+    : isTodd
+    ? `<span><i style="background:var(--red)"></i>Destination</span><span class="yahkey">${STAR}${esc(YOU_ARE_HERE.label)}</span><span><i style="background:#F4B6B6"></i>Severe weather shelter</span>`
+    : `<span><i style="background:var(--red)"></i>Destination</span><span><i style="background:#F4B6B6"></i>Severe weather shelter</span><span>${esc(B.name)}</span>`;
   return `<div class="mapcard${full ? " full" : ""}">
     <div class="floortabs">${tabs}${zoomBtn}<button class="mapx" id="mapx">${icon}${full ? "Close map" : "Full screen"}</button></div>
-    <div class="mapstage"><div class="mapbox" data-ar="${fl.w / fl.h}"><div class="mapzoom" style="transform:scale(${z});transform-origin:${origin}"><img alt="${esc(fl.label)} plan of ${esc(B.name)}" src="${esc(fl.img)}">${pins}</div></div></div>
+    <div class="mapstage"><div class="mapbox" data-ar="${fl.w / fl.h}"><div class="mapzoom" style="transform:scale(${z});transform-origin:${origin}"><img alt="${onCampus ? "Map of the Benton Harbor campus" : esc(fl.label) + " plan of " + esc(B.name)}" src="${esc(fl.img)}">${pins}</div></div></div>
     <div class="maplegend">${legend}</div>
   </div>`;
 }
@@ -738,7 +791,7 @@ function fitMaps(){
 }
 window.addEventListener("resize", fitMaps);
 function bindTabs(){
-  document.querySelectorAll(".ft[data-floor]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); current.floor = +b.dataset.floor; render(); }));
+  document.querySelectorAll(".ft[data-floor]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); current.floor = b.dataset.floor === "campus" ? "campus" : +b.dataset.floor; render(); }));
   const x = $("#mapx");
   if (x) x.addEventListener("click", () => { current.full = !current.full; render(); });
   const z = $("#mapz");
@@ -819,10 +872,17 @@ function renderDetail(item){
     <div class="info"><h2>${esc(item.name)}</h2><div class="title">${esc(item.title || "")}</div>
     ${dl ? `<dl>${dl}</dl>` : ""}${note}</div></div>`;
 
+  const campusFor = !inTodd && BUILDINGS.campus && BUILDINGS.campus.rooms[bkey] ? bkey : null;
   if (mapLoc && BUILDINGS[mapLoc.b]){
     if (current.floor == null) current.floor = mapLoc.f;
     const label = item.show || item.room || HELP_DESK;
-    $("#detail").innerHTML = left + mapHTML(mapLoc.b, current.floor, mapLoc, label, !!item.multi);
+    $("#detail").innerHTML = left + mapHTML(mapLoc.b, current.floor, mapLoc, label, !!item.multi, campusFor);
+    $("#detail").style.gridTemplateColumns = "";
+    bindTabs();
+  } else if (campusFor){
+    /* No room on a floor plan: open on the campus map, with the building's floors beside it if we have them. */
+    if (current.floor == null) current.floor = "campus";
+    $("#detail").innerHTML = left + mapHTML(BUILDINGS[bkey] ? bkey : "campus", current.floor, null, "", false, campusFor);
     $("#detail").style.gridTemplateColumns = "";
     bindTabs();
   } else {
@@ -832,6 +892,8 @@ function renderDetail(item){
 }
 
 const MAP_INFO = {
+  campus: `<div class="dir">The star shows the Todd Center, where you are, at the south end of campus between Parking Lots 1 and 2.</div></div>
+    <div class="info"><h2>Buildings</h2><ul><li><b>Hanson Technology Center:</b> just north of the Todd Center</li><li><b>Main Building:</b> north, on the pond</li><li><b>Mendel Center:</b> northeast, past Parking Lot 2</li><li><b>Beckwith Hall:</b> west, across Parking Lot 1</li><li><b>Welch Center:</b> far north, by Parking Lot 5</li></ul></div>`,
   todd: `<div class="dir">Room numbers starting with 1 are on the ground floor. Room numbers starting with 2 are on the second floor. Take the elevator or the spiral stairs in the lobby between floors.</div></div>
     <div class="info"><h2>What's where</h2><ul>
       <li><b>Ground floor:</b> Career &amp; Workforce Education offices (1201 to 1215), Student Commons, classrooms 1303 to 1413</li>
@@ -922,11 +984,14 @@ function renderSearch(){
   if (m) m.addEventListener("click", () => { current.scope = "all"; render(); });
 }
 
-function buildKeyboard(){
+function keyboardHTML(done){
   const rows = ["1234567890","QWERTYUIOP","ASDFGHJKL-","ZXCVBNM"];
   let h = rows.map(r => `<div class="kr">${[...r].map(c => `<button class="k" data-k="${c}">${c}</button>`).join("")}</div>`).join("");
-  h += `<div class="kr"><button class="k mid" data-k="CLEAR">Clear</button><button class="k wide" data-k=" ">Space</button><button class="k mid" data-k="DEL" aria-label="Delete">Delete</button></div>`;
-  $("#kbd").innerHTML = h;
+  h += `<div class="kr"><button class="k mid" data-k="CLEAR">Clear</button><button class="k wide" data-k=" ">Space</button><button class="k mid" data-k="DEL" aria-label="Delete">Delete</button>${done ? `<button class="k mid done" data-k="DONE">Done</button>` : ""}</div>`;
+  return h;
+}
+function buildKeyboard(){
+  $("#kbd").innerHTML = keyboardHTML(false);
   $("#kbd").addEventListener("click", e => {
     const b = e.target.closest(".k"); if (!b) return;
     const k = b.dataset.k;
@@ -956,20 +1021,284 @@ function render(){
   } else if (s.view === "offices"){
     const items = [...DIR.filter(d => d.kind === "office" && d.bkey === "todd").sort((a,b) => a.name.localeCompare(b.name)), ...PLACES.map(p => ({...p, kind:"place", bkey:"todd", campus:BH, buildingName:"Todd Center"}))];
     renderList("Offices & rooms", "Everything in the Todd Center", items, {search:"places"});
-  } else if (s.view === "programs"){
-    if (s.prog) progFilter = s.prog;
-    const items = DIR.filter(p => p.kind === "person" && p.programs.includes(progFilter)).sort(byName);
-    renderList("Programs", "Faculty and staff by program", items, {programs:true, search:"programs", loading:!dirLoaded, empty:"No one is listed for this program."});
-  } else if (s.view === "campus"){
+  } else if (s.view === "programs") renderPrograms();
+  else if (s.view === "partner") renderPartner();
+  else if (s.view === "campus"){
     const offices = DIR.filter(d => d.kind === "office" && d.bkey !== "todd");
     renderList("Elsewhere on campus", "Offices in other buildings and at other campuses", grouped(offices, (a,b) => a.name.localeCompare(b.name)), {search:"campus", loading:!dirLoaded});
   }
 }
 
+/* ---------- Programs ----------
+   Shows the LMC program finder (PROGRAMS_SITE in data.js). Each page is fetched and
+   shown in a same-origin frame (srcdoc), so the kiosk can hide the printable PDFs,
+   turn off links that leave the site, see touches for the idle timer, and type into
+   the finder's search box with its own keyboard. Pages within the site go on the
+   kiosk's Back stack. */
+const PROG_CSS = `
+a.pdf,a[href$=".pdf"],a.cta,a[href*="coursedog.com/courses/"],a[href$="coursedog.com/programs"]{display:none!important}
+a[href^="http"],a[href^="mailto:"],a[href^="tel:"],a[target]{color:inherit!important;text-decoration:none!important;pointer-events:none;cursor:default}
+a[href^="http"]::after,a[target]::after{content:none!important}
+html{-webkit-user-select:none;user-select:none}`;
+const progCache = new Map();
+let progShown = null, progInput = null;
+
+async function progLoad(page){
+  const url = new URL(page || "", PROGRAMS_SITE).href;
+  const [key, hash = ""] = url.split("#");
+  let html = progCache.get(key);
+  if (!html){
+    const res = await fetch(key, {cache:"no-cache"});
+    if (!res.ok) throw new Error("Programs " + res.status);
+    const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    doc.querySelectorAll('script[src*="chat-widget"]').forEach(s => s.remove());
+    const base = doc.createElement("base"); base.href = key; doc.head.prepend(base);
+    const st = doc.createElement("style"); st.textContent = PROG_CSS; doc.head.append(st);
+    const q = doc.getElementById("site-q");
+    if (q) q.setAttribute("inputmode", "none");
+    html = "<!DOCTYPE html>" + doc.documentElement.outerHTML;
+    progCache.set(key, html);
+  }
+  return {html, hash};
+}
+function renderPrograms(){
+  show("programs");
+  const page = current.page || "";
+  const f = $("#prog-frame"), msg = $("#prog-msg");
+  if (progShown === page && !f.classList.contains("hidden")) return;
+  hideProgKbd();
+  progShown = page;
+  msg.textContent = "Loading programs…"; msg.classList.remove("hidden"); f.classList.add("hidden");
+  progLoad(page).then(({html, hash}) => {
+    if (progShown !== page) return;
+    f.onload = () => {
+      if (progShown !== page) return;
+      msg.classList.add("hidden"); f.classList.remove("hidden");
+      progWire(f.contentDocument, hash);
+    };
+    f.srcdoc = html;
+  }).catch(err => {
+    console.warn("Programs load failed:", err.message || err);
+    if (progShown !== page) return;
+    progShown = null;
+    msg.textContent = "Programs aren't available right now. Please ask at Career & Workforce Education in " + HELP_DESK + ".";
+  });
+}
+function progJump(d, id){
+  const el = d.getElementById(decodeURIComponent(id)); if (!el) return;
+  if (el.tagName === "DETAILS") el.open = true;
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function progWire(d, hash){
+  ["pointerdown","keydown"].forEach(ev => d.addEventListener(ev, resetIdle, {passive:true}));
+  d.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a){ if (!(e.target.closest && e.target.closest("#site-q"))) hideProgKbd(); return; }
+    e.preventDefault();
+    const raw = a.getAttribute("href");
+    if (raw.startsWith("#")) return progJump(d, raw.slice(1));
+    const u = new URL(a.href);
+    if (u.href.startsWith(PROGRAMS_SITE) && !/\.pdf$/i.test(u.pathname)) go({view:"programs", page:u.href.slice(PROGRAMS_SITE.length)});
+  }, true);
+  const q = d.getElementById("site-q");
+  if (q){
+    q.addEventListener("focus", () => showProgKbd(q));
+    q.addEventListener("pointerdown", () => showProgKbd(q));
+  }
+  if (hash) progJump(d, hash);
+}
+function showProgKbd(input){
+  progInput = input;
+  const k = $("#prog-kbd");
+  if (!k.innerHTML) k.innerHTML = keyboardHTML(true);
+  k.classList.remove("hidden");
+}
+function hideProgKbd(){ $("#prog-kbd").classList.add("hidden"); if (progInput) progInput.blur(); progInput = null; }
+$("#prog-kbd").addEventListener("click", e => {
+  const b = e.target.closest(".k"); if (!b || !progInput) return;
+  const k = b.dataset.k, q = progInput;
+  if (k === "DONE") return hideProgKbd();
+  if (k === "DEL") q.value = q.value.slice(0,-1);
+  else if (k === "CLEAR") q.value = "";
+  else if (q.value.length < 40) q.value += k.toLowerCase();
+  q.dispatchEvent(new q.ownerDocument.defaultView.Event("input", {bubbles:true}));
+});
+
+/* ---------- Partner site (Berrien Talent Collaborative) ----------
+   Touching the partner box on the start screen shows PARTNER.site inside the kiosk.
+   Two ways to get a page (PARTNER.mode in data.js):
+   1. "full": the real page, exactly as the site shows it. This needs the site to allow
+      the kiosk to read it (docs/berrientalent-web-team.md). Like Programs, the page goes in
+      a same-origin frame so the kiosk can turn off outside links and see touches.
+   2. "text": rebuilt from the site's WordPress content feed (which already allows it): the
+      site's menu, banner photo, title and page content, in the site's own styles.
+   "auto" tries 1 and falls back to 2, so the kiosk switches to the full site on its own as
+   soon as the web team adds the setting. */
+const PTN = typeof PARTNER === "object" && PARTNER && PARTNER.site ? PARTNER : null;
+const PTN_CSS = `
+a[href^="tel:"],a.ptn-out:not([href^="mailto:"]){color:inherit!important;text-decoration:none!important;pointer-events:none;cursor:default}
+a[href*="/request-info"],.wp-block-navigation__responsive-container-open,.skip-link,#wpadminbar{display:none!important}
+html{-webkit-user-select:none;user-select:none;scroll-behavior:smooth}`;
+/* Option 2's own frame around the page content: the site's header bar and banner. */
+const PTN_TEXT_CSS = `
+body{margin:0}
+.ptn-head{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  padding:.6rem var(--wp--preset--spacing--40,2rem);color:#fff;
+  background:linear-gradient(270deg,rgb(28,40,87) 0%,rgb(19,71,127) 57%,rgb(15,131,144) 100%)}
+.ptn-head img{display:block;height:64px;width:auto}
+.ptn-head nav{display:flex;flex-wrap:wrap;gap:.4rem 2.2rem}
+.ptn-head nav a{color:#fff;text-decoration:none;font-family:var(--wp--preset--font-family--open-sans);font-weight:600;
+  text-transform:uppercase;font-size:1.2rem;padding:.4rem 0}
+.ptn-head nav a[aria-current]{text-decoration:underline;text-underline-offset:.3em}
+.ptn-hero{min-height:400px}
+.ptn-hero.noimg{background:linear-gradient(270deg,rgb(28,40,87) 0%,rgb(19,71,127) 57%,rgb(15,131,144) 100%)}
+.ptn-hero .wp-block-cover__inner-container{display:flex;align-items:center;justify-content:center;min-height:400px}
+.ptn-hero h1{color:#fff;text-align:center;margin:0;padding:2rem}
+.ptn-foot{margin-top:3rem;padding:2.5rem var(--wp--preset--spacing--40,2rem);color:#fff;text-align:center;
+  background:linear-gradient(270deg,rgb(28,40,87) 0%,rgb(19,71,127) 57%,rgb(15,131,144) 100%)}
+.ptn-foot h2{color:#fff;margin:0 0 1rem}
+.ptn-foot p{margin:.4rem 0;font-size:1.15rem;font-weight:400}
+.ptn-foot a{color:#fff;text-decoration:underline;text-underline-offset:.2em;font-weight:600}`;
+const PTN_STYLES = ["wp-includes/blocks/navigation/style.min.css", "wp-content/plugins/plethora-tabs-accordions/build/style-index.css",
+  "wp-content/themes/twentytwentyfive/style.css", "wp-content/themes/btc-theme/style.css"];
+const ptnHour = () => Math.floor(Date.now() / 3600000);   // ask for a fresh copy at least once an hour
+let ptnShown = null, ptnNav = null, ptnLogo = null, ptnFullRetry = 0;
+
+function ptnFinish(doc, url){
+  doc.querySelectorAll("iframe").forEach(f => f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation"));   // videos play but can't open windows
+  doc.querySelectorAll("a[href]").forEach(a => { if (!ptnInternal(a.href)) a.classList.add("ptn-out"); });
+  const base = doc.querySelector("base") || doc.createElement("base"); base.href = url; doc.head.prepend(base);
+  const st = doc.createElement("style"); st.textContent = PTN_CSS; doc.head.append(st);
+  return "<!DOCTYPE html>" + doc.documentElement.outerHTML;
+}
+function ptnInternal(href){
+  try {
+    const u = new URL(href, PTN.site), s = new URL(PTN.site);
+    return u.host === s.host && !/^\/(wp-admin|wp-login|wp-json|request-info)/.test(u.pathname) && !/\.(pdf|docx?|xlsx?|zip)$/i.test(u.pathname);
+  } catch(_){ return false; }
+}
+async function ptnFull(url){
+  const res = await fetch(url + (url.includes("?") ? "&" : "?") + "kiosk=" + ptnHour(), {cache:"no-cache"});   // fails if the site doesn't allow it yet
+  if (!res.ok) throw new Error("Partner site " + res.status);
+  const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+  doc.querySelectorAll('script[type="module"],script[type="importmap"]').forEach(s => s.remove());   // the phone-size menu's scripts; the kiosk hides that menu
+  return ptnFinish(doc, url);
+}
+async function ptnJSON(path){
+  const res = await fetch(new URL("wp-json/wp/v2/" + path + (path.includes("?") ? "&" : "?") + "_k=" + ptnHour(), PTN.site), {cache:"no-cache"});
+  if (!res.ok) throw new Error("Partner feed " + res.status);
+  return res.json();
+}
+async function ptnText(url){
+  const site = new URL(PTN.site), u = new URL(url);
+  const slug = u.pathname.replace(/^\/+|\/+$/g, "").split("/").pop() || "home";
+  const [pages, nav] = await Promise.all([ptnJSON("pages?slug=" + encodeURIComponent(slug) + "&_embed=wp:featuredmedia"),
+    ptnNav || ptnJSON("navigation?_fields=content").catch(() => [])]);
+  ptnNav = nav;
+  if (ptnLogo == null) ptnLogo = await fetch(new URL("wp-json/?_fields=site_logo", site)).then(r => r.json())   // the site's own logo
+    .then(r => r.site_logo ? ptnJSON("media/" + r.site_logo + "?_fields=source_url") : {}).then(m => m.source_url || "").catch(() => "");
+  const p = pages[0];
+  if (!p) throw new Error("No page " + slug);
+  const img = p._embedded && p._embedded["wp:featuredmedia"] && p._embedded["wp:featuredmedia"][0];
+  const title = slug === "home" ? (PTN.name || p.title.rendered) : p.title.rendered;
+  const kiosk = n => new URL(n, location.href).href;
+  const menu = new DOMParser().parseFromString(`<div>${(nav[0] && nav[0].content.rendered) || ""}</div>`, "text/html");
+  const links = [...menu.querySelectorAll("a[href]")].map(a => {
+    const here = new URL(a.href, site).pathname.replace(/\/+$/, "") === u.pathname.replace(/\/+$/, "");
+    return `<a href="${esc(a.getAttribute("href"))}"${here ? ' aria-current="page"' : ""}>${esc(a.textContent.trim())}</a>`;
+  }).join("");
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title}</title>
+    ${PTN_STYLES.map(s => `<link rel="stylesheet" href="${esc(new URL(s, site).href)}">`).join("")}
+    <link rel="stylesheet" href="${esc(kiosk("media/btc-site.css"))}"><style>${PTN_TEXT_CSS}</style></head>
+    <body class="page wp-theme-twentytwentyfive wp-child-theme-btc-theme page-${esc(slug)}"><div class="wp-site-blocks">
+    <header class="ptn-head"><a href="${esc(site.href)}"><img src="${esc(ptnLogo || kiosk(PTN.logo || ""))}" alt="${esc(PTN.name || "")}"></a><nav aria-label="Navigation">${links}</nav></header>
+    <header class="wp-block-cover alignfull ptn-hero${img ? "" : " noimg"}" style="margin:0;padding:0">
+      ${img ? `<span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="${esc(img.alt_text || "")}" src="${esc(img.source_url)}" data-object-fit="cover">` : ""}
+      <div class="wp-block-cover__inner-container"><h1 class="wp-block-post-title">${title}</h1></div></header>
+    <div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">${p.content.rendered}</div>
+    ${ptnFooter()}
+    </div></body></html>`;
+  return ptnFinish(new DOMParser().parseFromString(html, "text/html"), url);
+}
+/* The site's footer isn't in its content feed, so the rebuilt pages end with the contact
+   details from PARTNER.contact in data.js. (The full site shows its own footer.) */
+function ptnFooter(){
+  const c = PTN.contact; if (!c) return "";
+  const emails = (c.emails || []).map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join("<br>");
+  return `<footer class="ptn-foot"><h2>Contact Us</h2>${c.address ? `<p>${esc(c.address)}</p>` : ""}${c.phone ? `<p>${esc(c.phone)}</p>` : ""}${emails ? `<p>${emails}</p>` : ""}</footer>`;
+}
+/* Email links can't open a mail program on the kiosk, so they show a QR code people can
+   scan to write the email on their phone. */
+function ptnEmailQR(href){
+  const addr = decodeURIComponent(href.replace(/^mailto:/i, "").split("?")[0]);
+  const svg = qrSVG(href, "QR code to email " + addr);
+  if (!svg) return;
+  $("#ptn-qr").innerHTML = `<div class="card"><div class="qrbox">${svg}</div><div>
+    <h2>Send an email</h2><p>Scan with your phone camera to write an email to:</p>
+    <p class="url">${esc(addr)}</p>
+    <div class="qrbtns"><button class="close" data-close>Close</button></div></div></div>`;
+  $("#ptn-qr").classList.remove("hidden");
+}
+$("#ptn-qr").addEventListener("click", e => { if (e.target.closest("[data-close]") || !e.target.closest(".card")) $("#ptn-qr").classList.add("hidden"); });
+
+async function ptnLoad(page){
+  const url = new URL(page || "", PTN.site).href.split("#")[0];
+  const mode = PTN.mode || "auto";
+  if (mode === "full" || (mode === "auto" && Date.now() >= ptnFullRetry)){
+    try { return {html: await ptnFull(url), mode:"full"}; }
+    catch (err){ if (mode === "full") throw err; ptnFullRetry = Date.now() + 3600000; }   // not allowed yet: try the full site again in an hour
+  }
+  return {html: await ptnText(url), mode:"text"};
+}
+function renderPartner(){
+  show("partner");
+  $("#ptn-qr").classList.add("hidden");
+  const page = current.page || "";
+  const f = $("#ptn-frame"), msg = $("#ptn-msg");
+  if (ptnShown === page && !f.classList.contains("hidden")) return;
+  ptnShown = page;
+  msg.innerHTML = "Loading…"; msg.classList.remove("hidden"); f.classList.add("hidden");
+  ptnLoad(page).then(({html, mode}) => {
+    if (ptnShown !== page) return;
+    f.dataset.mode = mode;
+    f.onload = () => {
+      if (ptnShown !== page) return;
+      msg.classList.add("hidden"); f.classList.remove("hidden");
+      ptnWire(f.contentDocument, (page.split("#")[1] || ""));
+    };
+    f.srcdoc = html;
+  }).catch(err => {
+    console.warn("Partner site load failed:", err.message || err);
+    if (ptnShown !== page) return;
+    ptnShown = null;
+    const svg = qrSVG(PTN.url || PTN.site, "QR code for " + (PTN.name || "their") + " website");
+    msg.innerHTML = `${svg ? `<span class="qrbox">${svg}</span>` : ""}<span>The ${esc(PTN.name || "partner")} website isn't available on the kiosk right now. Scan the code to visit it on your phone.</span>`;
+  });
+}
+function ptnWire(d, hash){
+  ["pointerdown","keydown"].forEach(ev => d.addEventListener(ev, resetIdle, {passive:true}));
+  d.addEventListener("submit", e => e.preventDefault(), true);
+  d.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    e.preventDefault();
+    const raw = a.getAttribute("href");
+    if (raw.startsWith("#")){ const el = d.getElementById(decodeURIComponent(raw.slice(1))); if (el) el.scrollIntoView({block:"start"}); return; }
+    if (/^mailto:/i.test(raw)) return ptnEmailQR(raw);
+    if (!ptnInternal(a.href)) return;
+    const u = new URL(a.href), s = new URL(PTN.site);
+    const page = (u.pathname + u.hash).replace(s.pathname, "");
+    if (page.split("#")[0] !== (current.page || "").split("#")[0]) go({view:"partner", page});
+    else if (u.hash){ const el = d.getElementById(decodeURIComponent(u.hash.slice(1))); if (el) el.scrollIntoView({block:"start"}); }
+    else d.defaultView.scrollTo(0, 0);
+  }, true);
+  if (hash){ const el = d.getElementById(decodeURIComponent(hash)); if (el) el.scrollIntoView({block:"start"}); }
+}
+
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
   const v = b.dataset.go;
   if (v === "search") query = "";
-  go({view:v, prog: v === "programs" ? "Business" : undefined});
+  go({view:v});
 }));
 document.querySelectorAll("[data-place]").forEach(b => b.addEventListener("click", () => {
   const item = PLACES.find(p => p.id === b.dataset.place);
@@ -1282,7 +1611,16 @@ function renderCalendar(){
 
 /* Auto-update: reload when index.html or data.js changes on the server */
 /* Kiosk version: update this and CHANGELOG.md with every release. */
-const KIOSK_VERSION = "2.13.9";
+const KIOSK_VERSION = "2.17.1";
+
+/* Look: THEME in data.js. "lmc" uses the LMC brand look of the program pages (theme-lmc.css).
+   Adding ?theme=lmc or ?theme=classic to the kiosk's address overrides it, for previewing. */
+(function applyTheme(){
+  const t = new URLSearchParams(location.search).get("theme") || (typeof THEME === "string" ? THEME : "");
+  if (t !== "lmc") return;
+  document.getElementById("theme-css").media = "all";
+  document.querySelector('meta[name="theme-color"]').content = "#00437B";
+})();
 document.getElementById("kiosk-version").textContent = "v" + KIOSK_VERSION;
 if (typeof FOOTER_HELP === "string") document.getElementById("help-text").textContent = FOOTER_HELP;
 const UPDATE_CHECK_MINUTES = 15;
@@ -1341,7 +1679,7 @@ const PARTNER_INFO = typeof PARTNER === "object" && PARTNER && PARTNER.url ? PAR
 if (PARTNER_INFO){
   const svg = qrSVG(PARTNER_INFO.url, "QR code for " + (PARTNER_INFO.name || "their") + " website");
   $("#a-partner").innerHTML = `${PARTNER_INFO.logo ? `<img src="${esc(PARTNER_INFO.logo)}" alt="${esc(PARTNER_INFO.name || "")} logo">` : ""}
-    <div class="txt"><b>${esc(PARTNER_INFO.text || PARTNER_INFO.name || "")}</b><span>Scan with your phone camera to visit their website.</span></div>
+    <div class="txt"><b>${esc(PARTNER_INFO.text || PARTNER_INFO.name || "")}</b><span>${PTN ? "Touch to explore it here, or scan to visit on your phone." : "Scan with your phone camera to visit their website."}</span></div>
     ${svg ? `<div class="qrbox">${svg}</div>` : ""}`;
   $("#a-partner").classList.remove("hidden");
 }
@@ -1368,7 +1706,10 @@ $("#attract").addEventListener("click", e => {
     else if (e.target.closest(".ev:not(.noroom)")){ hideAttract(); resetIdle(); }
     return;
   }
-  if (e.target.closest("#a-partner")) return;   // people scan this box; a touch here shouldn't start the kiosk
+  if (e.target.closest("#a-partner")){   // opens the partner's website in the kiosk (PARTNER.site), or does nothing: people scan this box
+    if (PTN){ hideAttract(); resetIdle(); goHome(); go({view:"partner"}); }
+    return;
+  }
   hideAttract(); resetIdle();
 });
 playVideo();

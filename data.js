@@ -45,7 +45,17 @@ const DIRECTORY_FIX = {
 const DIRECTORY_ADD = [
 ];
 
-/* Program tags for the Programs button, by directory name. */
+/* Look of the kiosk: "" for the original Todd Center look, or "lmc" for the LMC brand
+   look of the program pages (red, navy, Open Sans, LMC logo). */
+const THEME = "";
+
+/* Programs button: the LMC program finder (degrees and certificates), shown inside
+   the kiosk. Printable PDFs are hidden and links that leave the site are turned off.
+   Keep the slash at the end. */
+const PROGRAMS_SITE = "https://jmbenak71.github.io/lmc-programs/";
+
+/* Program tags for people, by directory name. Shown as "Program" on a person's
+   page and used by search (for example, typing "CIS" finds CIS faculty). */
 const PROGRAM_TAGS = {
   "Lisa Augustyniak": ["Business"],
   "William Baker": ["Criminal Justice"],
@@ -82,23 +92,66 @@ const VIDEO_LINK = "https://www.lakemichigancollege.edu/contact-us";
 const VIDEO_LINK_TITLE = "Questions about our programs?";
 
 /* Partner box on the welcome screen: logo, text, and a QR code for url.
-   Set to null to remove it. */
+   Set to null to remove it.
+   site: touching the box opens this website inside the kiosk ("" = QR code only).
+   mode: how the kiosk gets the site's pages
+     "auto" - the full site if the site allows it (see docs/berrientalent-web-team.md),
+              otherwise rebuilt from the site's content feed. Switches on its own.
+     "full" - only the full site
+     "text" - only the rebuilt pages */
 const PARTNER = {
   name: "Berrien Talent Collaborative",
   logo: "media/berrien-talent-collaborative.png",
   text: "Visit the Berrien Talent Collaborative online.",
-  url: "https://berrientalent.org/"
+  url: "https://berrientalent.org/",
+  site: "https://berrientalent.org/",
+  mode: "auto",
+  /* Shown at the bottom of the rebuilt pages (the full site shows its own footer).
+     Copied from the site's footer; update here if it changes there. */
+  contact: {
+    address: "2755 E Napier Ave, Benton Harbor, MI 49022 · Todd Center Room 2202",
+    phone: "(269) 927-1000",
+    emails: ["Craig@lakemichigancollege.edu", "jbauer@lakemichigancollege.edu"]
+  }
 };
 
 /* ---------- Directions to other buildings ----------
    Shown for people, offices, and maps in that building.
    text:  how to get there from the Todd Center
    phone: a link that opens directions on a phone, shown as a QR code
-   Building names: main, hanson, welch, mendel, beckwith, southhaven, niles */
+   Building names: main, hanson, welch, mendel, beckwith, southhaven, niles, allegan */
 const BUILDING_DIRECTIONS = {
+  hanson: {
+    text: "The Hanson Technology Center is the next building north of the Todd Center, a short walk up the sidewalk. The campus map shows the way.",
+    phone: "https://www.google.com/maps/dir/?api=1&destination=Hanson+Technology+Center%2C+Lake+Michigan+College%2C+Benton+Harbor%2C+MI&travelmode=walking"
+  },
+  main: {
+    text: "The Main Building is north of the Todd Center. Walk north past the Hanson Technology Center and cross the drive; the Main Building sits on the pond. The campus map shows the way.",
+    phone: "https://www.google.com/maps/dir/?api=1&destination=Lake+Michigan+College+Main+Building%2C+Benton+Harbor%2C+MI&travelmode=walking"
+  },
+  mendel: {
+    text: "The Mendel Center is northeast of the Todd Center. Walk north along Parking Lot 2; the Mendel Center is at the far end, east of the Main Building. The campus map shows the way.",
+    phone: "https://www.google.com/maps/dir/?api=1&destination=Mendel+Center%2C+Lake+Michigan+College%2C+Benton+Harbor%2C+MI&travelmode=walking"
+  },
+  beckwith: {
+    text: "Beckwith Hall, the student residence, is west of the Todd Center, across Parking Lot 1 and beside the track. The campus map shows the way.",
+    phone: "https://www.google.com/maps/dir/?api=1&destination=Beckwith+Hall%2C+Lake+Michigan+College%2C+Benton+Harbor%2C+MI&travelmode=walking"
+  },
   welch: {
     text: "The Welch Center for Wine & Viticulture is a separate building at 2774 E Empire Ave, north of the Todd Center.",
     phone: "https://www.google.com/maps/dir/?api=1&destination=Lake+Michigan+College+Welch+Center+for+Wine+%26+Viticulture%2C+2774+E+Empire+Ave%2C+Benton+Harbor%2C+MI+49022"
+  },
+  southhaven: {
+    text: "The South Haven Campus is a separate campus at 125 Veterans Blvd. in South Haven, about 25 miles north of Benton Harbor. Scan the code for driving directions.",
+    phone: "https://www.google.com/maps/dir/?api=1&destination=Lake+Michigan+College+South+Haven+Campus%2C+125+Veterans+Blvd%2C+South+Haven%2C+MI+49090"
+  },
+  niles: {
+    text: "The Bertrand Innovation Center (the Niles campus) is at 1905 Foundation Dr. in Niles, off US-31 in the Bertrand Crossing Industrial Park. Scan the code for driving directions.",
+    phone: "https://www.google.com/maps/dir/?api=1&destination=Lake+Michigan+College+Bertrand+Innovation+Center%2C+1905+Foundation+Dr%2C+Niles%2C+MI+49120"
+  },
+  allegan: {
+    text: "The Allegan Tech Center is at 2891 116th Ave. in Allegan, where Lake Michigan College offers classes and training. Scan the code for driving directions.",
+    phone: "https://www.google.com/maps/dir/?api=1&destination=Allegan+Tech+Center%2C+2891+116th+Ave%2C+Allegan%2C+MI+49010"
   }
 };
 
