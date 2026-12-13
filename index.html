@@ -370,8 +370,8 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
   <header>
     <img class="brandlogo" src="media/lmc-logo.png" alt="Lake Michigan College">
     <div class="bldg">
-      <h1>Todd Center</h1>
-      <p>Lake Michigan College, Benton Harbor Campus</p>
+      <h1 data-t="header.building">Todd Center</h1>
+      <p data-t="header.campus">Lake Michigan College, Benton Harbor Campus</p>
     </div>
     <div class="clock"><div class="t" id="time"></div><div class="d" id="date"></div></div>
   </header>
@@ -381,28 +381,28 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
       <div class="homegrid">
         <div class="homemain">
       <div class="tiles">
-        <button class="tile" data-go="people"><b>Find a person</b><span>Faculty and staff in the Todd Center, or anyone at LMC</span></button>
-        <button class="tile" data-go="offices"><b>Offices &amp; rooms</b><span>Offices, classrooms, study areas, and meeting rooms in the Todd Center</span></button>
-        <button class="tile" data-go="programs"><b>Programs</b><span>Degrees and certificates at LMC, by area of study</span></button>
-        <button class="tile" data-go="campus"><b>Elsewhere on campus</b><span>Financial Aid, Registration, Library, Bookstore, Tutoring</span></button>
+        <button class="tile" data-go="people"><b data-t="tile.people.title">Find a person</b><span data-t="tile.people.sub">Faculty and staff in the Todd Center, or anyone at LMC</span></button>
+        <button class="tile" data-go="offices"><b data-t="tile.offices.title">Offices &amp; rooms</b><span data-t="tile.offices.sub">Offices, classrooms, study areas, and meeting rooms in the Todd Center</span></button>
+        <button class="tile" data-go="programs"><b data-t="tile.programs.title">Programs</b><span data-t="tile.programs.sub">Degrees and certificates at LMC, by area of study</span></button>
+        <button class="tile" data-go="campus"><b data-t="tile.campus.title">Elsewhere on campus</b><span data-t="tile.campus.sub">Financial Aid, Registration, Library, Bookstore, Tutoring</span></button>
       </div>
       <div class="quick">
-        <button class="qb" data-go="map">Building map</button>
-        <button class="qb" data-place="restrooms">Restrooms</button>
-        <button class="qb" data-place="elevator">Elevator</button>
+        <button class="qb" data-go="map" data-t="quick.map">Building map</button>
+        <button class="qb" data-place="restrooms" data-t="quick.restrooms">Restrooms</button>
+        <button class="qb" data-place="elevator" data-t="quick.elevator">Elevator</button>
       </div>
         </div>
-        <aside class="events-panel" aria-label="Today's events">
-          <div class="ev-head"><h2>Today's events</h2><span id="events-status"></span></div>
+        <aside class="events-panel" aria-label="Today's events" data-t-aria="events.title">
+          <div class="ev-head"><h2 data-t="events.title">Today's events</h2><span id="events-status"></span></div>
           <div class="ev-list" id="events"></div>
-          <button class="ev-more" data-go="calendar">See upcoming events
+          <button class="ev-more" data-go="calendar"><span data-t="events.seeUpcoming">See upcoming events</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </aside>
       </div>
     </section>
 
     <section class="view hidden" id="v-list">
-      <div class="vhead"><div><h2 id="list-title"></h2><p id="list-sub"></p></div><div class="vtools"><button class="searchbtn hidden" id="list-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span></span></button><div class="seg hidden" id="scope" role="group" aria-label="Show people from"></div></div></div>
+      <div class="vhead"><div><h2 id="list-title"></h2><p id="list-sub"></p></div><div class="vtools"><button class="searchbtn hidden" id="list-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span></span></button><div class="seg hidden" id="scope" role="group" aria-label="Show people from" data-t-aria="scope.label"></div></div></div>
       <div class="chips" id="chips"></div>
       <div class="list" id="list"></div>
     </section>
@@ -411,7 +411,7 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
       <div class="search-wrap">
         <div class="searchrow">
           <div class="searchbox"><div style="flex:1"><span class="q" id="q"></span><span class="caret" aria-hidden="true"></span></div><span class="count" id="qcount" aria-live="polite"></span></div>
-          <div class="seg" id="sscope" role="group" aria-label="Search in"></div>
+          <div class="seg" id="sscope" role="group" aria-label="Search in" data-t-aria="search.scopeLabel"></div>
         </div>
         <div class="search-results"><div class="list" id="results"></div></div>
         <div class="kbd" id="kbd"></div>
@@ -419,19 +419,19 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
     </section>
 
     <section class="view hidden" id="v-cal">
-      <div class="vhead"><div><h2>Upcoming events</h2><p>Events in the Todd Center from the LMC calendar. Touch a day to see what's on.</p></div></div>
+      <div class="vhead"><div><h2 data-t="cal.title">Upcoming events</h2><p data-t="cal.sub">Events in the Todd Center from the LMC calendar. Touch a day to see what's on.</p></div></div>
       <div class="calwrap" id="cal"></div>
     </section>
 
     <section class="view progview hidden" id="v-programs">
       <p class="progmsg" id="prog-msg"></p>
-      <iframe id="prog-frame" class="hidden" title="Lake Michigan College programs"></iframe>
+      <iframe id="prog-frame" class="hidden" title="Lake Michigan College programs" data-t-title="programs.frameTitle"></iframe>
       <div class="kbd hidden" id="prog-kbd"></div>
     </section>
 
     <section class="view progview hidden" id="v-partner">
       <p class="progmsg ptnmsg" id="ptn-msg"></p>
-      <iframe id="ptn-frame" class="hidden" title="Berrien Talent Collaborative website"></iframe>
+      <iframe id="ptn-frame" class="hidden" title="Berrien Talent Collaborative website" data-t-title="partner.frameTitle"></iframe>
       <div class="contact hidden" id="ptn-qr"></div>
     </section>
 
@@ -441,10 +441,10 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
   <footer>
     <div class="navbtns">
       <button class="nb" id="back" disabled>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>Back
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg><span data-t="nav.back">Back</span>
       </button>
-      <button class="nb solid" id="home">Home</button>
-      <button class="nb" id="welcome">Welcome screen</button>
+      <button class="nb solid" id="home" data-t="nav.home">Home</button>
+      <button class="nb" id="welcome" data-t="nav.welcome">Welcome screen</button>
     </div>
     <small><span id="help-text">For help, visit the administrative office on your left.</span> <span id="kiosk-version"></span></small>
   </footer>
@@ -453,26 +453,26 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
 <div class="attract" id="attract">
   <div class="a-banner">
     <img class="brandlogo" src="media/lmc-logo.png" alt="Lake Michigan College">
-    <div><h1>Welcome to the Todd Center</h1><p>Lake Michigan College, Benton Harbor Campus</p></div>
+    <div><h1 data-t="welcome.title">Welcome to the Todd Center</h1><p data-t="header.campus">Lake Michigan College, Benton Harbor Campus</p></div>
     <div class="clockA"><span id="timeA"></span><small id="dateA"></small></div>
   </div>
   <div class="a-body">
     <div class="a-left">
       <div class="a-media">
-        <div class="a-video" id="a-video" role="button" aria-label="Programs video. Touch for a QR code to contact Lake Michigan College.">
+        <div class="a-video" id="a-video" role="button" aria-label="Programs video. Touch for a QR code to contact Lake Michigan College." data-t-aria="welcome.videoLabel">
           <video id="video" muted loop playsinline preload="auto" aria-hidden="true"></video>
           <button class="a-pause" id="a-pause">Pause video</button>
         </div>
-        <span class="a-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Touch the video to contact us</span>
+        <span class="a-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span data-t="welcome.videoHint">Touch the video to contact us</span></span>
       </div>
-      <button class="a-start" id="a-start">Touch here to search people, places or Career and Workforce academic programs
+      <button class="a-start" id="a-start"><span data-t="welcome.start">Touch here to search people, places or Career and Workforce academic programs</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="a-side">
-      <div class="events-panel a-events" aria-label="Today's events">
-        <div class="ev-head"><h2>Today's events</h2></div>
+      <div class="events-panel a-events" aria-label="Today's events" data-t-aria="events.title">
+        <div class="ev-head"><h2 data-t="events.title">Today's events</h2></div>
         <div class="ev-list" id="a-events"></div>
-        <button class="ev-more" data-cal>See upcoming events
+        <button class="ev-more" data-cal><span data-t="events.seeUpcoming">See upcoming events</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <div class="a-partner hidden" id="a-partner"></div>
@@ -486,10 +486,33 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
 document.write('<script src="data.js?_=' + Date.now() + '"><\/script>');
 </script>
 <script src="lib/qrcode.js"></script>
+<script src="lang.js"></script>
 <script>
 if (typeof PLACES === "undefined" || typeof ROOMS === "undefined" || typeof DIRECTORY_FIX === "undefined"){
   document.body.innerHTML = '<div style="font:600 1.6rem/1.5 system-ui,sans-serif;padding:3rem;max-width:40ch">The kiosk could not read <b>data.js</b>. The most recent edit to that file has a typo. Undo it in GitHub (History, then revert) and the kiosk will recover.</div>';
   throw new Error("data.js missing or invalid");
+}
+/* ---------- Wording (lang.js) ----------
+   t("key") gives the kiosk's wording in the current language, falling back to English.
+   {name} placeholders are filled from vars; values can also be functions of a count.
+   Values used inside HTML are written as HTML in lang.js (e.g. &amp;); values passed
+   in vars must already be escaped by the caller when they go into HTML. */
+let LANG = "en";
+function t(key, vars){
+  const lang = STRINGS[LANG] || {}, v = key in lang ? lang[key] : STRINGS.en[key];
+  if (v === undefined){ console.warn("No wording for", key); return key; }
+  if (typeof v === "function") return v(vars);
+  if (typeof v !== "string" || !vars) return v;
+  return v.replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
+}
+/* Dates and times: the board's own format in English, Spanish month and day names in Spanish. */
+const locale = () => LANG === "en" ? [] : "es-US";
+/* Fill in the page's fixed wording (elements marked data-t, data-t-aria, data-t-title). */
+function applyStatic(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll("[data-t-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.tAria)));
+  document.querySelectorAll("[data-t-title]").forEach(el => el.setAttribute("title", t(el.dataset.tTitle)));
 }
 /* ========================================================= */
 const $ = s => document.querySelector(s);
@@ -654,9 +677,9 @@ function roomCell(item){
   if (item.show) return `<span class="room">${esc(item.show)}</span>`;
   if (item.room && item.bkey === "todd") return `<span class="room">${esc(item.room)}</span>`;
   if (item.room) return `<span class="room${isCode(item.room) ? "" : " txt"}">${esc(item.room)}<small>${esc(shortBuilding(item))}</small></span>`;
-  if (item.bkey === "todd" && item.kind === "person") return `<span class="room ask">Ask at ${HELP_DESK}</span>`;
+  if (item.bkey === "todd" && item.kind === "person") return `<span class="room ask">${t("list.askAt", {desk: HELP_DESK})}</span>`;
   const where = shortBuilding(item);
-  return `<span class="room ask">${esc(where || "No room listed")}</span>`;
+  return `<span class="room ask">${esc(where || t("list.noRoom"))}</span>`;
 }
 function rowHTML(item, i){
   if (item.header) return `<div class="grouphead" ${item.letter ? `data-letter="${item.letter}"` : ""}>${esc(item.header)}</div>`;
@@ -671,7 +694,7 @@ function bindRows(container, items){
 const CAMPUS_ORDER = [BH, "South Haven Campus", "Niles Campus", "Allegan", "All campuses"];
 function grouped(items, sorter){
   const groups = {};
-  items.forEach(it => { const g = it.campus || "Campus not listed"; (groups[g] = groups[g] || []).push(it); });
+  items.forEach(it => { const g = it.campus || t("list.campusNotListed"); (groups[g] = groups[g] || []).push(it); });
   const names = Object.keys(groups).sort((a,b) => {
     const ia = CAMPUS_ORDER.indexOf(a), ib = CAMPUS_ORDER.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
@@ -682,7 +705,7 @@ function grouped(items, sorter){
 }
 /* Todd Center / All of LMC switch, used by Find a person and Search. */
 function scopeSwitch(el, scope){
-  el.innerHTML = [["todd","Todd Center"],["all","All of LMC"]].map(([k, l]) => `<button aria-pressed="${scope === k}" data-scope="${k}">${l}</button>`).join("");
+  el.innerHTML = [["todd", t("scope.todd")],["all", t("scope.all")]].map(([k, l]) => `<button aria-pressed="${scope === k}" data-scope="${k}">${esc(l)}</button>`).join("");
   el.querySelectorAll("[data-scope]").forEach(b => b.addEventListener("click", () => { current.scope = b.dataset.scope; render(); }));
 }
 function renderList(title, sub, items, opts = {}){
@@ -703,15 +726,15 @@ function renderList(title, sub, items, opts = {}){
   const sb = $("#list-search");
   if (opts.search){
     sb.classList.remove("hidden");
-    sb.querySelector("span").textContent = SEARCH[opts.search].button;
+    sb.querySelector("span").textContent = t(SEARCH[opts.search].button);
     sb.onclick = () => { query = ""; go({view:"search", filter:opts.search, scope:opts.scope || "todd"}); };
   } else sb.classList.add("hidden");
   const sc = $("#scope");
   if (opts.scope){ sc.classList.remove("hidden"); scopeSwitch(sc, opts.scope); }
   else sc.classList.add("hidden");
   const L = $("#list");
-  if (opts.loading){ L.innerHTML = `<div class="empty">${dirError && !dirLoaded ? "The directory is unavailable right now." : "Loading the directory..."}</div>`; return; }
-  if (!items.length){ L.innerHTML = `<div class="empty">${esc(opts.empty || "Nothing to show.")}</div>`; return; }
+  if (opts.loading){ L.innerHTML = `<div class="empty">${dirError && !dirLoaded ? t("list.unavailable") : t("list.loading")}</div>`; return; }
+  if (!items.length){ L.innerHTML = `<div class="empty">${esc(opts.empty || t("list.nothing"))}</div>`; return; }
   L.innerHTML = items.map(rowHTML).join("");
   bindRows(L, items);
   if (opts.more){
@@ -745,14 +768,14 @@ function mapHTML(bkey, floor, target, targetLabel, noElev, campusFor){
   const z = (!onCampus && target && tFloor === fl.n) ? current.zoom : 1;
   const inv = (1 / z).toFixed(3);
   let tabs = !P ? `<div class="ft single">${esc(C.name)}</div>`
-    : P.floors.length > 1 || withCampus ? P.floors.map(f => `<button class="ft" data-floor="${f.n}" aria-pressed="${!onCampus && f.n===fl.n}">${esc(f.label)}${f.n===destF?'<span class="tag">Destination</span>':''}${bkey === "todd" && f.n===YOU_ARE_HERE.floor && f.n!==destF?'<span class="tag" style="background:#1F5FB8">You are here</span>':''}</button>`).join("")
+    : P.floors.length > 1 || withCampus ? P.floors.map(f => `<button class="ft" data-floor="${f.n}" aria-pressed="${!onCampus && f.n===fl.n}">${esc(f.label)}${f.n===destF?`<span class="tag">${t("map.destination")}</span>`:''}${bkey === "todd" && f.n===YOU_ARE_HERE.floor && f.n!==destF?`<span class="tag" style="background:#1F5FB8">${t("map.youAreHere")}</span>`:''}</button>`).join("")
     : `<div class="ft single">${esc(P.name)}</div>`;
-  if (withCampus && P) tabs += `<button class="ft" data-floor="campus" aria-pressed="${onCampus}">Campus map</button>`;
+  if (withCampus && P) tabs += `<button class="ft" data-floor="campus" aria-pressed="${onCampus}">${t("map.campusMap")}</button>`;
   let pins = "";
-  if (onCampus && C.rooms.todd) pins += `<div class="pin yah" style="${pinStyle(C, C.rooms.todd, inv)}" aria-label="You are here">${STAR}</div>`;
+  if (onCampus && C.rooms.todd) pins += `<div class="pin yah" style="${pinStyle(C, C.rooms.todd, inv)}" aria-label="${esc(t("map.youAreHere"))}">${STAR}</div>`;
   if (isTodd && target && !noElev && target.f !== YOU_ARE_HERE.floor){
     const e = ROOMS["ELEV"+fl.n];
-    if (e) pins += `<div class="pin elev" style="${pinStyle(B, e, inv)}"><span class="lbl">Elevator</span></div>`;
+    if (e) pins += `<div class="pin elev" style="${pinStyle(B, e, inv)}"><span class="lbl">${t("map.elevator")}</span></div>`;
   }
   if (isTodd && YOU_ARE_HERE.floor === fl.n){
     pins += `<div class="pin yah" style="${pinStyle(B, YOU_ARE_HERE, inv)}" aria-label="${esc(YOU_ARE_HERE.label)}">${STAR}</div>`;   // named in the legend
@@ -762,22 +785,22 @@ function mapHTML(bkey, floor, target, targetLabel, noElev, campusFor){
     const tq = onMap(B, target);
     const xr = (tq.x - B.crop.x0) / (B.crop.x1 - B.crop.x0);
     const right = (xr > 0.84 ? " right" : "") + ((tq.y - B.crop.y0) / (B.crop.y1 - B.crop.y0) < 0.16 ? " below" : "");
-    pins += `<div class="pin target${right}${target.approx ? " approx" : ""}" style="${pinStyle(B, target, inv)}"><span class="ring"></span><div class="dot"></div><span class="lbl">${esc(targetLabel)}${target.approx ? " (area)" : ""}</span></div>`;
+    pins += `<div class="pin target${right}${target.approx ? " approx" : ""}" style="${pinStyle(B, target, inv)}"><span class="ring"></span><div class="dot"></div><span class="lbl">${esc(targetLabel)}${target.approx ? t("map.area") : ""}</span></div>`;
     origin = `${pct(tq.x,B.crop.x0,B.crop.x1)} ${pct(tq.y,B.crop.y0,B.crop.y1)}`;
   }
   const full = !!current.full;
   const icon = full
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-  const zoomBtn = (!onCampus && target && tFloor === fl.n) ? `<button class="mapz" id="mapz">${current.zoom > 1 ? "Zoom out" : "Zoom in"}</button>` : "";
+  const zoomBtn = (!onCampus && target && tFloor === fl.n) ? `<button class="mapz" id="mapz">${current.zoom > 1 ? t("map.zoomOut") : t("map.zoomIn")}</button>` : "";
   const legend = onCampus
-    ? `${target ? '<span><i style="background:var(--red)"></i>Destination</span>' : ""}<span class="yahkey">${STAR}You are here (Todd Center)</span>`
+    ? `${target ? `<span><i style="background:var(--red)"></i>${t("map.destination")}</span>` : ""}<span class="yahkey">${STAR}${t("map.youAreHereTodd")}</span>`
     : isTodd
-    ? `<span><i style="background:var(--red)"></i>Destination</span><span class="yahkey">${STAR}${esc(YOU_ARE_HERE.label)}</span><span><i style="background:#F4B6B6"></i>Severe weather shelter</span>`
-    : `<span><i style="background:var(--red)"></i>Destination</span><span><i style="background:#F4B6B6"></i>Severe weather shelter</span><span>${esc(B.name)}</span>`;
+    ? `<span><i style="background:var(--red)"></i>${t("map.destination")}</span><span class="yahkey">${STAR}${esc(YOU_ARE_HERE.label)}</span><span><i style="background:#F4B6B6"></i>${t("map.shelter")}</span>`
+    : `<span><i style="background:var(--red)"></i>${t("map.destination")}</span><span><i style="background:#F4B6B6"></i>${t("map.shelter")}</span><span>${esc(B.name)}</span>`;
   return `<div class="mapcard${full ? " full" : ""}">
-    <div class="floortabs">${tabs}${zoomBtn}<button class="mapx" id="mapx">${icon}${full ? "Close map" : "Full screen"}</button></div>
-    <div class="mapstage"><div class="mapbox" data-ar="${fl.w / fl.h}"><div class="mapzoom" style="transform:scale(${z});transform-origin:${origin}"><img alt="${onCampus ? "Map of the Benton Harbor campus" : esc(fl.label) + " plan of " + esc(B.name)}" src="${esc(fl.img)}">${pins}</div></div></div>
+    <div class="floortabs">${tabs}${zoomBtn}<button class="mapx" id="mapx">${icon}${full ? t("map.closeMap") : t("map.fullScreen")}</button></div>
+    <div class="mapstage"><div class="mapbox" data-ar="${fl.w / fl.h}"><div class="mapzoom" style="transform:scale(${z});transform-origin:${origin}"><img alt="${onCampus ? esc(t("map.campusAlt")) : esc(t("map.planAlt", {floor: fl.label, building: B.name}))}" src="${esc(fl.img)}">${pins}</div></div></div>
     <div class="maplegend">${legend}</div>
   </div>`;
 }
@@ -809,23 +832,22 @@ function qrSVG(text, label){
   catch (err){ console.warn("QR code failed:", err.message || err); return ""; }
 }
 function phoneCard(bkey){
-  const d = BDIR[bkey], svg = d && qrSVG(d.phone, "QR code for directions to " + (BUILDING_NAME[bkey] || "this building"));
-  return svg ? `<div class="phonedir"><div class="qrbox">${svg}</div><div><b>Directions on your phone</b>
-    <p>Scan with your phone camera to open directions to the ${esc(BUILDING_NAME[bkey] || "building")} in Google Maps.</p></div></div>` : "";
+  const d = BDIR[bkey], svg = d && qrSVG(d.phone, t("dir.phoneQR", {building: BUILDING_NAME[bkey] || t("dir.thisBuilding")}));
+  return svg ? `<div class="phonedir"><div class="qrbox">${svg}</div><div><b>${t("dir.phoneTitle")}</b>
+    <p>${t("dir.phoneText", {building: esc(BUILDING_NAME[bkey] || t("dir.building"))})}</p></div></div>` : "";
 }
-const WING = {A:"A-wing", B:"B-wing", C:"C-wing", D:"D-wing", L:"L-wing", S:"S-wing"};
 function directions(loc, item){
   if (!loc) return "";
   if (loc.b === "todd"){
     const fn = FLOOR_NAME[loc.f];
-    if (loc.f === YOU_ARE_HERE.floor) return `<strong>${fn} (this floor).</strong> ${esc(loc.area || "")}`;
-    return `<strong>${fn}.</strong> Take the elevator or the spiral stairs in the lobby. ${esc(loc.area || "")}`;
+    if (loc.f === YOU_ARE_HERE.floor) return `<strong>${t("dir.thisFloor", {floor: fn})}</strong> ${esc(loc.area || "")}`;
+    return `<strong>${t("dir.otherFloor", {floor: fn})}</strong> ${t("dir.takeStairs")} ${esc(loc.area || "")}`;
   }
   const B = BUILDINGS[loc.b], fl = B.floors.find(f => f.n === loc.f);
-  const head = [B.name, B.floors.length > 1 && fl ? fl.label.toLowerCase() : "", loc.wing ? (WING[loc.wing] || loc.wing + "-wing") : ""].filter(Boolean).join(", ") + ".";
-  const approx = loc.approx ? "The exact room isn't marked on this floor plan, so the pin shows the general area. " : "";
+  const head = [B.name, B.floors.length > 1 && fl ? fl.label.toLowerCase() : "", loc.wing ? t("dir.wing", {wing: loc.wing}) : ""].filter(Boolean).join(", ") + ".";
+  const approx = loc.approx ? t("dir.approx") : "";
   const other = BDIR[loc.b] && BDIR[loc.b].text ? esc(BDIR[loc.b].text)
-    : B.campus === BH ? "This is in another building on the Benton Harbor campus." : `This is at the ${B.name}.`;
+    : B.campus === BH ? t("dir.otherBuilding") : t("dir.atBuilding", {building: B.name});
   return `<strong>${esc(head)}</strong> ${approx}${other}`;
 }
 
@@ -839,34 +861,34 @@ function renderDetail(item){
   else loc = lookupRoom(bkey, item.room);
 
   const inTodd = bkey === "todd";
-  const where = inTodd ? "Todd Center" : [item.buildingName, item.campus && item.campus !== item.buildingName ? item.campus : ""].filter(Boolean).join(", ");
+  const where = inTodd ? t("detail.toddCenter") : [item.buildingName, item.campus && item.campus !== item.buildingName ? item.campus : ""].filter(Boolean).join(", ");
   let plate;
   if (item.show){
-    plate = `<div class="bigroom" style="font-size:clamp(2.8rem,6vw,6rem)">${esc(item.show)}</div><div class="where">Todd Center</div>`;
+    plate = `<div class="bigroom" style="font-size:clamp(2.8rem,6vw,6rem)">${esc(item.show)}</div><div class="where">${t("detail.toddCenter")}</div>`;
   } else if (item.room){
-    plate = `<div class="bigroom${isCode(item.room) ? "" : " txt"}">${esc(item.room)}</div><div class="where">${esc(where || "Room listed in the directory")}</div>`;
+    plate = `<div class="bigroom${isCode(item.room) ? "" : " txt"}">${esc(item.room)}</div><div class="where">${esc(where || t("detail.roomListed"))}</div>`;
   } else if (inTodd && item.kind === "person"){
     plate = `<div class="bigroom">${HELP_DESK}</div>
-      <div class="where">No office is listed. Career &amp; Workforce Education in ${HELP_DESK} can help you reach this person.</div>`;
+      <div class="where">${t("detail.noOfficeTodd", {desk: HELP_DESK})}</div>`;
   } else {
-    plate = `<div class="bigroom" style="font-size:clamp(2rem,4.2vw,3.8rem);line-height:1">${esc(where || "Location not listed")}</div>
-      <div class="where">No room is listed in the directory${item.phone || item.email ? ". Use the phone or email below." : "."}</div>`;
+    plate = `<div class="bigroom" style="font-size:clamp(2rem,4.2vw,3.8rem);line-height:1">${esc(where || t("detail.locationNotListed"))}</div>
+      <div class="where">${item.phone || item.email ? t("detail.noRoomContact") : t("detail.noRoom")}</div>`;
   }
   const helpLoc = (!item.room && inTodd && item.kind === "person") ? (p => ({b:"todd", f:p.floor, x:p.x, y:p.y, area:p.area}))(ROOMS[HELP_DESK.replace("TC-","")]) : null;
   const mapLoc = loc || helpLoc;
   const custom = item.directions ? esc(item.directions) : "";
   const away = !inTodd && BDIR[bkey] && BDIR[bkey].text ? `<strong>${esc(BUILDING_NAME[bkey] || "")}.</strong> ${esc(BDIR[bkey].text)}` : "";
-  const dir = custom || (item.multi && mapLoc ? `<strong>On both floors.</strong> ${esc(mapLoc.area)}` : directions(mapLoc, item) || away);
+  const dir = custom || (item.multi && mapLoc ? `<strong>${t("detail.bothFloors")}</strong> ${esc(mapLoc.area)}` : directions(mapLoc, item) || away);
   if (dir) plate += `<div class="dir">${dir}</div>`;
 
   let dl = "";
-  if (item.phone) dl += `<dt>Phone</dt><dd>${esc(item.phone)}</dd>`;
-  if (item.email) dl += `<dt>Email</dt><dd>${esc(item.email)}</dd>`;
-  if (item.kind === "person" && item.dept) dl += `<dt>Department</dt><dd>${esc(item.dept)}</dd>`;
+  if (item.phone) dl += `<dt>${t("detail.phone")}</dt><dd>${esc(item.phone)}</dd>`;
+  if (item.email) dl += `<dt>${t("detail.email")}</dt><dd>${esc(item.email)}</dd>`;
+  if (item.kind === "person" && item.dept) dl += `<dt>${t("detail.department")}</dt><dd>${esc(item.dept)}</dd>`;
   if (item.kind === "person" && item.programs && item.programs.length)
-    dl += `<dt>Program</dt><dd>${item.programs.map(p => esc(PROGRAM_LABEL[p])).join(", ")}</dd>`;
+    dl += `<dt>${t("detail.program")}</dt><dd>${item.programs.map(p => esc(PROGRAM_LABEL[p])).join(", ")}</dd>`;
   const note = item.kind === "person" && item.room
-    ? `<div class="note">Office hours change each semester. Check the schedule posted outside the office or send an email to set a time.</div>` : "";
+    ? `<div class="note">${t("detail.officeHours")}</div>` : "";
 
   const left = `<div class="dleft"><div class="plate">${plate}</div>${inTodd ? "" : phoneCard(bkey)}
     <div class="info"><h2>${esc(item.name)}</h2><div class="title">${esc(item.title || "")}</div>
@@ -891,24 +913,14 @@ function renderDetail(item){
   }
 }
 
-const MAP_INFO = {
-  campus: `<div class="dir">The star shows the Todd Center, where you are, at the south end of campus between Parking Lots 1 and 2.</div></div>
-    <div class="info"><h2>Buildings</h2><ul><li><b>Hanson Technology Center:</b> just north of the Todd Center</li><li><b>Main Building:</b> north, on the pond</li><li><b>Mendel Center:</b> northeast, past Parking Lot 2</li><li><b>Beckwith Hall:</b> west, across Parking Lot 1</li><li><b>Welch Center:</b> far north, by Parking Lot 5</li></ul></div>`,
-  todd: `<div class="dir">Room numbers starting with 1 are on the ground floor. Room numbers starting with 2 are on the second floor. Take the elevator or the spiral stairs in the lobby between floors.</div></div>
-    <div class="info"><h2>What's where</h2><ul>
-      <li><b>Ground floor:</b> Career &amp; Workforce Education offices (1201 to 1215), Student Commons, classrooms 1303 to 1413</li>
-      <li><b>Second floor:</b> faculty offices (2202 to 2216), Financial Services (2301), Study / TLC Lab, classrooms 2107 to 2413</li>
-      <li><b>Restrooms:</b> north wing on both floors</li></ul></div>`,
-  main: `<div class="dir">Rooms are named by wing and floor. In C-229, C is the wing and 2 is the floor.</div></div>
-    <div class="info"><h2>Wings</h2><ul><li><b>A-wing:</b> center, with Student Services and the Welcome Center</li><li><b>B-wing:</b> east</li><li><b>C-wing:</b> west</li><li><b>L-wing:</b> north, with the Library</li><li><b>D-wing:</b> south, with the gym and lecture halls</li></ul></div>`
-};
+const MAP_INFO = {campus: "mapinfo.campus", todd: "mapinfo.todd", main: "mapinfo.main"};   // wording in lang.js
 function renderMap(){
   show("detail");
   const bkey = current.bkey && BUILDINGS[current.bkey] ? current.bkey : "todd";
   const B = BUILDINGS[bkey];
   if (current.floor == null) current.floor = bkey === "todd" ? YOU_ARE_HERE.floor : B.floors[0].n;
   const picker = MAP_ORDER.filter(k => BUILDINGS[k]).map(k => `<button class="chip" data-bk="${k}" aria-pressed="${k===bkey}">${esc(BUILDINGS[k].name)}</button>`).join("");
-  const info = MAP_INFO[bkey] || `<div class="dir">${esc(BDIR[bkey] && BDIR[bkey].text || B.campus)}</div></div>${phoneCard(bkey)}<div class="info"></div>`;
+  const info = MAP_INFO[bkey] ? t(MAP_INFO[bkey]) : `<div class="dir">${esc(BDIR[bkey] && BDIR[bkey].text || B.campus)}</div></div>${phoneCard(bkey)}<div class="info"></div>`;
   const left = `<div class="dleft"><div class="chips mapchips">${picker}</div><div class="plate"><div class="bigroom" style="font-size:clamp(2.4rem,5vw,5rem)">${esc(B.name)}</div>
     <div class="where">${esc(B.floors.map(f => f.label).join(", "))}</div>${info}</div>`;
   $("#detail").innerHTML = left + mapHTML(bkey, current.floor, null, "");
@@ -939,21 +951,19 @@ function score(item, q){
   return s;
 }
 /* Each section's search: which entries it covers and what it tells the visitor. */
-const SEARCH = {
-  people: {button:"Search people", match: i => i.kind === "person", ph:"Type a name",
-    hint:'Type a first or last name, like "Kelly."'},
-  places: {button:"Search offices & rooms", match: i => i.kind !== "person", ph:"Type an office or room",
-    hint:'Type an office like "Financial Aid," a room like "Commons," or a room number like "1303."'},
-  programs: {button:"Search programs", match: i => i.kind === "person" && i.programs && i.programs.length, scope:false,
-    ph:"Type a name or program", hint:'Type a name, or a program like "CIS" or "Criminal Justice."'},
-  campus: {button:"Search offices", match: i => i.kind === "office" && i.bkey !== "todd", scope:false,
-    ph:"Type an office", hint:'Type an office, like "Financial Aid" or "Library."'}
+const SEARCH = {   // button, ph (placeholder) and hint are wording keys in lang.js
+  people: {button:"search.people.button", match: i => i.kind === "person", ph:"search.people.ph", hint:"search.people.hint"},
+  places: {button:"search.places.button", match: i => i.kind !== "person", ph:"search.places.ph", hint:"search.places.hint"},
+  programs: {button:"search.programs.button", match: i => i.kind === "person" && i.programs && i.programs.length, scope:false,
+    ph:"search.programs.ph", hint:"search.programs.hint"},
+  campus: {button:"search.campus.button", match: i => i.kind === "office" && i.bkey !== "todd", scope:false,
+    ph:"search.campus.ph", hint:"search.campus.hint"}
 };
 function renderSearch(){
   show("search");
   const S = SEARCH[current.filter] || SEARCH.people;
   $("#q").textContent = query;
-  $("#q").dataset.ph = S.ph;
+  $("#q").dataset.ph = t(S.ph);
   const R = $("#results"), C = $("#qcount");
   const scoped = S.scope !== false;
   const scope = scoped ? (current.scope || "todd") : "all", inTodd = scope === "todd";
@@ -961,7 +971,7 @@ function renderSearch(){
   if (scoped){ ss.classList.remove("hidden"); scopeSwitch(ss, scope); } else ss.classList.add("hidden");
   C.textContent = "";
   if (!query.trim()){
-    R.innerHTML = `<div class="empty">${esc(S.hint)}${inTodd ? " Showing the Todd Center. Touch All of LMC to search the whole college." : ""}</div>`;
+    R.innerHTML = `<div class="empty">${esc(t(S.hint))}${inTodd ? t("search.toddHint") : ""}</div>`;
     return;
   }
   const all = ALL.filter(S.match).map(i => [score(i, query), i]).filter(x => x[0] >= 0).sort((a,b) => b[0]-a[0] || a[1].name.localeCompare(b[1].name)).map(x => x[1]);
@@ -969,14 +979,14 @@ function renderSearch(){
   const items = (inTodd ? here : all).slice(0, 60);
   const elsewhere = all.length - here.length;
   const moreBtn = inTodd && elsewhere
-    ? `<button class="morebtn" id="search-more">Show ${elsewhere === 1 ? "1 match" : elsewhere + " matches"} elsewhere at LMC</button>` : "";
+    ? `<button class="morebtn" id="search-more">${t("search.elsewhere", elsewhere)}</button>` : "";
   if (!items.length){
     R.innerHTML = inTodd && elsewhere
-      ? `<div class="empty">Nothing in the Todd Center matches "${esc(query)}."</div>${moreBtn}`
-      : `<div class="empty">Nothing matches "${esc(query)}." Check the spelling, try fewer letters, or ask at Career &amp; Workforce Education in ${HELP_DESK}.</div>`;
+      ? `<div class="empty">${t("search.noneTodd", {q: esc(query)})}</div>${moreBtn}`
+      : `<div class="empty">${t("search.none", {q: esc(query), desk: HELP_DESK})}</div>`;
   } else {
-    const n = items.length === 1 ? "1 match" : `${items.length === 60 ? "60+" : items.length} matches`;
-    C.textContent = inTodd ? n + " in the Todd Center" : n;
+    const n = items.length === 60 ? t("search.countMax") : t("search.count", items.length);
+    C.textContent = inTodd ? n + t("search.inTodd") : n;
     R.innerHTML = items.map(rowHTML).join("") + moreBtn;
     bindRows(R, items);
   }
@@ -987,7 +997,7 @@ function renderSearch(){
 function keyboardHTML(done){
   const rows = ["1234567890","QWERTYUIOP","ASDFGHJKL-","ZXCVBNM"];
   let h = rows.map(r => `<div class="kr">${[...r].map(c => `<button class="k" data-k="${c}">${c}</button>`).join("")}</div>`).join("");
-  h += `<div class="kr"><button class="k mid" data-k="CLEAR">Clear</button><button class="k wide" data-k=" ">Space</button><button class="k mid" data-k="DEL" aria-label="Delete">Delete</button>${done ? `<button class="k mid done" data-k="DONE">Done</button>` : ""}</div>`;
+  h += `<div class="kr"><button class="k mid" data-k="CLEAR">${t("key.clear")}</button><button class="k wide" data-k=" ">${t("key.space")}</button><button class="k mid" data-k="DEL" aria-label="${esc(t("key.delete"))}">${t("key.delete")}</button>${done ? `<button class="k mid done" data-k="DONE">${t("key.done")}</button>` : ""}</div>`;
   return h;
 }
 function buildKeyboard(){
@@ -1013,19 +1023,19 @@ function render(){
     const scope = s.scope || "todd";
     const people = DIR.filter(d => d.kind === "person" && (scope === "all" || d.bkey === "todd"));
     if (scope === "all")
-      renderList("Find a person", "Everyone in the LMC directory. Benton Harbor campus first, sorted by last name", grouped(people, byName), {letters:true, scope, search:"people", loading:!dirLoaded});
+      renderList(t("list.people.title"), t("list.people.subAll"), grouped(people, byName), {letters:true, scope, search:"people", loading:!dirLoaded});
     else
-      renderList("Find a person", "Faculty and staff in the Todd Center, sorted by last name", people.sort(byName), {letters:true, scope, search:"people", loading:!dirLoaded,
-        empty:"No one in the directory is listed in the Todd Center.",
-        more:{label:"Not listed here? Show everyone at LMC", go:() => { current.scope = "all"; render(); }}});
+      renderList(t("list.people.title"), t("list.people.subTodd"), people.sort(byName), {letters:true, scope, search:"people", loading:!dirLoaded,
+        empty:t("list.people.empty"),
+        more:{label:t("list.people.more"), go:() => { current.scope = "all"; render(); }}});
   } else if (s.view === "offices"){
     const items = [...DIR.filter(d => d.kind === "office" && d.bkey === "todd").sort((a,b) => a.name.localeCompare(b.name)), ...PLACES.map(p => ({...p, kind:"place", bkey:"todd", campus:BH, buildingName:"Todd Center"}))];
-    renderList("Offices & rooms", "Everything in the Todd Center", items, {search:"places"});
+    renderList(t("list.offices.title"), t("list.offices.sub"), items, {search:"places"});
   } else if (s.view === "programs") renderPrograms();
   else if (s.view === "partner") renderPartner();
   else if (s.view === "campus"){
     const offices = DIR.filter(d => d.kind === "office" && d.bkey !== "todd");
-    renderList("Elsewhere on campus", "Offices in other buildings and at other campuses", grouped(offices, (a,b) => a.name.localeCompare(b.name)), {search:"campus", loading:!dirLoaded});
+    renderList(t("list.campus.title"), t("list.campus.sub"), grouped(offices, (a,b) => a.name.localeCompare(b.name)), {search:"campus", loading:!dirLoaded});
   }
 }
 
@@ -1068,7 +1078,7 @@ function renderPrograms(){
   if (progShown === page && !f.classList.contains("hidden")) return;
   hideProgKbd();
   progShown = page;
-  msg.textContent = "Loading programs…"; msg.classList.remove("hidden"); f.classList.add("hidden");
+  msg.textContent = t("programs.loading"); msg.classList.remove("hidden"); f.classList.add("hidden");
   progLoad(page).then(({html, hash}) => {
     if (progShown !== page) return;
     f.onload = () => {
@@ -1081,7 +1091,7 @@ function renderPrograms(){
     console.warn("Programs load failed:", err.message || err);
     if (progShown !== page) return;
     progShown = null;
-    msg.textContent = "Programs aren't available right now. Please ask at Career & Workforce Education in " + HELP_DESK + ".";
+    msg.textContent = t("programs.unavailable", {desk: HELP_DESK});
   });
 }
 function progJump(d, id){
@@ -1225,18 +1235,18 @@ async function ptnText(url){
 function ptnFooter(){
   const c = PTN.contact; if (!c) return "";
   const emails = (c.emails || []).map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join("<br>");
-  return `<footer class="ptn-foot"><h2>Contact Us</h2>${c.address ? `<p>${esc(c.address)}</p>` : ""}${c.phone ? `<p>${esc(c.phone)}</p>` : ""}${emails ? `<p>${emails}</p>` : ""}</footer>`;
+  return `<footer class="ptn-foot"><h2>${t("partner.contactUs")}</h2>${c.address ? `<p>${esc(c.address)}</p>` : ""}${c.phone ? `<p>${esc(c.phone)}</p>` : ""}${emails ? `<p>${emails}</p>` : ""}</footer>`;
 }
 /* Email links can't open a mail program on the kiosk, so they show a QR code people can
    scan to write the email on their phone. */
 function ptnEmailQR(href){
   const addr = decodeURIComponent(href.replace(/^mailto:/i, "").split("?")[0]);
-  const svg = qrSVG(href, "QR code to email " + addr);
+  const svg = qrSVG(href, t("email.qrAlt", {address: addr}));
   if (!svg) return;
   $("#ptn-qr").innerHTML = `<div class="card"><div class="qrbox">${svg}</div><div>
-    <h2>Send an email</h2><p>Scan with your phone camera to write an email to:</p>
+    <h2>${t("email.title")}</h2><p>${t("email.text")}</p>
     <p class="url">${esc(addr)}</p>
-    <div class="qrbtns"><button class="close" data-close>Close</button></div></div></div>`;
+    <div class="qrbtns"><button class="close" data-close>${t("qr.close")}</button></div></div></div>`;
   $("#ptn-qr").classList.remove("hidden");
 }
 $("#ptn-qr").addEventListener("click", e => { if (e.target.closest("[data-close]") || !e.target.closest(".card")) $("#ptn-qr").classList.add("hidden"); });
@@ -1257,7 +1267,7 @@ function renderPartner(){
   const f = $("#ptn-frame"), msg = $("#ptn-msg");
   if (ptnShown === page && !f.classList.contains("hidden")) return;
   ptnShown = page;
-  msg.innerHTML = "Loading…"; msg.classList.remove("hidden"); f.classList.add("hidden");
+  msg.textContent = t("partner.loading"); msg.classList.remove("hidden"); f.classList.add("hidden");
   ptnLoad(page).then(({html, mode}) => {
     if (ptnShown !== page) return;
     f.dataset.mode = mode;
@@ -1271,8 +1281,8 @@ function renderPartner(){
     console.warn("Partner site load failed:", err.message || err);
     if (ptnShown !== page) return;
     ptnShown = null;
-    const svg = qrSVG(PTN.url || PTN.site, "QR code for " + (PTN.name || "their") + " website");
-    msg.innerHTML = `${svg ? `<span class="qrbox">${svg}</span>` : ""}<span>The ${esc(PTN.name || "partner")} website isn't available on the kiosk right now. Scan the code to visit it on your phone.</span>`;
+    const svg = qrSVG(PTN.url || PTN.site, t("partner.qrAlt", {name: PTN.name || t("partner.their")}));
+    msg.innerHTML = `${svg ? `<span class="qrbox">${svg}</span>` : ""}<span>${t("partner.unavailable", {name: esc(PTN.name || t("partner.partner"))})}</span>`;
   });
 }
 function ptnWire(d, hash){
@@ -1314,10 +1324,10 @@ setInterval(loadDirectory, 60 * 60 * 1000);
 /* Clock */
 function tick(){
   const d = new Date();
-  const t = d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
-  const ds = d.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric"});
-  $("#time").textContent = t; $("#date").textContent = ds;
-  $("#timeA").textContent = t; $("#dateA").textContent = ds;
+  const tm = d.toLocaleTimeString(locale(), {hour:"numeric", minute:"2-digit"});
+  const ds = d.toLocaleDateString(locale(), {weekday:"long", month:"long", day:"numeric"});
+  $("#time").textContent = tm; $("#date").textContent = ds;
+  $("#timeA").textContent = tm; $("#dateA").textContent = ds;
 }
 tick(); setInterval(tick, 10000);
 
@@ -1372,7 +1382,7 @@ function parseTime(s){
 }
 function fmtTime(mins){
   if (mins == null) return "";
-  let h = Math.floor(mins / 60), m = mins % 60, ap = h >= 12 ? "PM" : "AM";
+  let h = Math.floor(mins / 60), m = mins % 60, ap = h >= 12 ? t("time.pm") : t("time.am");
   h = h % 12 || 12;
   return `${h}:${String(m).padStart(2,"0")} ${ap}`;
 }
@@ -1420,19 +1430,19 @@ function todaysEvents(){
 }
 
 /* Shown when there are no more events today. To change the link, regenerate qr-space-use.svg too. */
-const SPACE_PROMO = `<div class="ev-promo"><img src="qr-space-use.svg" alt="QR code to request a space">
-  <div><h3>Host your event here</h3>
-    <b>Scan with your phone camera to request a space.</b>
+const SPACE_PROMO = () => `<div class="ev-promo"><img src="qr-space-use.svg" alt="${esc(t("promo.alt"))}">
+  <div><h3>${t("promo.title")}</h3>
+    <b>${t("promo.scan")}</b>
     <div class="url">lakemichigancollege.edu/<wbr>community/<wbr>space&#8209;use</div></div>
 </div>`;
 function eventRowHTML(e, i){
   const room = roomFromLocation(e.location);
-  const time = e.start == null ? "All day" : fmtTime(e.start);
-  const until = e.end != null ? `until ${fmtTime(e.end)}` : "";
+  const time = e.start == null ? t("events.allDay") : fmtTime(e.start);
+  const until = e.end != null ? t("events.until", {time: fmtTime(e.end)}) : "";
   return `<button class="ev${e.now ? " now" : ""}${room ? "" : " noroom"}" data-ev="${i}" ${room ? "" : "tabindex=\"-1\""}>
-    <div class="ev-time"><b>${esc(time)}</b><span>${e.now ? "Now" + (e.end != null ? ", until " + fmtTime(e.end) : "") : esc(until)}</span></div>
+    <div class="ev-time"><b>${esc(time)}</b><span>${e.now ? (e.end != null ? t("events.nowUntil", {time: fmtTime(e.end)}) : t("events.now")) : esc(until)}</span></div>
     <div class="ev-body"><div class="ev-title">${esc(e.title)}</div>
-      ${e.location ? `<div class="ev-loc">${esc(e.location)}${room ? '<span class="ev-map">Map</span>' : ""}</div>` : ""}
+      ${e.location ? `<div class="ev-loc">${esc(e.location)}${room ? `<span class="ev-map">${t("events.map")}</span>` : ""}</div>` : ""}
       ${e.details ? `<div class="ev-det">${esc(e.details)}</div>` : ""}</div>
   </button>`;
 }
@@ -1441,7 +1451,7 @@ function bindEventRows(box, list){
   box.querySelectorAll(".ev").forEach(b => b.addEventListener("click", () => {
     const e = list[+b.dataset.ev]; const room = roomFromLocation(e.location);
     if (!room) return;
-    go({view:"detail", item:{kind:"place", name:e.title, title:[e.start!=null?fmtTime(e.start)+(e.end!=null?" to "+fmtTime(e.end):""):"", e.details].filter(Boolean).join(". "), room:"TC-"+room}});
+    go({view:"detail", item:{kind:"place", name:e.title, title:[e.start!=null?(e.end!=null?t("events.timeRange", {start: fmtTime(e.start), end: fmtTime(e.end)}):fmtTime(e.start)):"", e.details].filter(Boolean).join(". "), room:"TC-"+room}});
   }));
 }
 function renderEvents(){
@@ -1450,9 +1460,9 @@ function renderEvents(){
   const {covered, list: all} = todayAll(), today = all.length;
   let h = "";
   if (!covered){
-    h = `<div class="ev-empty">${eventsLoaded || eventsError ? "Today's events aren't available right now." : "Loading today's events..."}</div>`;
+    h = `<div class="ev-empty">${eventsLoaded || eventsError ? t("events.unavailable") : t("events.loading")}</div>`;
   } else if (!list.length){
-    h = `<div class="ev-empty">${today ? "That's all for today." : "No events are scheduled in the Todd Center today."}</div>${SPACE_PROMO}`;
+    h = `<div class="ev-empty">${today ? t("events.allDone") : t("events.none")}</div>${SPACE_PROMO()}`;
   } else {
     h = list.map(eventRowHTML).join("");
   }
@@ -1461,7 +1471,7 @@ function renderEvents(){
   const wb = $("#a-events");   // the same list on the welcome screen
   if (wb){ wb.innerHTML = h; bindEventRows(wb, list); }
   const st = $("#events-status");
-  if (st) st.textContent = eventsError && eventsLoaded ? "Showing the last saved list" : "";
+  if (st) st.textContent = eventsError && eventsLoaded ? t("events.lastSaved") : "";
 }
 
 /* Events come from events.json, which a GitHub Action fills from the
@@ -1566,7 +1576,7 @@ function renderCalendar(){
   if (!current.month) current.month = dayKey(thisMonth);
   if (!current.day) current.day = todayK;
   const m = parseDate(current.month), y = m.getFullYear(), mo = m.getMonth();
-  const monthName = m.toLocaleDateString([], {month:"long", year:"numeric"});
+  const monthName = m.toLocaleDateString(locale(), {month:"long", year:"numeric"});
   const days = new Date(y, mo + 1, 0).getDate(), lead = new Date(y, mo, 1).getDay();
 
   let cells = "";
@@ -1574,29 +1584,28 @@ function renderCalendar(){
   for (let d = 1; d <= days; d++){
     const date = new Date(y, mo, d), k = dayKey(date), n = (map[k] || []).length;
     const off = k < todayK || !covered(k);
-    const label = date.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric"}) + (off ? "" : n ? `, ${n} event${n > 1 ? "s" : ""}` : ", no events");
+    const label = date.toLocaleDateString(locale(), {weekday:"long", month:"long", day:"numeric"}) + (off ? "" : n ? t("cal.dayEvents", n) : t("cal.dayNone"));
     cells += `<button class="cday${k === todayK ? " today" : ""}" data-day="${k}" aria-pressed="${k === current.day}" aria-label="${esc(label)}" ${off ? "disabled" : ""}>
       <span>${d}</span>${n && !off ? `<span class="cnt">${n}</span>` : ""}</button>`;
   }
-  const lastShown = lastKey ? parseDate(lastKey).toLocaleDateString([], {month:"long", day:"numeric"}) : "";
-  const note = !lastKey ? "Upcoming events will appear after the next nightly update."
-    : `Red numbers show how many events are on that day. The calendar runs through ${esc(lastShown)}.`;
+  const lastShown = lastKey ? parseDate(lastKey).toLocaleDateString(locale(), {month:"long", day:"numeric"}) : "";
+  const note = !lastKey ? t("cal.noData") : t("cal.note", {date: esc(lastShown)});
 
   const sel = parseDate(current.day), list = covered(current.day) ? (map[current.day] || []) : null;
-  const selName = current.day === todayK ? "Today" : sel.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric"});
+  const selName = current.day === todayK ? t("cal.today") : sel.toLocaleDateString(locale(), {weekday:"long", month:"long", day:"numeric"});
   const nowMins = now.getHours() * 60 + now.getMinutes();
   const shown = (list || []).map(e => ({...e, now: current.day === todayK && e.start != null && e.start <= nowMins && (e.end == null || e.end > nowMins)}));
-  const dayBody = list === null ? `<div class="ev-empty">Events for this day aren't available yet.</div>`
+  const dayBody = list === null ? `<div class="ev-empty">${t("cal.dayUnavailable")}</div>`
     : shown.length ? shown.map(eventRowHTML).join("")
-    : `<div class="ev-empty">No events are scheduled in the Todd Center on this day.</div>${SPACE_PROMO}`;
+    : `<div class="ev-empty">${t("cal.dayEmpty")}</div>${SPACE_PROMO()}`;
 
   $("#cal").innerHTML = `<div class="calcard">
       <div class="calnav">
-        <button id="cal-prev" ${+m <= +thisMonth ? "disabled" : ""} aria-label="Previous month">&lsaquo; Prev</button>
+        <button id="cal-prev" ${+m <= +thisMonth ? "disabled" : ""} aria-label="${esc(t("cal.prevLabel"))}">${t("cal.prev")}</button>
         <h3>${esc(monthName)}</h3>
-        <button id="cal-next" ${+m >= +maxMonth ? "disabled" : ""} aria-label="Next month">Next &rsaquo;</button>
+        <button id="cal-next" ${+m >= +maxMonth ? "disabled" : ""} aria-label="${esc(t("cal.nextLabel"))}">${t("cal.next")}</button>
       </div>
-      <div class="calweek" aria-hidden="true">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(w => `<span>${w}</span>`).join("")}</div>
+      <div class="calweek" aria-hidden="true">${t("cal.weekdays").map(w => `<span>${esc(w)}</span>`).join("")}</div>
       <div class="calgrid">${cells}</div>
       <p class="calnote">${note}</p>
     </div>
@@ -1611,7 +1620,7 @@ function renderCalendar(){
 
 /* Auto-update: reload when index.html or data.js changes on the server */
 /* Kiosk version: update this and CHANGELOG.md with every release. */
-const KIOSK_VERSION = "2.17.1";
+const KIOSK_VERSION = "2.17.2";
 
 /* Look: THEME in data.js. "lmc" uses the LMC brand look of the program pages (theme-lmc.css).
    Adding ?theme=lmc or ?theme=classic to the kiosk's address overrides it, for previewing. */
@@ -1630,7 +1639,7 @@ const isIdle = () => !$("#attract").classList.contains("hidden");
 async function checkForUpdate(){
   if (location.protocol === "file:") return;
   try {
-    const texts = await Promise.all(["index.html","data.js"].map(f =>
+    const texts = await Promise.all(["index.html","data.js","lang.js"].map(f =>
       fetch(f + "?_=" + Date.now(), {cache:"no-store"}).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.text(); })));
     const sig = hashText(texts.join("\n"));
     if (siteSig === null) siteSig = sig;
@@ -1660,29 +1669,31 @@ if (VIDEO_SRC){
   $("#attract").classList.add("has-video");
 }
 function playVideo(){ if (VIDEO_SRC && !videoPaused) vid.play().catch(() => {}); }
-function setVideoPaused(p){ videoPaused = p; $("#a-pause").textContent = p ? "Play video" : "Pause video"; if (p) vid.pause(); else playVideo(); }
+function setVideoPaused(p){ videoPaused = p; $("#a-pause").textContent = p ? t("video.play") : t("video.pause"); if (p) vid.pause(); else playVideo(); }
 /* A pop-up QR code on the start screen, for the video's link and the partner link */
 function showQR(title, text, link){
-  const svg = qrSVG(link, "QR code for " + link);
+  const svg = qrSVG(link, t("qr.alt", {link}));
   if (!svg) return false;
   $("#contact").innerHTML = `<div class="card"><div class="qrbox">${svg}</div><div>
     <h2>${esc(title)}</h2><p>${esc(text)}</p>
     <p class="url">${esc(link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").replace(/\//g, "/\u200b"))}</p>
-    <div class="qrbtns"><button class="close" data-close>Close</button></div></div></div>`;
+    <div class="qrbtns"><button class="close" data-close>${t("qr.close")}</button></div></div></div>`;
   $("#contact").classList.remove("hidden");
   return true;
 }
-const showContact = () => typeof VIDEO_LINK === "string" && showQR(typeof VIDEO_LINK_TITLE === "string" ? VIDEO_LINK_TITLE : "Contact Lake Michigan College",
-  "Scan with your phone camera to contact Lake Michigan College.", VIDEO_LINK);
+const showContact = () => typeof VIDEO_LINK === "string" && showQR(typeof VIDEO_LINK_TITLE === "string" ? VIDEO_LINK_TITLE : t("contact.title"),
+  t("contact.text"), VIDEO_LINK);
 const PARTNER_INFO = typeof PARTNER === "object" && PARTNER && PARTNER.url ? PARTNER : null;
 /* Partner box: logo, a line of text, and a QR code for their website. */
-if (PARTNER_INFO){
-  const svg = qrSVG(PARTNER_INFO.url, "QR code for " + (PARTNER_INFO.name || "their") + " website");
-  $("#a-partner").innerHTML = `${PARTNER_INFO.logo ? `<img src="${esc(PARTNER_INFO.logo)}" alt="${esc(PARTNER_INFO.name || "")} logo">` : ""}
-    <div class="txt"><b>${esc(PARTNER_INFO.text || PARTNER_INFO.name || "")}</b><span>${PTN ? "Touch to explore it here, or scan to visit on your phone." : "Scan with your phone camera to visit their website."}</span></div>
+function renderPartnerBox(){
+  if (!PARTNER_INFO) return;
+  const svg = qrSVG(PARTNER_INFO.url, t("partner.qrAlt", {name: PARTNER_INFO.name || t("partner.their")}));
+  $("#a-partner").innerHTML = `${PARTNER_INFO.logo ? `<img src="${esc(PARTNER_INFO.logo)}" alt="${esc(t("partner.logoAlt", {name: PARTNER_INFO.name || ""}))}">` : ""}
+    <div class="txt"><b>${esc(PARTNER_INFO.text || PARTNER_INFO.name || "")}</b><span>${PTN ? t("partner.touch") : t("partner.scan")}</span></div>
     ${svg ? `<div class="qrbox">${svg}</div>` : ""}`;
   $("#a-partner").classList.remove("hidden");
 }
+renderPartnerBox();
 const hideContact = () => $("#contact").classList.add("hidden");
 function showAttract(){ hideContact(); $("#attract").classList.remove("hidden"); playVideo(); }
 /* Touches act on release (click), so the touch that closes the start screen ends here
@@ -1738,6 +1749,19 @@ document.addEventListener("keydown", e => {
 });
 
 
+/* Switch the kiosk's wording to another language in lang.js (Spanish arrives in a later
+   stage). Redraws everything on screen in the new language, keeping the visitor's place. */
+function setLang(lang){
+  LANG = STRINGS[lang] ? lang : "en";
+  applyStatic();
+  $("#kbd").innerHTML = keyboardHTML(false); $("#prog-kbd").innerHTML = "";
+  $("#a-pause").textContent = videoPaused ? t("video.play") : t("video.pause");
+  renderPartnerBox();
+  tick(); renderEvents();
+  if (current && current.view !== "home") render();
+}
+
+applyStatic();
 buildKeyboard();
 goHome();
 </script>

@@ -8,6 +8,9 @@ Versions use MAJOR.MINOR.PATCH. The current version shows in the kiosk footer an
 
 When you release a change, update `KIOSK_VERSION`, add an entry here, and start the commit message with the version, for example `v2.0.1: fix room for Financial Aid`.
 
+## v2.17.2 (2026-12-13)
+- Preparing for Spanish (stage 1 of 6): all of the kiosk's own wording moved into `lang.js`, and dates and times follow the chosen language. Nothing looks different yet; every screen was checked against the previous version
+
 ## v2.17.1 (2026-12-12)
 - Berrien Talent Collaborative site: touching an email address shows a QR code that opens a new email to that address on the visitor's phone
 - The rebuilt pages end with a Contact Us section (address, phone, Craig@ and jbauer@ emails) from `PARTNER.contact` in `data.js`, since the site's footer isn't in its content feed
