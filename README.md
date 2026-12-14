@@ -55,6 +55,7 @@ The kiosk shows what the LMC website directory says. To correct something withou
 - `PROGRAMS_SITE`: the program finder the Programs button shows (https://jmbenak71.github.io/lmc-programs/)
 - `PROGRAM_TAGS`: program tags for people, shown on their page and used by search
 - `BUILDING_DIRECTIONS`: directions from the Todd Center to another building, and a phone link shown as a QR code
+- `SPANISH` (at the end of `data.js`): Spanish for the English text in `data.js` (directions, floor names, places, the help line). When you change or add an English text, add or update its line there: `"English text": "Spanish text",`. Anything without a line shows in English.
 
 Quick corrections can go straight to the branch the site is built from, so they show up right away: switch to that branch, click the pencil icon on `data.js`, make the change, and commit. The kiosk picks it up within about 15 minutes, the next time nobody is using it. If an edit has a typo, the kiosk shows a message instead of the directory: open `data.js`, click **History**, and revert the last change.
 

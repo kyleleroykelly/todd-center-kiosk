@@ -223,13 +223,91 @@ const ROOMS = {
 };
 
 const PLACES = [
-  {id:"restrooms", name:"Restrooms", title:"Men 1408, Women 1410. Also on the second floor: Men 2408, Women 2410.", room:"", loc:"REST1", multi:"REST", show:"Restrooms", keywords:"restroom bathroom washroom toilet mens womens 1408 1410 2408 2410"},
-  {id:"elevator", name:"Elevator", title:"Serves the ground and second floors.", room:"", loc:"ELEV1", multi:"ELEV", show:"Elevator", keywords:"elevator lift accessible"},
-  {name:"Student Commons", title:"Seating and study space", room:"TC-1101", keywords:"commons lounge study"},
-  {name:"Board of Trustees Conference Room", title:"Meeting room", room:"TC-1301", keywords:"board trustees conference"},
-  {name:"Study / TLC Lab", title:"Study space and computer lab", room:"TC-2002", keywords:"tlc lab computer study"},
-  {name:"Open Study Area", title:"Study space", room:"TC-2003", keywords:"study open"},
-  ...["1303","1309","1405","1413","2107","2303","2304","2305","2306","2308","2309","2311","2405","2413"].map(r => ({name:"Classroom "+r, title:"Classroom", room:"TC-"+r, keywords:"classroom class"})),
-  ...["1304","1306","1308"].map(r => ({name:"Classroom "+r, title:"Classroom and meeting room", room:"TC-"+r, keywords:"classroom class meeting"}))
+  {id:"restrooms", name:"Restrooms", title:"Men 1408, Women 1410. Also on the second floor: Men 2408, Women 2410.", room:"", loc:"REST1", multi:"REST", show:"Restrooms", keywords:"restroom bathroom washroom toilet mens womens baño banos baños sanitarios servicios 1408 1410 2408 2410"},
+  {id:"elevator", name:"Elevator", title:"Serves the ground and second floors.", room:"", loc:"ELEV1", multi:"ELEV", show:"Elevator", keywords:"elevator lift accessible elevador ascensor"},
+  {name:"Student Commons", title:"Seating and study space", room:"TC-1101", keywords:"commons lounge study estudio"},
+  {name:"Board of Trustees Conference Room", title:"Meeting room", room:"TC-1301", keywords:"board trustees conference sala reuniones"},
+  {name:"Study / TLC Lab", title:"Study space and computer lab", room:"TC-2002", keywords:"tlc lab computer study laboratorio computacion computación estudio"},
+  {name:"Open Study Area", title:"Study space", room:"TC-2003", keywords:"study open estudio"},
+  ...["1303","1309","1405","1413","2107","2303","2304","2305","2306","2308","2309","2311","2405","2413"].map(r => ({name:"Classroom "+r, title:"Classroom", room:"TC-"+r, keywords:"classroom class salon salón clase aula"})),
+  ...["1304","1306","1308"].map(r => ({name:"Classroom "+r, title:"Classroom and meeting room", room:"TC-"+r, keywords:"classroom class meeting salon salón clase aula reuniones"}))
 ];
 
+/* ---------- Spanish ----------
+   Spanish for the English text above, shown when a visitor chooses Español.
+   Each line is "English text exactly as above": "Spanish text". If you change an English
+   text above, change it here too; a text with no Spanish line simply shows in English.
+   Names of offices, rooms and buildings stay in English to match the signs. DRAFT: waiting
+   for review by native speakers. */
+const SPANISH = {
+  /* Help line, video pop-up, partner box */
+  "For help, visit the administrative office on your left.": "Si necesita ayuda, visite la oficina administrativa a su izquierda.",
+  "Questions about our programs?": "¿Preguntas sobre nuestros programas?",
+  "Visit the Berrien Talent Collaborative online.": "Visite el sitio web de Berrien Talent Collaborative.",
+  "You are here": "Usted está aquí",
+
+  /* Floors (FLOOR_NAME above, and the floor plans in maps/buildings.json) */
+  "Ground floor": "Planta baja",
+  "First floor": "Primer piso",
+  "Second floor": "Segundo piso",
+  "Third floor": "Tercer piso",
+  "Campus map": "Mapa del campus",
+
+  /* Campuses */
+  "Benton Harbor Campus": "Campus de Benton Harbor",
+  "Benton Harbor campus": "Campus de Benton Harbor",
+  "South Haven Campus": "Campus de South Haven",
+  "Niles Campus": "Campus de Niles",
+  "All campuses": "Todos los campus",
+
+  /* Todd Center directions (AREA and ROOMS above) */
+  "Southeast of the lobby. Walk past the Clerical desk (1201) and continue down Hall 1200.": "Al sureste del vestíbulo. Pase el mostrador de Clerical (1201) y siga por el pasillo 1200.",
+  "West wing. Walk through the Student Commons (1101) to Corridor 1300.": "Ala oeste. Cruce el Student Commons (1101) hasta el corredor 1300.",
+  "North wing. Take the hallway north of the lobby, past the elevator.": "Ala norte. Tome el pasillo al norte del vestíbulo, después del elevador.",
+  "Southeast office suite. Enter at the Waiting area (2205) and continue down Hall 2200.": "Oficinas del sureste. Entre por la sala de espera (2205) y siga por el pasillo 2200.",
+  "South end of the office suite, past the Workroom (2213).": "Extremo sur de las oficinas, después del cuarto de trabajo (2213).",
+  "West wing, along Corridor 2300.": "Ala oeste, a lo largo del corredor 2300.",
+  "South of the lobby, off Corridor 2100.": "Al sur del vestíbulo, junto al corredor 2100.",
+  "North wing. Take the hallway north of the second-floor lobby.": "Ala norte. Tome el pasillo al norte del vestíbulo del segundo piso.",
+  "In the second-floor lobby, around the open stairwell.": "En el vestíbulo del segundo piso, alrededor de la escalera abierta.",
+  "Just southeast of the lobby.": "Justo al sureste del vestíbulo.",
+  "Southwest of the lobby.": "Al suroeste del vestíbulo.",
+  "South of the Student Commons (1101).": "Al sur del Student Commons (1101).",
+  "Northeast side of the lobby.": "En el lado noreste del vestíbulo.",
+  "Just southeast of the second-floor lobby.": "Justo al sureste del vestíbulo del segundo piso.",
+  "Northeast side of the second-floor lobby.": "En el lado noreste del vestíbulo del segundo piso.",
+
+  /* Directions to other buildings (BUILDING_DIRECTIONS above) */
+  "The Hanson Technology Center is the next building north of the Todd Center, a short walk up the sidewalk. The campus map shows the way.":
+    "El Hanson Technology Center es el siguiente edificio al norte del Todd Center, a poca distancia por la acera. El mapa del campus muestra el camino.",
+  "The Main Building is north of the Todd Center. Walk north past the Hanson Technology Center and cross the drive; the Main Building sits on the pond. The campus map shows the way.":
+    "El Main Building está al norte del Todd Center. Camine hacia el norte, pase el Hanson Technology Center y cruce la calle de acceso; el Main Building está junto al estanque. El mapa del campus muestra el camino.",
+  "The Mendel Center is northeast of the Todd Center. Walk north along Parking Lot 2; the Mendel Center is at the far end, east of the Main Building. The campus map shows the way.":
+    "El Mendel Center está al noreste del Todd Center. Camine hacia el norte junto al estacionamiento 2; el Mendel Center está al final, al este del Main Building. El mapa del campus muestra el camino.",
+  "Beckwith Hall, the student residence, is west of the Todd Center, across Parking Lot 1 and beside the track. The campus map shows the way.":
+    "Beckwith Hall, la residencia estudiantil, está al oeste del Todd Center, al otro lado del estacionamiento 1 y junto a la pista. El mapa del campus muestra el camino.",
+  "The Welch Center for Wine & Viticulture is a separate building at 2774 E Empire Ave, north of the Todd Center.":
+    "El Welch Center for Wine & Viticulture es un edificio aparte, en 2774 E Empire Ave, al norte del Todd Center.",
+  "The South Haven Campus is a separate campus at 125 Veterans Blvd. in South Haven, about 25 miles north of Benton Harbor. Scan the code for driving directions.":
+    "El campus de South Haven es un campus aparte, en 125 Veterans Blvd., en South Haven, a unas 25 millas al norte de Benton Harbor. Escanee el código para obtener indicaciones para llegar en auto.",
+  "The Bertrand Innovation Center (the Niles campus) is at 1905 Foundation Dr. in Niles, off US-31 in the Bertrand Crossing Industrial Park. Scan the code for driving directions.":
+    "El Bertrand Innovation Center (el campus de Niles) está en 1905 Foundation Dr., en Niles, junto a la US-31, en el Bertrand Crossing Industrial Park. Escanee el código para obtener indicaciones para llegar en auto.",
+  "The Allegan Tech Center is at 2891 116th Ave. in Allegan, where Lake Michigan College offers classes and training. Scan the code for driving directions.":
+    "El Allegan Tech Center está en 2891 116th Ave., en Allegan, donde Lake Michigan College ofrece clases y capacitación. Escanee el código para obtener indicaciones para llegar en auto.",
+
+  /* Places (PLACES above) */
+  "Restrooms": "Baños",
+  "Men 1408, Women 1410. Also on the second floor: Men 2408, Women 2410.": "Hombres 1408, mujeres 1410. También en el segundo piso: hombres 2408, mujeres 2410.",
+  "Elevator": "Elevador",
+  "Serves the ground and second floors.": "Da servicio a la planta baja y al segundo piso.",
+  "Seating and study space": "Área para sentarse y estudiar",
+  "Meeting room": "Sala de reuniones",
+  "Study space and computer lab": "Espacio de estudio y laboratorio de computación",
+  "Study space": "Espacio de estudio",
+  "Classroom": "Salón de clase",
+  "Classroom and meeting room": "Salón de clase y sala de reuniones"
+};
+/* Spanish for English texts that follow a pattern, e.g. "Classroom 1303" -> "Salón 1303". */
+const SPANISH_PATTERNS = [
+  [/^Classroom (\d+)$/, "Salón $1"]
+];

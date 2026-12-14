@@ -8,6 +8,11 @@ Versions use MAJOR.MINOR.PATCH. The current version shows in the kiosk footer an
 
 When you release a change, update `KIOSK_VERSION`, add an entry here, and start the commit message with the version, for example `v2.0.1: fix room for Financial Aid`.
 
+## v2.19.0 (2026-12-14)
+- Spanish stage 3: Spanish for the content in `data.js` and the maps: walking directions, floor names, places (Restrooms, Elevator, classrooms), directions to other buildings, campus names, "You are here", the help line, the video pop-up heading and the Berrien Talent Collaborative line. It's a single `SPANISH` list at the end of `data.js`; text without a Spanish line shows in English
+- Spanish search words for the places (baño, elevador, salón...)
+- The review workbook has a second tab, "Places and directions", for these phrases
+
 ## v2.18.1 (2026-12-13)
 - Fixed: the Spanish preview could stay in English when the browser reused an older saved copy of `lang.js`. The kiosk now always loads a fresh `lang.js`, as it does `data.js`
 - Browsers are told not to translate the kiosk (Chrome could otherwise turn the Spanish back into English, or translate the English)

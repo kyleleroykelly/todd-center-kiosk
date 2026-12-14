@@ -509,12 +509,25 @@ function t(key, vars){
 }
 /* Dates and times: the board's own format in English, Spanish month and day names in Spanish. */
 const locale = () => LANG === "en" ? [] : "es-US";
+/* dx(text): the kiosk's content from data.js and the map files (directions, floor names,
+   places...) in the current language, from SPANISH / SPANISH_PATTERNS at the end of data.js.
+   A text with no translation stays as it is. */
+const DATA_LANG = {es: {words: typeof SPANISH === "object" && SPANISH ? SPANISH : {},
+                        patterns: typeof SPANISH_PATTERNS !== "undefined" && Array.isArray(SPANISH_PATTERNS) ? SPANISH_PATTERNS : []}};
+function dx(text){
+  const d = DATA_LANG[LANG];
+  if (!d || !text) return text;
+  if (Object.prototype.hasOwnProperty.call(d.words, text)) return d.words[text];
+  for (const [re, rep] of d.patterns) if (re.test(text)) return text.replace(re, rep);
+  return text;
+}
 /* Fill in the page's fixed wording (elements marked data-t, data-t-aria, data-t-title). */
 function applyStatic(){
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll("[data-t-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.tAria)));
   document.querySelectorAll("[data-t-title]").forEach(el => el.setAttribute("title", t(el.dataset.tTitle)));
+  if (typeof FOOTER_HELP === "string") $("#help-text").textContent = dx(FOOTER_HELP);
 }
 /* ========================================================= */
 const $ = s => document.querySelector(s);
@@ -676,7 +689,7 @@ function goHome(){ stack = []; current = {view:"home"}; query = ""; progShown = 
 const shortBuilding = it => it.bkey === "southhaven" ? "South Haven" : it.bkey === "niles" ? "Niles" :
   it.bkey === "main" ? "Main Bldg" : it.bkey === "hanson" ? "Hanson Tech" : (it.buildingName || it.campus || "");
 function roomCell(item){
-  if (item.show) return `<span class="room">${esc(item.show)}</span>`;
+  if (item.show) return `<span class="room">${esc(dx(item.show))}</span>`;
   if (item.room && item.bkey === "todd") return `<span class="room">${esc(item.room)}</span>`;
   if (item.room) return `<span class="room${isCode(item.room) ? "" : " txt"}">${esc(item.room)}<small>${esc(shortBuilding(item))}</small></span>`;
   if (item.bkey === "todd" && item.kind === "person") return `<span class="room ask">${t("list.askAt", {desk: HELP_DESK})}</span>`;
@@ -684,11 +697,12 @@ function roomCell(item){
   return `<span class="room ask">${esc(where || t("list.noRoom"))}</span>`;
 }
 function rowHTML(item, i){
-  if (item.header) return `<div class="grouphead" ${item.letter ? `data-letter="${item.letter}"` : ""}>${esc(item.header)}</div>`;
+  if (item.header) return `<div class="grouphead" ${item.letter ? `data-letter="${item.letter}"` : ""}>${esc(dx(item.header))}</div>`;
   const away = item.bkey && item.bkey !== "todd";
-  const sub = [item.title, item.campus && item.campus !== BH ? item.campus : ""].filter(Boolean).join(", ");
+  const place = item.kind === "place";   // the kiosk's own places (data.js) are translated; directory names stay as listed
+  const sub = [place ? dx(item.title) : item.title, item.campus && item.campus !== BH ? dx(item.campus) : ""].filter(Boolean).join(", ");
   return `<button class="row${away ? " away" : ""}" data-i="${i}" data-l="${esc(lastName(item.name)[0] || "")}">
-    <div><div class="n">${esc(item.name)}</div><div class="s">${esc(sub)}</div></div>${roomCell(item)}</button>`;
+    <div><div class="n">${esc(place ? dx(item.name) : item.name)}</div><div class="s">${esc(sub)}</div></div>${roomCell(item)}</button>`;
 }
 function bindRows(container, items){
   container.querySelectorAll(".row").forEach(r => r.addEventListener("click", () => go({view:"detail", item:items[+r.dataset.i]})));
@@ -769,9 +783,9 @@ function mapHTML(bkey, floor, target, targetLabel, noElev, campusFor){
   if (current.zoom == null) current.zoom = target ? (B.zoom || (wide ? 2.4 : 1)) : 1;   // B.zoom: start zoomed in on big plans (buildings.json)
   const z = (!onCampus && target && tFloor === fl.n) ? current.zoom : 1;
   const inv = (1 / z).toFixed(3);
-  let tabs = !P ? `<div class="ft single">${esc(C.name)}</div>`
-    : P.floors.length > 1 || withCampus ? P.floors.map(f => `<button class="ft" data-floor="${f.n}" aria-pressed="${!onCampus && f.n===fl.n}">${esc(f.label)}${f.n===destF?`<span class="tag">${t("map.destination")}</span>`:''}${bkey === "todd" && f.n===YOU_ARE_HERE.floor && f.n!==destF?`<span class="tag" style="background:#1F5FB8">${t("map.youAreHere")}</span>`:''}</button>`).join("")
-    : `<div class="ft single">${esc(P.name)}</div>`;
+  let tabs = !P ? `<div class="ft single">${esc(dx(C.name))}</div>`
+    : P.floors.length > 1 || withCampus ? P.floors.map(f => `<button class="ft" data-floor="${f.n}" aria-pressed="${!onCampus && f.n===fl.n}">${esc(dx(f.label))}${f.n===destF?`<span class="tag">${t("map.destination")}</span>`:''}${bkey === "todd" && f.n===YOU_ARE_HERE.floor && f.n!==destF?`<span class="tag" style="background:#1F5FB8">${t("map.youAreHere")}</span>`:''}</button>`).join("")
+    : `<div class="ft single">${esc(dx(P.name))}</div>`;
   if (withCampus && P) tabs += `<button class="ft" data-floor="campus" aria-pressed="${onCampus}">${t("map.campusMap")}</button>`;
   let pins = "";
   if (onCampus && C.rooms.todd) pins += `<div class="pin yah" style="${pinStyle(C, C.rooms.todd, inv)}" aria-label="${esc(t("map.youAreHere"))}">${STAR}</div>`;
@@ -780,7 +794,7 @@ function mapHTML(bkey, floor, target, targetLabel, noElev, campusFor){
     if (e) pins += `<div class="pin elev" style="${pinStyle(B, e, inv)}"><span class="lbl">${t("map.elevator")}</span></div>`;
   }
   if (isTodd && YOU_ARE_HERE.floor === fl.n){
-    pins += `<div class="pin yah" style="${pinStyle(B, YOU_ARE_HERE, inv)}" aria-label="${esc(YOU_ARE_HERE.label)}">${STAR}</div>`;   // named in the legend
+    pins += `<div class="pin yah" style="${pinStyle(B, YOU_ARE_HERE, inv)}" aria-label="${esc(dx(YOU_ARE_HERE.label))}">${STAR}</div>`;   // named in the legend
   }
   let origin = "50% 50%";
   if (target && tFloor === fl.n){
@@ -798,11 +812,11 @@ function mapHTML(bkey, floor, target, targetLabel, noElev, campusFor){
   const legend = onCampus
     ? `${target ? `<span><i style="background:var(--red)"></i>${t("map.destination")}</span>` : ""}<span class="yahkey">${STAR}${t("map.youAreHereTodd")}</span>`
     : isTodd
-    ? `<span><i style="background:var(--red)"></i>${t("map.destination")}</span><span class="yahkey">${STAR}${esc(YOU_ARE_HERE.label)}</span><span><i style="background:#F4B6B6"></i>${t("map.shelter")}</span>`
-    : `<span><i style="background:var(--red)"></i>${t("map.destination")}</span><span><i style="background:#F4B6B6"></i>${t("map.shelter")}</span><span>${esc(B.name)}</span>`;
+    ? `<span><i style="background:var(--red)"></i>${t("map.destination")}</span><span class="yahkey">${STAR}${esc(dx(YOU_ARE_HERE.label))}</span><span><i style="background:#F4B6B6"></i>${t("map.shelter")}</span>`
+    : `<span><i style="background:var(--red)"></i>${t("map.destination")}</span><span><i style="background:#F4B6B6"></i>${t("map.shelter")}</span><span>${esc(dx(B.name))}</span>`;
   return `<div class="mapcard${full ? " full" : ""}">
     <div class="floortabs">${tabs}${zoomBtn}<button class="mapx" id="mapx">${icon}${full ? t("map.closeMap") : t("map.fullScreen")}</button></div>
-    <div class="mapstage"><div class="mapbox" data-ar="${fl.w / fl.h}"><div class="mapzoom" style="transform:scale(${z});transform-origin:${origin}"><img alt="${onCampus ? esc(t("map.campusAlt")) : esc(t("map.planAlt", {floor: fl.label, building: B.name}))}" src="${esc(fl.img)}">${pins}</div></div></div>
+    <div class="mapstage"><div class="mapbox" data-ar="${fl.w / fl.h}"><div class="mapzoom" style="transform:scale(${z});transform-origin:${origin}"><img alt="${onCampus ? esc(t("map.campusAlt")) : esc(t("map.planAlt", {floor: dx(fl.label), building: dx(B.name)}))}" src="${esc(fl.img)}">${pins}</div></div></div>
     <div class="maplegend">${legend}</div>
   </div>`;
 }
@@ -841,14 +855,14 @@ function phoneCard(bkey){
 function directions(loc, item){
   if (!loc) return "";
   if (loc.b === "todd"){
-    const fn = FLOOR_NAME[loc.f];
-    if (loc.f === YOU_ARE_HERE.floor) return `<strong>${t("dir.thisFloor", {floor: fn})}</strong> ${esc(loc.area || "")}`;
-    return `<strong>${t("dir.otherFloor", {floor: fn})}</strong> ${t("dir.takeStairs")} ${esc(loc.area || "")}`;
+    const fn = dx(FLOOR_NAME[loc.f]);
+    if (loc.f === YOU_ARE_HERE.floor) return `<strong>${t("dir.thisFloor", {floor: fn})}</strong> ${esc(dx(loc.area) || "")}`;
+    return `<strong>${t("dir.otherFloor", {floor: fn})}</strong> ${t("dir.takeStairs")} ${esc(dx(loc.area) || "")}`;
   }
   const B = BUILDINGS[loc.b], fl = B.floors.find(f => f.n === loc.f);
-  const head = [B.name, B.floors.length > 1 && fl ? fl.label.toLowerCase() : "", loc.wing ? t("dir.wing", {wing: loc.wing}) : ""].filter(Boolean).join(", ") + ".";
+  const head = [dx(B.name), B.floors.length > 1 && fl ? dx(fl.label).toLowerCase() : "", loc.wing ? t("dir.wing", {wing: loc.wing}) : ""].filter(Boolean).join(", ") + ".";
   const approx = loc.approx ? t("dir.approx") : "";
-  const other = BDIR[loc.b] && BDIR[loc.b].text ? esc(BDIR[loc.b].text)
+  const other = BDIR[loc.b] && BDIR[loc.b].text ? esc(dx(BDIR[loc.b].text))
     : B.campus === BH ? t("dir.otherBuilding") : t("dir.atBuilding", {building: B.name});
   return `<strong>${esc(head)}</strong> ${approx}${other}`;
 }
@@ -863,10 +877,10 @@ function renderDetail(item){
   else loc = lookupRoom(bkey, item.room);
 
   const inTodd = bkey === "todd";
-  const where = inTodd ? t("detail.toddCenter") : [item.buildingName, item.campus && item.campus !== item.buildingName ? item.campus : ""].filter(Boolean).join(", ");
+  const where = inTodd ? t("detail.toddCenter") : [dx(item.buildingName), item.campus && item.campus !== item.buildingName ? dx(item.campus) : ""].filter(Boolean).join(", ");
   let plate;
   if (item.show){
-    plate = `<div class="bigroom" style="font-size:clamp(2.8rem,6vw,6rem)">${esc(item.show)}</div><div class="where">${t("detail.toddCenter")}</div>`;
+    plate = `<div class="bigroom" style="font-size:clamp(2.8rem,6vw,6rem)">${esc(dx(item.show))}</div><div class="where">${t("detail.toddCenter")}</div>`;
   } else if (item.room){
     plate = `<div class="bigroom${isCode(item.room) ? "" : " txt"}">${esc(item.room)}</div><div class="where">${esc(where || t("detail.roomListed"))}</div>`;
   } else if (inTodd && item.kind === "person"){
@@ -878,9 +892,9 @@ function renderDetail(item){
   }
   const helpLoc = (!item.room && inTodd && item.kind === "person") ? (p => ({b:"todd", f:p.floor, x:p.x, y:p.y, area:p.area}))(ROOMS[HELP_DESK.replace("TC-","")]) : null;
   const mapLoc = loc || helpLoc;
-  const custom = item.directions ? esc(item.directions) : "";
-  const away = !inTodd && BDIR[bkey] && BDIR[bkey].text ? `<strong>${esc(BUILDING_NAME[bkey] || "")}.</strong> ${esc(BDIR[bkey].text)}` : "";
-  const dir = custom || (item.multi && mapLoc ? `<strong>${t("detail.bothFloors")}</strong> ${esc(mapLoc.area)}` : directions(mapLoc, item) || away);
+  const custom = item.directions ? esc(dx(item.directions)) : "";
+  const away = !inTodd && BDIR[bkey] && BDIR[bkey].text ? `<strong>${esc(dx(BUILDING_NAME[bkey] || ""))}.</strong> ${esc(dx(BDIR[bkey].text))}` : "";
+  const dir = custom || (item.multi && mapLoc ? `<strong>${t("detail.bothFloors")}</strong> ${esc(dx(mapLoc.area))}` : directions(mapLoc, item) || away);
   if (dir) plate += `<div class="dir">${dir}</div>`;
 
   let dl = "";
@@ -893,13 +907,13 @@ function renderDetail(item){
     ? `<div class="note">${t("detail.officeHours")}</div>` : "";
 
   const left = `<div class="dleft"><div class="plate">${plate}</div>${inTodd ? "" : phoneCard(bkey)}
-    <div class="info"><h2>${esc(item.name)}</h2><div class="title">${esc(item.title || "")}</div>
+    <div class="info"><h2>${esc(item.kind === "place" ? dx(item.name) : item.name)}</h2><div class="title">${esc(item.kind === "place" ? dx(item.title || "") : (item.title || ""))}</div>
     ${dl ? `<dl>${dl}</dl>` : ""}${note}</div></div>`;
 
   const campusFor = !inTodd && BUILDINGS.campus && BUILDINGS.campus.rooms[bkey] ? bkey : null;
   if (mapLoc && BUILDINGS[mapLoc.b]){
     if (current.floor == null) current.floor = mapLoc.f;
-    const label = item.show || item.room || HELP_DESK;
+    const label = dx(item.show) || item.room || HELP_DESK;
     $("#detail").innerHTML = left + mapHTML(mapLoc.b, current.floor, mapLoc, label, !!item.multi, campusFor);
     $("#detail").style.gridTemplateColumns = "";
     bindTabs();
@@ -921,10 +935,10 @@ function renderMap(){
   const bkey = current.bkey && BUILDINGS[current.bkey] ? current.bkey : "todd";
   const B = BUILDINGS[bkey];
   if (current.floor == null) current.floor = bkey === "todd" ? YOU_ARE_HERE.floor : B.floors[0].n;
-  const picker = MAP_ORDER.filter(k => BUILDINGS[k]).map(k => `<button class="chip" data-bk="${k}" aria-pressed="${k===bkey}">${esc(BUILDINGS[k].name)}</button>`).join("");
-  const info = MAP_INFO[bkey] ? t(MAP_INFO[bkey]) : `<div class="dir">${esc(BDIR[bkey] && BDIR[bkey].text || B.campus)}</div></div>${phoneCard(bkey)}<div class="info"></div>`;
-  const left = `<div class="dleft"><div class="chips mapchips">${picker}</div><div class="plate"><div class="bigroom" style="font-size:clamp(2.4rem,5vw,5rem)">${esc(B.name)}</div>
-    <div class="where">${esc(B.floors.map(f => f.label).join(", "))}</div>${info}</div>`;
+  const picker = MAP_ORDER.filter(k => BUILDINGS[k]).map(k => `<button class="chip" data-bk="${k}" aria-pressed="${k===bkey}">${esc(dx(BUILDINGS[k].name))}</button>`).join("");
+  const info = MAP_INFO[bkey] ? t(MAP_INFO[bkey]) : `<div class="dir">${esc(dx(BDIR[bkey] && BDIR[bkey].text || B.campus))}</div></div>${phoneCard(bkey)}<div class="info"></div>`;
+  const left = `<div class="dleft"><div class="chips mapchips">${picker}</div><div class="plate"><div class="bigroom" style="font-size:clamp(2.4rem,5vw,5rem)">${esc(dx(B.name))}</div>
+    <div class="where">${esc(B.floors.map(f => dx(f.label)).join(", "))}</div>${info}</div>`;
   $("#detail").innerHTML = left + mapHTML(bkey, current.floor, null, "");
   $("#detail").style.gridTemplateColumns = "";
   document.querySelectorAll("[data-bk]").forEach(b => b.addEventListener("click", () => { current.bkey = b.dataset.bk; current.floor = null; current.full = false; render(); }));
@@ -1623,7 +1637,7 @@ function renderCalendar(){
 
 /* Auto-update: reload when index.html or data.js changes on the server */
 /* Kiosk version: update this and CHANGELOG.md with every release. */
-const KIOSK_VERSION = "2.18.1";
+const KIOSK_VERSION = "2.19.0";
 
 /* Look: THEME in data.js. "lmc" uses the LMC brand look of the program pages (theme-lmc.css).
    Adding ?theme=lmc or ?theme=classic to the kiosk's address overrides it, for previewing. */
@@ -1634,7 +1648,6 @@ const KIOSK_VERSION = "2.18.1";
   document.querySelector('meta[name="theme-color"]').content = "#00437B";
 })();
 document.getElementById("kiosk-version").textContent = "v" + KIOSK_VERSION;
-if (typeof FOOTER_HELP === "string") document.getElementById("help-text").textContent = FOOTER_HELP;
 const UPDATE_CHECK_MINUTES = 15;
 let updatePending = false, siteSig = null;
 function hashText(t){ let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return h + ":" + t.length; }
@@ -1684,7 +1697,7 @@ function showQR(title, text, link){
   $("#contact").classList.remove("hidden");
   return true;
 }
-const showContact = () => typeof VIDEO_LINK === "string" && showQR(typeof VIDEO_LINK_TITLE === "string" ? VIDEO_LINK_TITLE : t("contact.title"),
+const showContact = () => typeof VIDEO_LINK === "string" && showQR(typeof VIDEO_LINK_TITLE === "string" ? dx(VIDEO_LINK_TITLE) : t("contact.title"),
   t("contact.text"), VIDEO_LINK);
 const PARTNER_INFO = typeof PARTNER === "object" && PARTNER && PARTNER.url ? PARTNER : null;
 /* Partner box: logo, a line of text, and a QR code for their website. */
@@ -1692,7 +1705,7 @@ function renderPartnerBox(){
   if (!PARTNER_INFO) return;
   const svg = qrSVG(PARTNER_INFO.url, t("partner.qrAlt", {name: PARTNER_INFO.name || t("partner.their")}));
   $("#a-partner").innerHTML = `${PARTNER_INFO.logo ? `<img src="${esc(PARTNER_INFO.logo)}" alt="${esc(t("partner.logoAlt", {name: PARTNER_INFO.name || ""}))}">` : ""}
-    <div class="txt"><b>${esc(PARTNER_INFO.text || PARTNER_INFO.name || "")}</b><span>${PTN ? t("partner.touch") : t("partner.scan")}</span></div>
+    <div class="txt"><b>${esc(dx(PARTNER_INFO.text || PARTNER_INFO.name || ""))}</b><span>${PTN ? t("partner.touch") : t("partner.scan")}</span></div>
     ${svg ? `<div class="qrbox">${svg}</div>` : ""}`;
   $("#a-partner").classList.remove("hidden");
 }
