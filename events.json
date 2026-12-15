@@ -2,20 +2,10 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "Todd Center",
   "dates": [
-    "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "events": [
-    {
-      "date": "2026-12-14",
-      "start": "08:30",
-      "end": "12:00",
-      "title": "AI-Enhanced Business Communications: Clarity, Speed & Impact",
-      "location": "TC-1413 (Classroom)",
-      "room": "TC-1413",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/JVzhQJLIYsRXtyOkmF2V/li2h8lJirmbM6zRSmUaQ"
-    },
     {
       "date": "2026-12-15",
       "start": "18:00",
@@ -27,5 +17,5 @@
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG15"
     }
   ],
-  "updated": "2026-12-14T06:14:46.599Z"
+  "updated": "2026-12-15T07:28:14.937Z"
 }
