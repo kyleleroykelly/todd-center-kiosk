@@ -234,7 +234,7 @@
    "phone": "269-927-6713"
   },
   {
-   "id": "aescrima",
+   "id": "ascrima",
    "name": "Amy Scrima",
    "title": "Faculty, Psychology",
    "dept": "Arts & Sciences Education",
@@ -245,7 +245,7 @@
    "phone": "269-927-8777"
   },
   {
-   "id": "ascrima",
+   "id": "aescrima",
    "name": "Amy Scrima",
    "title": "Faculty, Psychology",
    "dept": "Arts & Sciences Education",
@@ -1680,8 +1680,8 @@
    "title": "Manager, Compliance",
    "dept": "Accreditation, Strategic Projects, and Quality",
    "campus": "Benton Harbor Campus",
-   "building": "Hanson Tech Center",
-   "room": "H107",
+   "building": "Todd Center",
+   "room": "TC-1202",
    "email": "efritz@lakemichigancollege.edu",
    "phone": "269-927-6134"
   },
@@ -4056,8 +4056,8 @@
    "title": "Dean, Accreditation & Compliance - Accreditation Liaison Officer (ALO) - Clery Compliance Officer (CCO)",
    "dept": "Accreditation, Strategic Projects, and Quality",
    "campus": "Benton Harbor Campus",
-   "building": "Hanson Tech Center",
-   "room": "HTC-104",
+   "building": "Todd Center",
+   "room": "TC-1204",
    "email": "memery@lakemichigancollege.edu",
    "phone": "269-927-6114"
   },
@@ -4925,8 +4925,8 @@
    "title": "Administrative Assistant, Accreditation, Strategic Projects, and Quality",
    "dept": "Accreditation, Strategic Projects, Quality",
    "campus": "Benton Harbor Campus",
-   "building": "Hanson Tech Center",
-   "room": "Hanson Tech Center Front Desk",
+   "building": "Todd Center",
+   "room": "TC-1205",
    "email": "shinrichs@lakemichigancollege.edu",
    "phone": "269-927-4560"
   },
@@ -5899,5 +5899,5 @@
    "phone": "269-927-8133"
   }
  ],
- "updated": "2026-12-12T00:29:45.504Z"
+ "updated": "2026-12-15T03:33:52.115Z"
 }
