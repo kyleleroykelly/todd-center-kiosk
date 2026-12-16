@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>LMC Career &amp; Workforce Education — program slideshow</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<!-- Open template/slides.html?lang=en&preview=1 (through a local web server) to check the slides in a browser.
+     scripts/render.mjs writes build/deck.<lang>.js from the data folder, then records this page into the MP4. -->
+<div id="deck"></div>
+<script>
+  const lang = new URLSearchParams(location.search).get("lang") || "en";
+  document.write('<script src="../build/deck.' + lang + '.js"><\/script><script src="slides.js"><\/script>');
+</script>
+</body>
+</html>

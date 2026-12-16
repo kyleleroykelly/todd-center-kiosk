@@ -8,6 +8,9 @@ Versions use MAJOR.MINOR.PATCH. The current version shows in the kiosk footer an
 
 When you release a change, update `KIOSK_VERSION`, add an entry here, and start the commit message with the version, for example `v2.0.1: fix room for Financial Aid`.
 
+## Videos added (2026-12-16)
+- Added the new English and Spanish program slideshow videos to `media/` (`LMC_CWE_Programs_EN_1080p.mp4`, `LMC_CWE_Programs_ES_1080p.mp4`, about 13 minutes each) with their slide timing lists, and their source in `video/`. The start screen still plays the current video until `ATTRACT_VIDEO` is changed
+
 ## v2.19.0 (2026-12-14)
 - Spanish stage 3: Spanish for the content in `data.js` and the maps: walking directions, floor names, places (Restrooms, Elevator, classrooms), directions to other buildings, campus names, "You are here", the help line, the video pop-up heading and the Berrien Talent Collaborative line. It's a single `SPANISH` list at the end of `data.js`; text without a Spanish line shows in English
 - Spanish search words for the places (baño, elevador, salón...)

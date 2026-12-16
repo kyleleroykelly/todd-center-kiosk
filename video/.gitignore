@@ -1,0 +1,6 @@
+node_modules/
+build/
+# raw import snapshots (contain staff contact details); programs.json is the edited source
+data/artifact.programs.json
+data/website.programs.json
+output/

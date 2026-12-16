@@ -1,0 +1,7 @@
+{
+  "_about": "Seconds on screen per slide: base + perLine x (lines of text on the slide), kept between min and max. A 0.7 s cross-fade overlaps each pair of slides.",
+  "title": {"base": 8, "perLine": 0, "min": 8, "max": 8},
+  "dept":  {"base": 6, "perLine": 0.3, "min": 7, "max": 9},
+  "prog":  {"base": 7, "perLine": 0.3, "min": 10, "max": 17},
+  "end":   {"base": 15, "perLine": 0, "min": 15, "max": 15}
+}

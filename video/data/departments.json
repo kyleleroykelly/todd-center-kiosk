@@ -1,0 +1,126 @@
+{
+ "_about": "Department order, names, photos and the link each department's QR code opens on the closing slide. Each program appears once, under the department listed here, in this order.",
+ "titlePhoto": "assets/photos/hero.jpg",
+ "order": [
+  {
+   "id": "business",
+   "name": "Accounting & Business",
+   "url": "https://jmbenak71.github.io/lmc-programs/#d-accounting-business",
+   "photo": "assets/photos/dept-business.jpg",
+   "programs": [
+    "business-administration-aba",
+    "business-small-business-management-track-aas",
+    "small-business-management-ca",
+    "gig-economy-ca",
+    "business-gig-economy-track-aas",
+    "business-supervisory-skills-track-aas",
+    "supervisory-skills-ca",
+    "accounting-aas",
+    "bookkeeping-ca",
+    "business-risk-management-insurance-track-aas",
+    "risk-management-insurance-ca",
+    "business-digital-marketing-track-aas",
+    "digital-marketing-ca",
+    "business-sales-customer-service-track-aas",
+    "sales-customer-service-ca",
+    "business-data-analytics-track-aas",
+    "communication-aa"
+   ]
+  },
+  {
+   "id": "manufacturing",
+   "name": "Advanced Manufacturing",
+   "url": "https://jmbenak71.github.io/lmc-programs/#d-advanced-manufacturing",
+   "photo": "assets/photos/dept-manufacturing.jpg",
+   "programs": [
+    "machine-tool-technology-aas",
+    "machine-tool-technology-ac",
+    "machine-tool-ca",
+    "manufacturing-production-ca",
+    "automation-engineering-electrical-controls-track-aas",
+    "automation-engineering-mechanical-track-aas",
+    "engineering-technology-aas",
+    "pre-engineering-as",
+    "mechatronics-technology-aas",
+    "mechatronics-technology-ca",
+    "welding-production-technology-aas",
+    "welding-production-technology-ca",
+    "electrical-distribution-aas",
+    "skilled-trades-technology-aas",
+    "skilled-trades-technology-ac",
+    "apprenticeships",
+    "applied-science-general-aas",
+    "general-technology-aas",
+    "cdl-training",
+    "marine-maintenance-technician"
+   ]
+  },
+  {
+   "id": "agriculture",
+   "name": "Agriculture & Wine",
+   "url": "https://jmbenak71.github.io/lmc-programs/#d-agriculture-wine",
+   "photo": "assets/photos/agriscience-cert.jpg",
+   "programs": [
+    "agriculture-aas",
+    "agribusiness-management-cert",
+    "agriscience-cert",
+    "agtech-cert",
+    "wine-viticulture-technology-aas",
+    "wine-viticulture-foundations-cert"
+   ]
+  },
+  {
+   "id": "aviation",
+   "name": "Aviation",
+   "url": "https://jmbenak71.github.io/lmc-programs/#d-aviation",
+   "photo": "assets/photos/aviation-aas.jpg",
+   "programs": [
+    "aviation-aas",
+    "aviation-as"
+   ],
+   "photoFlip": true
+  },
+  {
+   "id": "cis",
+   "name": "Computer Information Systems",
+   "url": "https://jmbenak71.github.io/lmc-programs/#d-computer-information-systems",
+   "photo": "assets/photos/dept-cis.jpg",
+   "programs": [
+    "cybersecurity-aas",
+    "cybersecurity-ac",
+    "information-technology-ca",
+    "network-administration-aas",
+    "network-administration-ac",
+    "software-engineering-aas",
+    "web-development-ca",
+    "data-engineering-ac",
+    "data-science-ca",
+    "business-computer-information-systems-track-aas",
+    "applied-business-technology-ca",
+    "esports-production-as",
+    "esports-production-ca"
+   ]
+  },
+  {
+   "id": "cj",
+   "name": "Criminal Justice",
+   "url": "https://jmbenak71.github.io/lmc-programs/#d-criminal-justice",
+   "photo": "assets/photos/dept-cj.jpg",
+   "programs": [
+    "criminal-justice-aas",
+    "criminal-justice-law-enforcement-aas",
+    "police-academy-ca"
+   ]
+  },
+  {
+   "id": "culinary",
+   "name": "Culinary Arts",
+   "url": "https://jmbenak71.github.io/lmc-programs/#d-culinary-arts",
+   "photo": "assets/photos/dept-culinary.jpg",
+   "programs": [
+    "culinary-management-aas",
+    "chocolate-confections-ca"
+   ]
+  }
+ ]
+}

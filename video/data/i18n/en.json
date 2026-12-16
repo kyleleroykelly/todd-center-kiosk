@@ -1,0 +1,39 @@
+{
+ "ui": {
+  "division": "Career & Workforce Education",
+  "titleA": "Build your career",
+  "titleB": "here.",
+  "titleSub": "Explore {n} degrees, certificates and training programs — and the courses that get you there.",
+  "deptCount": "degrees and certificates",
+  "deptCountOne": "degree or certificate",
+  "courseReq": "Course Requirements",
+  "programDetails": "Program Details",
+  "part": "Part {n} of {m}",
+  "continued": "(continued)",
+  "credits": "Credits",
+  "creditsN": "{n} credits",
+  "totalCredits": "total credits",
+  "scan": "Scan for full program details",
+  "online": "Also available online",
+  "newBadge": "New program",
+  "newProgramText": "New program for 2027–2028",
+  "careerOutlook": "Career outlook",
+  "medianWage": "Median wage",
+  "wageSource": "Wages: {s}",
+  "whatYouLearn": "What you'll learn",
+  "endEyebrow": "Ready to get started?",
+  "endTitle": "Apply now for free",
+  "endSub": "Talk with an advisor, request information or apply today at <b>lakemichigancollege.edu</b>"
+ },
+ "credentialShort": {
+  "Associate in Applied Science": "AAS",
+  "Associate in Science": "AS",
+  "Associate in Business Administration": "ABA",
+  "Certificate of Achievement": "Certificate",
+  "Advanced Certificate": "Advanced Certificate",
+  "Certificate": "Certificate",
+  "Associate in Arts": "AA",
+  "Short-Term Training": "Short-term training",
+  "Registered Apprenticeship": "Apprenticeship"
+ }
+}

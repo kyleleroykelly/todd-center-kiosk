@@ -1,0 +1,15 @@
+{
+  "name": "lmc-cwe-programs-video",
+  "private": true,
+  "description": "Renders the Lake Michigan College Career & Workforce Education program slideshow (English and Spanish) to MP4.",
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render.mjs all",
+    "render:en": "node scripts/render.mjs en",
+    "render:es": "node scripts/render.mjs es",
+    "stills": "node scripts/render.mjs all --stills"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

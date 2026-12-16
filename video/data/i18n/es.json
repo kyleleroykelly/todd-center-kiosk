@@ -1,0 +1,621 @@
+{
+ "ui": {
+  "division": "Educación Profesional y Laboral",
+  "titleA": "Construya su carrera",
+  "titleB": "aquí.",
+  "titleSub": "Explore {n} títulos, certificados y programas de capacitación — y los cursos para lograrlo.",
+  "deptCount": "títulos y certificados",
+  "deptCountOne": "título o certificado",
+  "courseReq": "Requisitos de cursos",
+  "programDetails": "Detalles del programa",
+  "part": "Parte {n} de {m}",
+  "continued": "(continuación)",
+  "credits": "Créditos",
+  "creditsN": "{n} créditos",
+  "totalCredits": "créditos en total",
+  "scan": "Escanee para ver todos los detalles",
+  "online": "También disponible en línea",
+  "newBadge": "Programa nuevo",
+  "newProgramText": "Programa nuevo para 2027–2028",
+  "careerOutlook": "Perspectivas laborales",
+  "medianWage": "Salario mediano",
+  "wageSource": "Salarios: {s}",
+  "whatYouLearn": "Lo que aprenderá",
+  "endEyebrow": "¿Quiere comenzar?",
+  "endTitle": "Solicite admisión gratis",
+  "endSub": "Hable con un asesor, pida información o solicite admisión hoy en <b>lakemichigancollege.edu</b>",
+  "wageSourceText": "Oficina de Estadísticas Laborales de EE. UU. (BLS), OEWS, Michigan, mayo de 2025"
+ },
+ "credentials": {
+  "Advanced Certificate": "Certificado Avanzado",
+  "Associate in Applied Science": "Título Asociado en Ciencias Aplicadas",
+  "Associate in Business Administration": "Título Asociado en Administración de Empresas",
+  "Associate in Science": "Título Asociado en Ciencias",
+  "Certificate": "Certificado",
+  "Certificate of Achievement": "Certificado de Logro",
+  "Associate in Arts": "Título Asociado en Artes",
+  "Short-Term Training": "Capacitación de corta duración",
+  "Registered Apprenticeship": "Aprendizaje registrado (Apprenticeship)"
+ },
+ "credentialShort": {
+  "Associate in Applied Science": "AAS",
+  "Associate in Science": "AS",
+  "Associate in Business Administration": "ABA",
+  "Certificate of Achievement": "Certificado",
+  "Advanced Certificate": "Certificado Avanzado",
+  "Certificate": "Certificado",
+  "Associate in Arts": "AA",
+  "Short-Term Training": "Capacitación corta",
+  "Registered Apprenticeship": "Aprendizaje"
+ },
+ "sectionTitles": {
+  "Core / Major Requirements": "Requisitos básicos / de la especialidad",
+  "Electives": "Electivas",
+  "General Education": "Educación general",
+  "General Education Requirements": "Requisitos de educación general",
+  "Major Requirements": "Requisitos de la especialidad",
+  "Communication Courses": "Cursos de comunicación",
+  "Program Format": "Formato del programa",
+  "Topics covered": "Temas",
+  "How It Works": "Cómo funciona",
+  "Training Areas": "Áreas de capacitación"
+ },
+ "departments": {
+  "business": {
+   "name": "Contabilidad y Negocios"
+  },
+  "manufacturing": {
+   "name": "Manufactura Avanzada"
+  },
+  "agriculture": {
+   "name": "Agricultura y Vino"
+  },
+  "aviation": {
+   "name": "Aviación"
+  },
+  "cis": {
+   "name": "Sistemas de Información Computacional"
+  },
+  "cj": {
+   "name": "Justicia Penal"
+  },
+  "culinary": {
+   "name": "Artes Culinarias"
+  }
+ },
+ "programs": {
+  "business-administration-aba": {
+   "name": "Administración de Empresas",
+   "tagline": "Empiece en LMC. Termine en una universidad. Ahorre miles.",
+   "description": "El Título Asociado en Administración de Empresas prepara a los estudiantes para transferirse a una universidad de cuatro años. Con el apoyo de un asesor docente y un asesor general, los estudiantes pueden planificar qué cursos aprobados por el departamento se transferirán a la institución de cuatro años que elijan.",
+   "notes": {
+    "0": "Secuencia: Esta es una secuencia de cursos sugerida. Es indispensable que se reúna con regularidad con su asesor académico para asegurarse de que los cursos que toma sean transferibles a la universidad de 4 años que elija."
+   },
+   "careers": {
+    "0": "Contador y auditor",
+    "1": "Analista de gestión",
+    "2": "Especialista en recursos humanos"
+   }
+  },
+  "network-administration-ac": {
+   "name": "Administración de Redes",
+   "description": "Con diversos materiales de capacitación, incluido el plan de estudios de Cisco Network Academy, este certificado prepara a los estudiantes para ser profesionales en administración de redes."
+  },
+  "machine-tool-technology-ac": {
+   "name": "Tecnología de Máquinas-Herramienta",
+   "description": "El programa de Tecnología de Máquinas-Herramienta enseña habilidades de maquinado básicas y avanzadas. Las clases se imparten en el aula y en el laboratorio, con maquinaria tradicional de corte de metal y máquinas de control numérico por computadora (CNC)."
+  },
+  "machine-tool-ca": {
+   "name": "Máquinas-Herramienta",
+   "description": "El programa de Tecnología de Máquinas-Herramienta enseña habilidades de maquinado básicas y avanzadas. Las clases se imparten en el aula y en el laboratorio, con maquinaria tradicional de corte de metal y máquinas de control numérico por computadora (CNC)."
+  },
+  "manufacturing-production-ca": {
+   "name": "Producción Manufacturera",
+   "description": "El Certificado en Producción Manufacturera brinda habilidades de manufactura básicas y avanzadas. Este certificado le permite ingresar al mercado laboral con las habilidades básicas de nivel inicial necesarias para desempeñarse con eficacia."
+  },
+  "skilled-trades-technology-ac": {
+   "name": "Tecnología de Oficios Especializados",
+   "description": "En cooperación con empleadores locales, Lake Michigan College ofrece capacitación a hombres y mujeres inscritos en convenios formales de aprendizaje aprobados por la Oficina de Aprendizaje y Capacitación del Departamento de Trabajo de EE. UU. Estos programas incluyen instrucción académica y capacitación en el trabajo, y por lo general toman de dos a cuatro años como mínimo para completarse.",
+   "statements": {
+    "1": "El certificado requiere 30 horas crédito de cursos de Oficios Especializados. Consulte con el asesor del programa para elegir sus cursos. Estos varían según su enfoque y deben elegirse con la ayuda de un asesor."
+   },
+   "notes": {
+    "0": "Electivas: El certificado requiere 30 horas crédito de cursos de Oficios Especializados. Consulte con el asesor del programa para elegir sus cursos. Estos varían según su enfoque y deben elegirse con la ayuda de un asesor."
+   },
+   "outcomes": {
+    "0": "Demostrar hábitos de trabajo seguros y tener presente la seguridad al trabajar con equipos y maquinaria de su área de estudio.",
+    "1": "Leer planos, interpretar dibujos, comprender especificaciones y establecer tolerancias.",
+    "2": "Aplicar las matemáticas en su área de oficios especializados (electricidad, mantenimiento, manufactura avanzada, soldadura, etc.)",
+    "3": "Operar herramientas básicas y demostrar conocimiento de su uso en su área de la industria.",
+    "4": "Demostrar habilidades con computadoras y la tecnología digital de su campo. (Robótica, CNC, PLC, medidores, etc.)",
+    "5": "Operar maquinaria; seleccionar y planificar operaciones en los equipos de su campo.",
+    "6": "Demostrar habilidades en control de calidad, inspección, métodos de medición y control de producción en su área."
+   }
+  },
+  "applied-science-general-aas": {
+   "name": "Ciencias Aplicadas – General",
+   "description": "El Título Asociado en Ciencias Aplicadas General es adecuado para estudiantes que han tomado o planean tomar cursos aplicados en diversas áreas del college sin elegir una especialidad.",
+   "statements": {
+    "2": "El programa requiere 42 créditos de electivas de la especialidad. Son cursos del área de Educación Profesional y Laboral o de Ciencias de la Salud. Trabaje con su asesor académico para recibir ayuda."
+   },
+   "notes": {
+    "0": "Electivas: El programa requiere 42 créditos de electivas de la especialidad. Son cursos del área de Educación Profesional y Laboral o de Ciencias de la Salud. Trabaje con su asesor académico para recibir ayuda."
+   }
+  },
+  "accounting-aas": {
+   "name": "Contabilidad",
+   "description": "El programa AAS en Contabilidad prepara a los estudiantes para un puesto de nivel inicial en contabilidad, donde pueden especializarse en áreas como impuestos, nómina, cuentas por cobrar y cuentas por pagar. También les da una base sólida para continuar su educación en una institución de transferencia y buscar oportunidades de ascenso y certificaciones profesionales.",
+   "careers": {
+    "0": "Auxiliar de nómina y control de asistencia",
+    "1": "Auxiliar de contabilidad y teneduría de libros",
+    "2": "Preparador de impuestos"
+   }
+  },
+  "automation-engineering-electrical-controls-track-aas": {
+   "name": "Ingeniería de Automatización — Especialización en Controles Eléctricos",
+   "description": "El propósito del programa de Ingeniería de Automatización es preparar a las personas para aplicar principios básicos de ingeniería y habilidades técnicas en apoyo a ingenieros que participan en una gran variedad de proyectos. Incluye instrucción en diversas funciones de apoyo a la ingeniería para investigación, producción y operaciones, y su aplicación a especialidades específicas de la ingeniería.",
+   "careers": {
+    "0": "Técnico en ingeniería eléctrica y electrónica",
+    "1": "Técnico en ingeniería industrial",
+    "2": "Técnico electromecánico y en mecatrónica"
+   }
+  },
+  "automation-engineering-mechanical-track-aas": {
+   "name": "Ingeniería de Automatización — Especialización Mecánica",
+   "description": "El propósito del programa de Ingeniería de Automatización es preparar a las personas para aplicar principios básicos de ingeniería y habilidades técnicas en apoyo a ingenieros que participan en una gran variedad de proyectos. Incluye instrucción en diversas funciones de apoyo a la ingeniería para investigación, producción y operaciones, y su aplicación a especialidades específicas de la ingeniería.",
+   "careers": {
+    "0": "Técnico en ingeniería mecánica",
+    "1": "Técnico en ingeniería industrial",
+    "2": "Técnico electromecánico y en mecatrónica"
+   }
+  },
+  "agribusiness-management-cert": {
+   "name": "Administración de Agronegocios",
+   "description": "El Certificado en Administración de Agronegocios brinda una base sólida en principios de negocios adaptados a la industria agrícola. Los estudiantes completan cursos básicos de agronegocios y profesionalismo laboral, y luego eligen una de tres especializaciones: ventas y servicio al cliente, administración de pequeñas empresas o mercadotecnia digital."
+  },
+  "agriculture-aas": {
+   "name": "Agricultura",
+   "description": "El título AAS en Agricultura ofrece una educación agrícola flexible y práctica. Los estudiantes completan los requisitos de educación general y eligen dos rutas especializadas —Ciencias Agrícolas, Administración de Agronegocios, AgTech o Fundamentos de Vino y Viticultura— para desarrollar experiencia en sus áreas de interés.",
+   "careers": {
+    "0": "Gerente agrícola y de granja",
+    "1": "Supervisor agrícola",
+    "2": "Técnico en ciencias agrícolas y de alimentos"
+   }
+  },
+  "agriscience-cert": {
+   "name": "Ciencias Agrícolas",
+   "description": "El Certificado en Ciencias Agrícolas brinda conocimientos básicos y capacitación práctica en agricultura, horticultura y ciencias ambientales. Los estudiantes aprenden prácticas agrícolas sostenibles, producción de cultivos y técnicas de manejo de suelos adaptadas a la diversa economía agrícola de Michigan."
+  },
+  "agtech-cert": {
+   "name": "AgTech",
+   "description": "El Certificado en AgTech brinda las habilidades técnicas para integrar la tecnología en la agricultura moderna. Los estudiantes exploran ciencias de la computación y disciplinas afines, con electivas en soldadura, electrónica, maquinado y más.",
+   "statements": {
+    "1": "Los estudiantes completan 6 créditos de cursos ELEC, INMT, MANU, WELD o MACH (electricidad, mantenimiento industrial, manufactura, soldadura o maquinado) para obtener este certificado."
+   },
+   "notes": {
+    "0": "Electivas: Los estudiantes completan 6 créditos de cursos ELEC, INMT, MANU, WELD o MACH (electricidad, mantenimiento industrial, manufactura, soldadura o maquinado) para obtener este certificado."
+   }
+  },
+  "aviation-as": {
+   "name": "Aviación",
+   "description": "El programa de título en Aviación está diseñado para estudiantes que buscan una carrera en el dinámico campo de la aviación, como pilotos, gerentes de aviación, controladores de tránsito aéreo y profesionales aeroespaciales. Brinda conocimientos básicos y habilidades prácticas en aviación, y prepara a los estudiantes para transferirse sin contratiempos a una institución de cuatro años y completar su licenciatura.",
+   "statements": {
+    "2": "Al menos 6 créditos en BUSA o en un plan de estudios aprobado. Al menos 24 horas crédito de una escuela de vuelo acreditada, que incluyan Privado, Instrumentos, Comercial y CFI."
+   },
+   "notes": {
+    "0": "Electivas: Al menos 6 créditos en BUSA o en un plan de estudios aprobado. Al menos 24 horas crédito de una escuela de vuelo acreditada, que incluyan Privado, Instrumentos, Comercial y CFI."
+   },
+   "careers": {
+    "0": "Piloto comercial",
+    "1": "Controlador de tránsito aéreo",
+    "2": "Gerente de transporte y logística"
+   }
+  },
+  "aviation-aas": {
+   "name": "Aviación",
+   "description": "El Título Asociado en Ciencias Aplicadas (AAS) en Aviación es un programa dinámico y completo para quienes buscan un camino directo a una carrera en la aviación. Combina capacitación práctica con conocimientos teóricos y visión de negocios para preparar a los estudiantes para puestos de nivel inicial en la industria de la aviación.",
+   "careers": {
+    "0": "Piloto comercial",
+    "1": "Controlador de tránsito aéreo",
+    "2": "Gerente de transporte y logística"
+   },
+   "outcomes": {
+    "0": "Una base sólida en ciencias, seguridad y operaciones de aviación.",
+    "1": "Habilidades técnicas y certificaciones necesarias para carreras especializadas en aviación.",
+    "2": "Conocimiento de las normas de la Administración Federal de Aviación (FAA) y de los estándares de la industria.",
+    "3": "Una sólida visión de negocios."
+   }
+  },
+  "bookkeeping-ca": {
+   "name": "Teneduría de Libros",
+   "description": "El certificado en Teneduría de Libros brinda las habilidades y conocimientos necesarios para tener éxito como empleado valioso de teneduría de libros o como tenedor de libros independiente. También sirve como punto de partida para que los graduados acumulen la experiencia y el dominio necesarios para obtener certificaciones adicionales de organizaciones reconocidas a nivel nacional."
+  },
+  "business-computer-information-systems-track-aas": {
+   "name": "Negocios — Especialización en Sistemas de Información Computacional",
+   "tagline": "Construya una carrera en negocios impulsada por la IA",
+   "description": "El título AAS en Negocios prepara a los graduados para puestos de nivel inicial, independientes y de supervisión en los negocios, y puede acelerar las oportunidades profesionales de quienes ya tienen experiencia. Se ofrece en formato tradicional y totalmente en línea, y le permite personalizar su educación con una especialización en Mercadotecnia Digital, Economía Gig, Administración de Pequeñas Empresas, Ventas y Servicio al Cliente, Habilidades de Supervisión, Análisis de Datos, Sistemas de Información Computacional o Gestión de Riesgos y Seguros.",
+   "careers": {
+    "0": "Analista de sistemas informáticos",
+    "1": "Especialista en gestión de proyectos",
+    "2": "Especialista en soporte técnico a usuarios"
+   }
+  },
+  "business-data-analytics-track-aas": {
+   "name": "Negocios — Especialización en Análisis de Datos",
+   "description": "El título AAS en Negocios prepara a los graduados para puestos de nivel inicial, independientes y de supervisión en los negocios, y puede acelerar las oportunidades profesionales de quienes ya tienen experiencia. Se ofrece en formato tradicional y totalmente en línea, y le permite personalizar su educación con una especialización en Mercadotecnia Digital, Economía Gig, Administración de Pequeñas Empresas, Ventas y Servicio al Cliente, Habilidades de Supervisión, Análisis de Datos, Sistemas de Información Computacional o Gestión de Riesgos y Seguros.",
+   "careers": {
+    "0": "Científico de datos",
+    "1": "Analista de gestión",
+    "2": "Analista de investigación de mercados"
+   }
+  },
+  "business-digital-marketing-track-aas": {
+   "name": "Negocios — Especialización en Mercadotecnia Digital",
+   "description": "El título AAS en Negocios prepara a los graduados para puestos de nivel inicial, independientes y de supervisión en los negocios, y puede acelerar las oportunidades profesionales de quienes ya tienen experiencia. Se ofrece en formato tradicional y totalmente en línea, y le permite personalizar su educación con una especialización en Mercadotecnia Digital, Economía Gig, Administración de Pequeñas Empresas, Ventas y Servicio al Cliente, Habilidades de Supervisión, Análisis de Datos, Sistemas de Información Computacional o Gestión de Riesgos y Seguros.",
+   "careers": {
+    "0": "Especialista en mercadotecnia",
+    "1": "Especialista en relaciones públicas",
+    "2": "Agente de ventas de publicidad"
+   }
+  },
+  "business-gig-economy-track-aas": {
+   "name": "Negocios — Especialización en Economía Gig",
+   "description": "El título AAS en Negocios prepara a los graduados para puestos de nivel inicial, independientes y de supervisión en los negocios, y puede acelerar las oportunidades profesionales de quienes ya tienen experiencia. Se ofrece en formato tradicional y totalmente en línea, y le permite personalizar su educación con una especialización en Mercadotecnia Digital, Economía Gig, Administración de Pequeñas Empresas, Ventas y Servicio al Cliente, Habilidades de Supervisión, Análisis de Datos, Sistemas de Información Computacional o Gestión de Riesgos y Seguros.",
+   "careers": {
+    "0": "Representante de ventas",
+    "1": "Especialista en mercadotecnia",
+    "2": "Representante de servicio al cliente"
+   }
+  },
+  "business-risk-management-insurance-track-aas": {
+   "name": "Negocios — Especialización en Gestión de Riesgos y Seguros",
+   "description": "El título AAS en Negocios prepara a los graduados para puestos de nivel inicial, independientes y de supervisión en los negocios, y puede acelerar las oportunidades profesionales de quienes ya tienen experiencia. Se ofrece en formato tradicional y totalmente en línea, y le permite personalizar su educación con una especialización en Mercadotecnia Digital, Economía Gig, Administración de Pequeñas Empresas, Ventas y Servicio al Cliente, Habilidades de Supervisión, Análisis de Datos, Sistemas de Información Computacional o Gestión de Riesgos y Seguros.",
+   "careers": {
+    "0": "Ajustador y examinador de reclamaciones",
+    "1": "Suscriptor de seguros",
+    "2": "Agente de ventas de seguros"
+   }
+  },
+  "business-sales-customer-service-track-aas": {
+   "name": "Negocios — Especialización en Ventas y Servicio al Cliente",
+   "description": "El título AAS en Negocios prepara a los graduados para puestos de nivel inicial, independientes y de supervisión en los negocios, y puede acelerar las oportunidades profesionales de quienes ya tienen experiencia. Se ofrece en formato tradicional y totalmente en línea, y le permite personalizar su educación con una especialización en Mercadotecnia Digital, Economía Gig, Administración de Pequeñas Empresas, Ventas y Servicio al Cliente, Habilidades de Supervisión, Análisis de Datos, Sistemas de Información Computacional o Gestión de Riesgos y Seguros.",
+   "careers": {
+    "0": "Representante de ventas",
+    "1": "Supervisor de ventas minoristas",
+    "2": "Representante de servicio al cliente"
+   }
+  },
+  "business-small-business-management-track-aas": {
+   "name": "Negocios — Especialización en Administración de Pequeñas Empresas",
+   "description": "El título AAS en Negocios prepara a los graduados para puestos de nivel inicial, independientes y de supervisión en los negocios, y puede acelerar las oportunidades profesionales de quienes ya tienen experiencia. Se ofrece en formato tradicional y totalmente en línea, y le permite personalizar su educación con una especialización en Mercadotecnia Digital, Economía Gig, Administración de Pequeñas Empresas, Ventas y Servicio al Cliente, Habilidades de Supervisión, Análisis de Datos, Sistemas de Información Computacional o Gestión de Riesgos y Seguros.",
+   "careers": {
+    "0": "Gerente general y de operaciones",
+    "1": "Representante de ventas",
+    "2": "Supervisor de ventas minoristas"
+   }
+  },
+  "business-supervisory-skills-track-aas": {
+   "name": "Negocios — Especialización en Habilidades de Supervisión",
+   "description": "El título AAS en Negocios prepara a los graduados para puestos de nivel inicial, independientes y de supervisión en los negocios, y puede acelerar las oportunidades profesionales de quienes ya tienen experiencia. Se ofrece en formato tradicional y totalmente en línea, y le permite personalizar su educación con una especialización en Mercadotecnia Digital, Economía Gig, Administración de Pequeñas Empresas, Ventas y Servicio al Cliente, Habilidades de Supervisión, Análisis de Datos, Sistemas de Información Computacional o Gestión de Riesgos y Seguros.",
+   "careers": {
+    "0": "Supervisor de producción",
+    "1": "Supervisor de oficina y administración",
+    "2": "Supervisor de ventas minoristas"
+   }
+  },
+  "chocolate-confections-ca": {
+   "name": "Chocolatería y Confitería",
+   "description": "Este programa le prepara para puestos de nivel inicial en el campo de la chocolatería y la confitería, que siempre tiene alta demanda. El programa se enfoca en técnicas contemporáneas y únicas para trabajar el chocolate y los dulces."
+  },
+  "police-academy-ca": {
+   "name": "Academia de Policía",
+   "description": "Este programa incluye la capacitación básica requerida para todos los agentes de policía del estado de Michigan y está certificado por la Comisión de Normas para el Aplicación de la Ley de Michigan (MCOLES). Consta de dos cursos: Academia de Policía I y Academia de Policía II."
+  },
+  "criminal-justice-aas": {
+   "name": "Justicia Penal",
+   "description": "El AAS en Justicia Penal prepara a los estudiantes para carreras en correccionales, libertad condicional, libertad bajo palabra, cumplimiento de la ley y campos afines. También incluye varias opciones electivas para facilitar la transferencia a instituciones de cuatro años.",
+   "careers": {
+    "0": "Oficial de libertad condicional / Especialista en tratamiento correccional",
+    "1": "Oficial de patrulla de policía y del sheriff",
+    "2": "Oficial correccional y carcelero"
+   }
+  },
+  "criminal-justice-law-enforcement-aas": {
+   "name": "Justicia Penal – Aplicación de la Ley",
+   "description": "El AAS en Justicia Penal, Aplicación de la Ley, es una opción de título específica para estudiantes que desean ser agentes del orden con licencia. Este programa incorpora 27 créditos por completar la Academia de Policía de Lake Michigan College.",
+   "careers": {
+    "0": "Oficial de patrulla de policía y del sheriff",
+    "1": "Detective e investigador criminal",
+    "2": "Oficial correccional y carcelero"
+   }
+  },
+  "culinary-management-aas": {
+   "name": "Administración Culinaria",
+   "description": "Este programa prepara para carreras como gerente de cocina, chef supervisor, chef pastelero y afines. Combina los aspectos administrativos de dirigir una cocina profesional con sólidos fundamentos culinarios.",
+   "careers": {
+    "0": "Gerente de servicios de alimentos",
+    "1": "Chef y jefe de cocina",
+    "2": "Panadero / Pastelero"
+   }
+  },
+  "cybersecurity-ac": {
+   "name": "Ciberseguridad",
+   "tagline": "Adquiera las habilidades para proteger redes, detectar ciberamenazas y asegurar la tecnología de la que dependen las empresas.",
+   "description": "Con diversos materiales de capacitación, este certificado prepara a los estudiantes para una carrera en ciberseguridad.",
+   "statements": {
+    "1": "Complete 3 horas crédito de electivas de CIS."
+   },
+   "notes": {
+    "0": "Electivas: Complete 3 horas crédito de electivas de CIS."
+   }
+  },
+  "cybersecurity-aas": {
+   "name": "Ciberseguridad",
+   "tagline": "Inicie su carrera en ciberseguridad con las habilidades técnicas y profesionales para defender redes, mitigar amenazas y proteger organizaciones.",
+   "description": "Esta ruta AAS busca dar a los estudiantes las habilidades esenciales para identificar y mitigar amenazas de seguridad en entornos digitales y desarrollar dominio técnico de las herramientas de ciberseguridad. Los prepara para ser profesionales de la ciberseguridad y para avanzar en su carrera.",
+   "statements": {
+    "2": "El programa requiere al menos 9 horas crédito de cursos BUSA, CIS, CRIM o ESPT."
+   },
+   "notes": {
+    "0": "Electivas: El programa requiere al menos 9 horas crédito de cursos BUSA, CIS, CRIM o ESPT."
+   },
+   "careers": {
+    "0": "Analista de seguridad de la información",
+    "1": "Administrador de redes y sistemas informáticos",
+    "2": "Especialista en soporte de redes informáticas"
+   }
+  },
+  "data-science-ca": {
+   "name": "Ciencia de Datos",
+   "description": "El certificado en Ciencia de Datos enseña habilidades esenciales de análisis y ciencia de datos, ante la creciente dependencia de decisiones basadas en datos en múltiples disciplinas. El programa abarca áreas clave como estadística descriptiva, diagnóstica y predictiva; gestión de bases de datos con SQL; principios básicos de ciencia de datos; obtención y preparación de datos; visualización de datos; y análisis y modelado estadístico avanzado."
+  },
+  "data-engineering-ac": {
+   "name": "Ingeniería de Datos",
+   "description": "El certificado en Ingeniería de Datos brinda a los estudiantes sólidas habilidades para tomar decisiones estratégicas y operativas informadas en una gran variedad de organizaciones. El plan de estudios es completo y abarca áreas clave como gestión de bases de datos con SQL, principios básicos de ciencia de datos, técnicas de obtención y preparación de datos, y visualización de datos.",
+   "outcomes": {
+    "0": "Analizar conjuntos de datos complejos para extraer patrones importantes y conclusiones valiosas.",
+    "1": "Diseñar modelos y experimentos sólidos basados en datos para probar hipótesis.",
+    "2": "Aplicar métodos estadísticos y algoritmos de aprendizaje automático para resolver problemas de ciencia de datos.",
+    "3": "Evaluar soluciones de ciencia de datos en cuanto a precisión, escalabilidad y ética.",
+    "4": "Sintetizar información de diversas fuentes de datos en informes y visualizaciones coherentes.",
+    "5": "Evaluar críticamente los hallazgos y métodos de ciencia de datos según las normas éticas y las mejores prácticas.",
+    "6": "Comunicar con eficacia conclusiones basadas en datos a públicos técnicos y no técnicos.",
+    "7": "Implementar procesos de ingeniería de datos para la obtención, limpieza y transformación de datos."
+   }
+  },
+  "digital-marketing-ca": {
+   "name": "Mercadotecnia Digital",
+   "description": "El certificado en Mercadotecnia Digital ofrece capacitación práctica y actual en mercadotecnia en redes sociales, analítica digital, y diseño y desarrollo web para ayudarle a promocionar su marca o trabajar como especialista en mercadotecnia en redes sociales en una empresa que busca sus habilidades modernas."
+  },
+  "electrical-distribution-aas": {
+   "name": "Distribución Eléctrica",
+   "description": "Un sólido conocimiento de ciencias y matemáticas, buenas habilidades de comunicación, capacidad para resolver problemas y atención al detalle son clave para tener éxito en la distribución eléctrica. Quienes ingresan a este campo deben esperar una carrera con capacitación amplia y continua en el trabajo.",
+   "careers": {
+    "0": "Instalador y reparador de líneas eléctricas",
+    "1": "Electricista",
+    "2": "Instalador y reparador de líneas de telecomunicaciones"
+   }
+  },
+  "engineering-technology-aas": {
+   "name": "Tecnología de Ingeniería",
+   "description": "El programa de Tecnología de Ingeniería se centra en principios de diseño de productos, materiales y procesos de manufactura. Su objetivo principal es preparar a los estudiantes para asistir y apoyar a ingenieros en proyectos y en investigación y desarrollo.",
+   "careers": {
+    "0": "Dibujante mecánico",
+    "1": "Técnico en ingeniería mecánica",
+    "2": "Técnico en ingeniería industrial"
+   }
+  },
+  "esports-production-ca": {
+   "name": "Producción de Esports",
+   "description": "El programa de Producción de Esports brinda habilidades completas en gestión de Esports, creación de contenido y producción de eventos. Combina experiencia práctica con un conocimiento profundo de la industria y prepara a los graduados para diversos puestos en el dinámico sector de los Esports."
+  },
+  "esports-production-as": {
+   "name": "Producción de Esports",
+   "tagline": "Convierta su pasión por los videojuegos en una carrera.",
+   "description": "Al combinar habilidad técnica, creatividad y visión de negocios, el programa de Producción de Esports le prepara para una emocionante carrera en esta industria en auge. Aprenda a organizar torneos de Esports, crear y aprovechar contenido, transmitir y narrar partidas, y proteger a los jugadores.",
+   "careers": {
+    "0": "Productor y director",
+    "1": "Técnico de audio y video",
+    "2": "Organizador de reuniones, convenciones y eventos"
+   }
+  },
+  "general-technology-aas": {
+   "name": "Tecnología General",
+   "description": "Con un título de dos años enfocado en su área de tecnología general, podría estar preparado para puestos de nivel inicial como subgerente, electricidad básica, operador de máquinas CNC, negocios, mantenimiento y soldadura. Trabaje con un asesor académico al planificar su programa.",
+   "statements": {
+    "2": "El programa requiere al menos 37 horas crédito en las áreas de Tecnología Industrial y Negocios. Estos cursos deben formar parte de un plan de estudios diseñado por el asesor según sus intereses y las necesidades de su empleador."
+   },
+   "notes": {
+    "0": "Electivas: El programa requiere al menos 37 horas crédito en las áreas de Tecnología Industrial y Negocios. Estos cursos deben formar parte de un plan de estudios diseñado por el asesor según sus intereses y las necesidades de su empleador."
+   },
+   "careers": {
+    "0": "Mecánico de maquinaria industrial",
+    "1": "Maquinista",
+    "2": "Trabajador de mantenimiento y reparación"
+   }
+  },
+  "gig-economy-ca": {
+   "name": "Economía Gig",
+   "description": "El Certificado en Economía Gig desarrolla habilidades prácticas de negocios para quienes buscan ingresos flexibles como trabajadores independientes, por contrato o con emprendimientos propios.",
+   "notes": {
+    "0": "Inscripción fácil a través de Educación Comunitaria"
+   }
+  },
+  "information-technology-ca": {
+   "name": "Tecnología de la Información",
+   "tagline": "Desarrolle las habilidades técnicas y profesionales para dar soporte a la tecnología de hoy y adaptarse a las innovaciones del mañana.",
+   "description": "El Certificado CIS en Tecnología de la Información introduce a los estudiantes a diversas tecnologías actuales y les da una base para comprender y aprovechar futuras innovaciones en el trabajo de TI."
+  },
+  "machine-tool-technology-aas": {
+   "name": "Tecnología de Máquinas-Herramienta",
+   "description": "El programa de Tecnología de Máquinas-Herramienta enseña habilidades de maquinado básicas y avanzadas. Las clases se imparten en el aula y en el laboratorio, con maquinaria tradicional de corte de metal y máquinas de control numérico por computadora (CNC).",
+   "careers": {
+    "0": "Fabricante de herramientas y troqueles",
+    "1": "Programador de herramientas CNC",
+    "2": "Maquinista"
+   }
+  },
+  "mechatronics-technology-ca": {
+   "name": "Tecnología Mecatrónica",
+   "description": "El programa de Tecnología Mecatrónica ofrece instrucción completa y experiencia práctica con sistemas mecánicos, electrónica, potencia de fluidos, automatización y robótica. Al combinar ciencia y tecnología, el programa brinda a los estudiantes un amplio conjunto de habilidades listas para el trabajo que integran tecnologías y el pensamiento sistémico necesario para resolver problemas, programar, operar y mantener equipos electromecánicos y automatizados."
+  },
+  "mechatronics-technology-aas": {
+   "name": "Tecnología Mecatrónica",
+   "description": "El programa de Tecnología Mecatrónica ofrece instrucción completa y experiencia práctica con sistemas mecánicos, electrónica, potencia de fluidos, automatización y robótica. Al combinar ciencia y tecnología, el programa de Mecatrónica brinda a los estudiantes un amplio conjunto de habilidades listas para el trabajo que integran tecnologías y el pensamiento sistémico necesario para resolver problemas, programar, operar y mantener equipos electromecánicos y automatizados.",
+   "careers": {
+    "0": "Reparador eléctrico y electrónico (industrial)",
+    "1": "Mecánico de maquinaria industrial",
+    "2": "Técnico electromecánico y en mecatrónica"
+   }
+  },
+  "network-administration-aas": {
+   "name": "Administración de Redes",
+   "description": "Con diversos materiales de capacitación, incluido el plan de estudios de Cisco Network Academy, esta ruta AAS prepara a los estudiantes para ser profesionales en administración de redes y para avanzar en su carrera.",
+   "careers": {
+    "0": "Administrador de redes y sistemas informáticos",
+    "1": "Especialista en soporte de redes informáticas",
+    "2": "Especialista en soporte técnico a usuarios"
+   }
+  },
+  "risk-management-insurance-ca": {
+   "name": "Gestión de Riesgos y Seguros",
+   "description": "El certificado en Gestión de Riesgos y Seguros le prepara para una carrera con los fundamentos de la industria de seguros, los principios de seguros de propiedad y responsabilidad civil, seguros de salud, vida, personales y comerciales, y la gestión de riesgos."
+  },
+  "sales-customer-service-ca": {
+   "name": "Ventas y Servicio al Cliente",
+   "description": "El certificado en Ventas y Servicio al Cliente le prepara para puestos profesionales de ventas de nivel inicial en diversas industrias, con énfasis en la relación con clientes, prospectos, proveedores y partes interesadas internas."
+  },
+  "software-engineering-aas": {
+   "name": "Ingeniería de Software",
+   "description": "El plan de estudios de Ingeniería de Software ofrece una ruta de aprendizaje completa para futuros desarrolladores, con los lenguajes de programación, frameworks y herramientas esenciales. Mediante proyectos prácticos y aplicaciones reales, los estudiantes dominan el desarrollo de software y adquieren las habilidades para crear aplicaciones sólidas y escalables para diversas plataformas.",
+   "careers": {
+    "0": "Desarrollador de software",
+    "1": "Analista y probador de software (QA)",
+    "2": "Desarrollador web"
+   }
+  },
+  "skilled-trades-technology-aas": {
+   "name": "Tecnología de Oficios Especializados",
+   "description": "En cooperación con empleadores locales, Lake Michigan College ofrece capacitación a hombres y mujeres inscritos en convenios formales de aprendizaje aprobados por la Oficina de Aprendizaje y Capacitación del Departamento de Trabajo de EE. UU. Estos programas incluyen instrucción académica y capacitación en el trabajo, y por lo general toman de dos a cuatro años como mínimo para completarse.",
+   "careers": {
+    "0": "Mecánico montador industrial",
+    "1": "Electricista",
+    "2": "Mecánico de maquinaria industrial"
+   }
+  },
+  "small-business-management-ca": {
+   "name": "Administración de Pequeñas Empresas",
+   "description": "El certificado en Administración de Pequeñas Empresas fortalece las habilidades necesarias para tener y operar su propia pequeña empresa o para ser un colaborador clave en una empresa pequeña."
+  },
+  "supervisory-skills-ca": {
+   "name": "Habilidades de Supervisión",
+   "description": "El certificado en Habilidades de Supervisión busca convertir a colaboradores individuales en supervisores de primera línea, aprovechando su experiencia y enfocándose en una supervisión eficaz, comprometida y receptiva del recurso más valioso de una empresa: sus empleados."
+  },
+  "welding-production-technology-aas": {
+   "name": "Tecnología de Producción de Soldadura",
+   "description": "El programa de Tecnología de Producción de Soldadura prepara a los estudiantes para trabajar en las industrias de la construcción, la manufactura y los servicios públicos. El programa enseña los procesos manuales de soldadura y corte más comunes.",
+   "careers": {
+    "0": "Supervisor de producción",
+    "1": "Maquinista",
+    "2": "Soldador, cortador y fabricante"
+   }
+  },
+  "web-development-ca": {
+   "name": "Desarrollo Web",
+   "description": "El Certificado en Desarrollo Web brinda las habilidades fundamentales para diseñar y crear sitios web dinámicos y adaptables. Con una combinación de HTML, CSS, JavaScript y frameworks relevantes, los participantes aprenden a crear aplicaciones web atractivas y funcionales, y se preparan para una carrera en el cambiante campo del desarrollo web."
+  },
+  "welding-production-technology-ca": {
+   "name": "Tecnología de Producción de Soldadura",
+   "description": "El programa de Tecnología de Producción de Soldadura prepara a los estudiantes para trabajar en las industrias de la construcción, la manufactura y los servicios públicos. El programa enseña los procesos manuales de soldadura y corte más comunes."
+  },
+  "wine-viticulture-technology-aas": {
+   "name": "Tecnología de Vino y Viticultura",
+   "description": "Un programa para formar profesionales en gestión de viñedos, elaboración de vino y enología que impulsen el crecimiento de la industria vinícola de Michigan y la región.",
+   "careers": {
+    "0": "Gerente de viñedo / agrícola",
+    "1": "Supervisor agrícola (jefe de cuadrilla de viñedo)",
+    "2": "Técnico en ciencias de alimentos (bodega/laboratorio)"
+   }
+  },
+  "wine-viticulture-foundations-cert": {
+   "name": "Fundamentos de Vino y Viticultura",
+   "description": "El Certificado en Fundamentos de Vino y Viticultura introduce a los estudiantes a los fundamentos de la elaboración de vino, la gestión de viñedos y la hospitalidad vinícola. Al combinar el aprendizaje en el aula con experiencias prácticas cooperativas, prepara a los graduados para puestos de nivel inicial en elaboración de vino, operaciones de viñedo y venta u hospitalidad vinícola."
+  },
+  "applied-business-technology-ca": {
+   "name": "Tecnología Empresarial Aplicada",
+   "tagline": "Aprenda a usar la IA de forma responsable, en cinco cursos, sin experiencia en programación",
+   "description": "El Certificado de Logro en Tecnología Empresarial Aplicada prepara a los estudiantes para usar la inteligencia artificial y tecnologías empresariales afines de forma responsable y eficaz en el trabajo. Aprenden cómo funcionan la IA y los modelos de lenguaje de gran tamaño, y evalúan herramientas de IA en la nube, locales y públicas según su precisión, sesgo, costo e impacto social. Aplican prácticas de ética, privacidad y seguridad al trabajar con datos académicos, profesionales y empresariales confidenciales."
+  },
+  "pre-engineering-as": {
+   "name": "Preingeniería",
+   "tagline": "El cielo es el límite",
+   "description": "Este programa cubre la mayoría de los requisitos de primer y segundo año de preingeniería de una licenciatura típica en ingeniería. El plan de estudios es intensamente matemático y exigente. Su rigor sienta las bases de razonamiento analítico y resolución de problemas necesarias para tener éxito en una disciplina de ingeniería.",
+   "notes": {
+    "0": "Los créditos de Humanidades/Bellas Artes, Ciencias Naturales y Ciencias Sociales deben provenir de al menos dos disciplinas académicas. Consulte el catálogo para ver los cursos que cumplen con las pautas del Michigan Transfer Agreement (MTA)."
+   }
+  },
+  "communication-aa": {
+   "name": "Comunicación",
+   "tagline": "Comuníquese mejor",
+   "description": "Con tantas formas de compartir información, las buenas habilidades de comunicación son invaluables en el mundo digital y acelerado de hoy. Entender cómo nos comunicamos es esencial en campos como el periodismo, las relaciones públicas y la mercadotecnia, así como en una amplia variedad de empresas, organizaciones sin fines de lucro y servicios públicos.",
+   "notes": {
+    "0": "Tome al menos un curso adicional de Comunicación."
+   }
+  },
+  "cdl-training": {
+   "name": "Licencia de Conducir Comercial (CDL)",
+   "tagline": "Mantenga en movimiento las cadenas de suministro",
+   "description": "La capacitación de corta duración para la CDL que ofrece LMC, en colaboración con REGEN Trucking School LLC, lo prepara para presentar el examen de la licencia CDL y comenzar una carrera en la carretera como conductor comercial. Con una CDL Clase A y los permisos adecuados, disfrutará de la vida en la carretera manejando un camión.",
+   "courses": {
+    "0.0": "Capacitación para la CDL Clase A, 3 semanas (160 horas)",
+    "0.1": "Una semana en línea y dos semanas de capacitación práctica",
+    "0.2": "En el campus de LMC en South Haven",
+    "0.3": "Lo prepara para el examen de la licencia CDL",
+    "0.4": "Capacitación en colaboración con REGEN Trucking School LLC"
+   },
+   "notes": {
+    "0": "El costo puede reducirse considerablemente o cubrirse por completo con fondos de Michigan Works!."
+   }
+  },
+  "marine-maintenance-technician": {
+   "name": "Técnico de Mantenimiento Marino",
+   "tagline": "Ayude a cubrir una demanda creciente en solo ocho semanas",
+   "description": "Construya la base de su carrera como técnico de mantenimiento marino y ayude a cubrir esta creciente demanda en solo ocho semanas con el programa de Técnico de Mantenimiento Marino de Lake Michigan College. Con capacitación en línea y presencial, trabajará para obtener su número vitalicio de Técnico de Mercury Marine y presentará el examen Marine Service Technology del American Boat & Yacht Council.",
+   "courses": {
+    "0.0": "OSHA 10",
+    "0.1": "Lectura básica de planos",
+    "0.2": "Matemáticas de taller para la industria marina",
+    "0.3": "Primeros auxilios y RCP/DEA para técnicos marinos",
+    "0.4": "Fundamentos marinos",
+    "0.5": "Sistemas eléctricos marinos",
+    "0.6": "Cómo iniciar un negocio de técnico marino",
+    "0.7": "Herramientas manuales, eléctricas y diagnóstico",
+    "0.8": "Sistemas de plomería marina",
+    "0.9": "Hidráulica marina",
+    "0.10": "Aparejos marinos",
+    "0.11": "Carpintería marina y materiales estructurales",
+    "0.12": "Servicio al cliente en la industria marina",
+    "0.13": "Motores marinos"
+   },
+   "notes": {
+    "0": "La mayor parte del curso es en línea, más ocho días de capacitación presencial en el campus de LMC en South Haven y en las instalaciones marinas de Macomb Community College en Warren, Michigan.",
+    "1": "El costo puede reducirse considerablemente o cubrirse por completo con fondos de Michigan Works!."
+   }
+  },
+  "apprenticeships": {
+   "name": "Programas de aprendizaje (Apprenticeships)",
+   "tagline": "Gane dinero mientras aprende",
+   "description": "Actualmente, más de 100 estudiantes de LMC participan en un programa de aprendizaje con una empresa patrocinadora. El Departamento de Capacitación de Aprendices trabaja con más de cuarenta empresas que tienen programas de aprendizaje activos y ayuda a las empresas a desarrollar nuevos programas.",
+   "courses": {
+    "0.0": "Conéctese con aprendizajes pagados a través de más de 40 empleadores locales",
+    "0.1": "Adquiera experiencia real en el trabajo mientras toma clases que apoyan su labor",
+    "0.2": "Complete sus horas de capacitación y cursos para obtener una credencial profesional",
+    "0.3": "Aplique sus créditos a un certificado o título asociado en Tecnología de Oficios Especializados",
+    "1.0": "Servicio al cliente, fabricación de troqueles, electricista, técnico de laboratorio, reparación de máquinas, maquinista, mecánico montador industrial, fabricación de modelos, fabricación de herramientas y troqueles, soldadura"
+   },
+   "notes": {
+    "0": "LMC es miembro del Registered Apprenticeship-College Consortium (RACC)."
+   }
+  }
+ }
+}

@@ -1,0 +1,114 @@
+/* Lake Michigan College — Career & Workforce Education program slideshow.
+   Brand colors and type follow the LMC Program Sheet Builder. Every slide is 1920x1080.
+   Photos are NOT drawn here: the render script places each slide's photo underneath
+   (with a slow zoom) and lays this page's transparent screenshot on top. In preview
+   mode (?preview=1) the photos are drawn here so the page can be checked in a browser. */
+
+@font-face{font-family:"Open Sans";font-weight:400;font-style:normal;src:url(../assets/fonts/open-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400;font-style:italic;src:url(../assets/fonts/open-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:600;font-style:normal;src:url(../assets/fonts/open-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:600;font-style:italic;src:url(../assets/fonts/open-sans-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-style:normal;src:url(../assets/fonts/open-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-style:italic;src:url(../assets/fonts/open-sans-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:800;font-style:normal;src:url(../assets/fonts/open-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:800;font-style:italic;src:url(../assets/fonts/open-sans-latin-800-italic.woff2) format("woff2")}
+
+:root{
+  --red:#DE1C24; --navy:#002F6C; --navy-dk:#001A3D; --sky:#96D1F2; --ink:#02040C;
+  --gray:#5F6369; --line:#C8C9C7; --paper:#F7F7F7; --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:"Open Sans",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body.preview{background:#333;padding:20px;display:flex;flex-direction:column;align-items:center;gap:20px}
+body.preview .slide{transform-origin:top left}
+p,h1,h2,h3,ul,ol{margin:0}
+.hd{font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.005em}
+
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;flex:none}
+.photo{position:absolute;background-size:cover;background-position:center;display:none}
+body.preview .photo{display:block}
+
+/* ---------- Title slide ---------- */
+.s-title .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,26,61,.94) 0%,rgba(0,26,61,.86) 46%,rgba(0,26,61,.35) 100%)}
+.s-title .wrap{position:absolute;left:140px;top:0;bottom:0;width:1180px;display:flex;flex-direction:column;justify-content:center;gap:30px;color:#fff}
+.s-title .logo{width:440px;height:auto;margin-bottom:22px}
+.eyebrow{font-size:24px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--sky)}
+.s-title h1{font-size:132px;line-height:.98}
+.s-title h1 span{color:var(--sky)}
+.s-title .sub{font-size:34px;font-weight:600;line-height:1.4;max-width:1020px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.chip{border:3px solid #fff;color:#fff;padding:10px 20px;font-size:21px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.redbar{position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--red)}
+
+/* ---------- Department slide ---------- */
+.s-dept .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,26,61,.95) 0%,rgba(0,26,61,.9) 50%,rgba(0,26,61,.45) 100%)}
+.s-dept .wrap{position:absolute;left:140px;top:60px;bottom:60px;width:1640px;display:flex;flex-direction:column;justify-content:center;gap:26px;color:#fff}
+.s-dept h1{font-size:112px;line-height:1}
+.s-dept .rule{width:110px;height:10px;background:var(--red)}
+.s-dept .wrap{overflow:hidden}
+.s-dept ul{list-style:none;padding:0;columns:2;column-gap:64px;margin-top:10px;font-size:30px}
+.s-dept ul.three{columns:3;column-gap:44px;font-size:25px}
+.s-dept li{font-size:1em;font-weight:600;line-height:1.28;padding:.22em 0 .22em 1.05em;position:relative;break-inside:avoid}
+.s-dept li::before{content:"";position:absolute;left:0;top:.62em;width:.45em;height:.45em;background:var(--red)}
+.s-dept li .cs{font-size:.72em;font-weight:700;color:var(--sky);letter-spacing:.04em;white-space:nowrap}
+.s-dept .count{font-size:28px;font-weight:600;color:var(--sky);margin-top:8px}
+.s-dept .count b{font-size:54px;font-weight:800;color:#fff;margin-right:12px;vertical-align:-6px}
+.s-dept .logo{position:absolute;right:80px;top:70px;width:300px}
+
+/* ---------- Program slide ---------- */
+.s-prog{background:transparent}
+.s-prog .rbg{position:absolute;left:760px;top:0;right:0;bottom:0;background:var(--white)}
+.s-prog .left{position:absolute;left:0;top:0;width:760px;height:1080px;color:#fff}
+.s-prog .left .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,26,61,0) 0%,rgba(0,26,61,.05) 24%,rgba(0,26,61,.82) 48%,rgba(0,26,61,.97) 62%,#001A3D 100%)}
+.s-prog .info{position:absolute;left:60px;right:56px;bottom:56px;display:flex;flex-direction:column;gap:14px}
+.dchip{align-self:flex-start;background:var(--red);color:#fff;font-size:17px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px}
+.s-prog .name{font-size:64px;line-height:1.02;margin-top:4px}
+.s-prog .name.long{font-size:54px}
+.s-prog .name.xlong{font-size:46px}
+.s-prog .orig{font-size:20px;font-weight:600;color:#C8D7EA;margin-top:-6px}
+.s-prog .cred{font-size:27px;font-weight:700;color:var(--sky);line-height:1.25}
+.s-prog .tag{font-size:23px;font-style:italic;font-weight:600;line-height:1.35}
+.s-prog .desc{font-size:20px;line-height:1.5;color:#E6ECF4;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;max-height:none}
+.s-prog .bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:10px}
+.s-prog .badges{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.badge{border:2px solid var(--sky);color:#fff;font-size:18px;font-weight:700;padding:6px 14px;border-radius:999px}
+.badge.new{background:var(--red);border-color:var(--red);border-radius:0;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.credits{font-size:19px;font-weight:600;color:#C8D7EA}
+.credits b{font-size:44px;font-weight:800;color:#fff;margin-right:8px;vertical-align:-4px}
+.qr{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.qr img{width:150px;height:150px;background:#fff;padding:8px;display:block;image-rendering:pixelated}
+.qr span{font-size:15px;font-weight:600;color:#C8D7EA;max-width:180px;text-align:center;line-height:1.25}
+
+.s-prog .right{position:absolute;left:760px;top:0;right:0;bottom:0;padding:58px 80px 0 76px;display:flex;flex-direction:column}
+.s-prog .rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
+.s-prog .rhead h2{font-size:46px;color:var(--navy);line-height:1.1}
+.s-prog .rhead .part{font-size:20px;font-weight:700;color:var(--gray);margin-left:14px;font-style:normal;text-transform:none;letter-spacing:0}
+.s-prog .rhead .rule{width:84px;height:7px;background:var(--red);margin-top:14px}
+.s-prog .rhead img{width:290px;height:auto;flex:none;margin-top:4px}
+.tables{position:relative;margin-top:34px;height:836px;display:flex;gap:56px}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.tables.one .col{flex:1 1 100%}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid var(--navy);padding:16px 0 7px;font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red);line-height:1.3}
+.col>.sh:first-child{padding-top:0}
+.sh .cr{color:var(--gray);flex:none}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:8px 0;border-bottom:1px solid #E1E2E0;font-size:21px;line-height:1.32}
+.row .t{min-width:0}
+.row .n{font-weight:700;color:var(--navy);margin-right:10px;white-space:nowrap}
+.row .c{flex:none;font-weight:800;min-width:34px;text-align:right}
+.note{font-size:16.5px;line-height:1.45;color:var(--gray);font-style:italic;padding-top:12px}
+.s-prog .foot{position:absolute;left:836px;right:80px;bottom:34px;display:flex;justify-content:space-between;font-size:17px;font-weight:600;color:var(--gray)}
+.s-prog .foot b{color:var(--navy)}
+
+/* ---------- Closing slide ---------- */
+.s-end{background:radial-gradient(ellipse at 50% 30%,#0B3D7E 0%,var(--navy) 45%,var(--navy-dk) 100%);color:#fff}
+.s-end .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.s-end .logo{width:480px;margin-bottom:28px}
+.s-end .eyebrow{color:#FF6B70}
+.s-end h1{font-size:116px;line-height:1}
+.s-end .sub{font-size:32px;font-weight:600;line-height:1.45;max-width:1300px}
+.s-end .sub b{font-weight:800;color:#fff}
+.s-end .qrs{display:flex;gap:34px;margin-top:40px;justify-content:center;max-width:1800px}
+.s-end .q{display:flex;flex-direction:column;align-items:center;gap:14px;width:210px;flex:none}
+.s-end .q img{width:166px;height:166px;background:#fff;padding:10px;border-top:8px solid var(--red);image-rendering:pixelated;box-sizing:content-box}
+.s-end .q span{font-size:21px;font-weight:700;line-height:1.3}
