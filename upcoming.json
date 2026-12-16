@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "Todd Center",
   "dates": [
-    "2026-12-14",
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
@@ -64,18 +63,19 @@
     "2027-02-11",
     "2027-02-12",
     "2027-02-13",
-    "2027-02-14"
+    "2027-02-14",
+    "2027-02-15"
   ],
   "events": [
     {
-      "date": "2026-12-14",
-      "start": "08:30",
-      "end": "12:00",
-      "title": "AI-Enhanced Business Communications: Clarity, Speed & Impact",
+      "date": "2026-12-15",
+      "start": "15:00",
+      "end": "17:00",
+      "title": "Choir party and vocal warm-up before board meeting",
       "location": "TC-1413 (Classroom)",
       "room": "TC-1413",
       "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/JVzhQJLIYsRXtyOkmF2V/li2h8lJirmbM6zRSmUaQ"
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/Hzow1iVBDpOIPQyrI1a5/nOwkVYhffyjlowhACA3F"
     },
     {
       "date": "2026-12-15",
@@ -178,5 +178,5 @@
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG23"
     }
   ],
-  "updated": "2026-12-15T02:34:26.040Z"
+  "updated": "2026-12-16T02:37:57.162Z"
 }
