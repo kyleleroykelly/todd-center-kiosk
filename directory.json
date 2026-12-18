@@ -1,6 +1,6 @@
 {
  "source": "https://www.lakemichigancollege.edu/directory",
- "count": 536,
+ "count": 537,
  "entries": [
   {
    "id": "akoo",
@@ -234,7 +234,7 @@
    "phone": "269-927-6713"
   },
   {
-   "id": "ascrima",
+   "id": "aescrima",
    "name": "Amy Scrima",
    "title": "Faculty, Psychology",
    "dept": "Arts & Sciences Education",
@@ -245,7 +245,7 @@
    "phone": "269-927-8777"
   },
   {
-   "id": "aescrima",
+   "id": "ascrima",
    "name": "Amy Scrima",
    "title": "Faculty, Psychology",
    "dept": "Arts & Sciences Education",
@@ -782,6 +782,17 @@
    "room": "A-222D",
    "email": "cbeukelman@lakemichigancollege.edu",
    "phone": "269-927-8178"
+  },
+  {
+   "id": "cclark",
+   "name": "Carson Clark",
+   "title": "Coordinator, Testing & Tutoring Services",
+   "dept": "Learning Assistance & Testing",
+   "campus": "Benton Harbor Campus",
+   "building": "Main Building",
+   "room": "",
+   "email": "cclark@lakemichigancollege.edu",
+   "phone": ""
   },
   {
    "id": "cdubina",
@@ -5899,5 +5910,5 @@
    "phone": "269-927-8133"
   }
  ],
- "updated": "2026-12-15T03:33:52.115Z"
+ "updated": "2026-12-18T13:48:57.458Z"
 }
