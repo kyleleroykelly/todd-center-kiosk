@@ -1,6 +1,6 @@
 {
  "source": "https://www.lakemichigancollege.edu/directory",
- "count": 537,
+ "count": 536,
  "entries": [
   {
    "id": "akoo",
@@ -1376,17 +1376,6 @@
    "room": "",
    "email": "dheer@lakemichigancollege.edu",
    "phone": "269-927-8137"
-  },
-  {
-   "id": "dsobieralski",
-   "name": "Dominic Sobieralski",
-   "title": "Director, EOC",
-   "dept": "Educational Opportunities Center",
-   "campus": "Benton Harbor Campus",
-   "building": "Main Building",
-   "room": "B-204A",
-   "email": "dsobieralski@lakemichigancollege.edu",
-   "phone": "269-927-8965"
   },
   {
    "id": "dschaffer",
@@ -5910,5 +5899,5 @@
    "phone": "269-927-8133"
   }
  ],
- "updated": "2026-12-18T13:48:57.458Z"
+ "updated": "2026-12-19T13:12:33.748Z"
 }
