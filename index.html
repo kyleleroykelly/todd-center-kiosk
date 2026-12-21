@@ -365,6 +365,17 @@ footer small{color:var(--muted);font-size:clamp(.85rem,1.1vw,1rem);max-width:40c
 }
 </style>
 <link rel="stylesheet" href="theme-lmc.css" id="theme-css" media="not all">
+<script>
+/* The Android app (LMC-Kiosk-Android repository) shows this same page. Only inside the app,
+   the files in app/ add the phone and tablet layouts, directions from where you are and live
+   data (see app/README.md). On the board and in a web browser none of it loads. */
+window.IN_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+if (window.IN_APP){
+  document.documentElement.classList.add("in-app");
+  document.write('<link rel="stylesheet" href="app/app.css"><script src="app/build-info.js"><\/script><script src="app/capacitor.js"><\/script>'
+    + '<script src="app/app-data.js"><\/script><script src="app/app-early.js"><\/script>');
+}
+</script>
 </head>
 <body>
 <div class="app">
@@ -1637,7 +1648,7 @@ function renderCalendar(){
 
 /* Auto-update: reload when index.html or data.js changes on the server */
 /* Kiosk version: update this and CHANGELOG.md with every release. */
-const KIOSK_VERSION = "2.19.0";
+const KIOSK_VERSION = "2.20.0";
 
 /* Look: THEME in data.js. "lmc" uses the LMC brand look of the program pages (theme-lmc.css).
    Adding ?theme=lmc or ?theme=classic to the kiosk's address overrides it, for previewing. */
@@ -1670,6 +1681,7 @@ setInterval(() => { const d = new Date(); if (d.getHours() === 3 && d.getMinutes
 /* Idle reset to attract screen */
 let idleTimer;
 function resetIdle(){
+  if (window.IN_APP) return;   // the app has no start screen to go back to
   clearTimeout(idleTimer);
   idleTimer = setTimeout(() => { goHome(); setVideoPaused(false); showAttract(); if (updatePending) location.reload(); }, IDLE_SECONDS*1000);
 }
@@ -1745,6 +1757,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 /* Full screen: browsers only allow it right after a touch, so ask on every touch
    until it sticks. A reload or a swipe out drops it; the next touch brings it back. */
 function goFullscreen(){
+  if (window.IN_APP) return;
   if (typeof KIOSK_FULLSCREEN !== "undefined" && !KIOSK_FULLSCREEN) return;
   const el = document.documentElement;
   if (document.fullscreenElement || document.webkitFullscreenElement) return;
@@ -1784,6 +1797,8 @@ goHome();
    itself stays in English; the language button comes in a later stage. */
 const PREVIEW_LANG = new URLSearchParams(location.search).get("lang");
 if (PREVIEW_LANG && PREVIEW_LANG !== "en" && STRINGS[PREVIEW_LANG]) setLang(PREVIEW_LANG);
+/* Inside the Android app only: the app's changes to the kiosk (app/app.js). */
+if (window.IN_APP) document.write('<script src="app/app.js"><\/script>');
 </script>
 </body>
 </html>

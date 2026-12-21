@@ -45,6 +45,7 @@ Current version: see `CHANGELOG.md` (also shown in the kiosk footer).
 | `qr-space-use.svg` | QR code for the space request page, shown when there are no events | Only if the link changes (make a new QR code with the same file name) |
 | `floor-ground.jpg`, `floor-second.jpg` | Todd Center floor plans (the `-turned` copies are the same plans turned 90 degrees right, used when `TODD_MAP_TURNED` is on) | Only if building plans change |
 | `scripts/` | The scripts the Actions run | Only if the LMC website changes |
+| `app/` | The Android app's changes to the kiosk: phone and tablet layouts, directions from where you are, entrance positions (`app/app-data.js`). Loads only inside the app, never on the board. See `app/README.md` | To correct an entrance, or for app features |
 
 ## Fixing the directory
 

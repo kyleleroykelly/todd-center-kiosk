@@ -8,6 +8,10 @@ Versions use MAJOR.MINOR.PATCH. The current version shows in the kiosk footer an
 
 When you release a change, update `KIOSK_VERSION`, add an entry here, and start the commit message with the version, for example `v2.0.1: fix room for Financial Aid`.
 
+## v2.20.0 (2026-12-21)
+- Groundwork for the Android app (the `LMC-Kiosk-Android` repository): a new `app/` folder with phone and tablet layouts, a "Getting there" card with walking directions in Google Maps to each building's entrance, your location on the campus map, and live data. See `app/README.md`
+- The app's files load only inside the app. On the board and in a web browser nothing changes and nothing new shows; `index.html` gained only the few lines that load them, and the idle reset and full-screen request now skip themselves inside the app
+
 ## Videos added (2026-12-16)
 - Added the new English and Spanish program slideshow videos to `media/` (`LMC_CWE_Programs_EN_1080p.mp4`, `LMC_CWE_Programs_ES_1080p.mp4`, about 13 minutes each) with their slide timing lists, and their source in `video/`. The start screen still plays the current video until `ATTRACT_VIDEO` is changed
 
