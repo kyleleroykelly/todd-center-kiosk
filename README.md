@@ -3,7 +3,7 @@
 Directory and wayfinding for Lake Michigan College. It started as a touch-screen kiosk for the Todd Center (on a Clevertouch display) and now covers people, offices and floor plans across LMC's buildings, with an Android app built from the same code.
 
 - **The board** (this repository's web page): the Todd Center kiosk, as described below.
-- **The Android app** ([kyleleroykelly/LMC-Kiosk-Android](https://github.com/kyleleroykelly/LMC-Kiosk-Android)): the same screens on phones and tablets, plus walking directions from wherever you are, events at every campus, and search across all of LMC. Its changes live in this repository's `app/` folder and load only inside the app, so the board never shows them. See `app/README.md`. Test builds are on that repository's Releases page.
+- **The Android app** ([kyleleroykelly/LMC-Kiosk-Android](https://github.com/kyleleroykelly/LMC-Kiosk-Android)): the same screens on phones and tablets, plus walking directions from wherever you are, events at every campus, and search across all of LMC. Android-specific changes are now maintained in [LMC-Kiosk-Android's `app-web/` folder](https://github.com/kyleleroykelly/LMC-Kiosk-Android/tree/main/app-web) and installed at build time. The board never loads them. See [Android integration notes](docs/notes-for-upstream-and-forks.md#android-app-capabilities-and-ownership). Test builds are on that repository's Releases page.
 
 This is Kyle Kelly's working copy, forked from [jmbenak-lmc/todd-center-kiosk](https://github.com/jmbenak-lmc/todd-center-kiosk). **Merging back or forking?** Read [docs/notes-for-upstream-and-forks.md](docs/notes-for-upstream-and-forks.md) first: it lists what changed since the fork, what is safe for the board, and the addresses written into the code.
 
@@ -49,7 +49,7 @@ Current version: see `CHANGELOG.md` (also shown in the kiosk footer).
 | `qr-space-use.svg` | QR code for the space request page, shown when there are no events | Only if the link changes (make a new QR code with the same file name) |
 | `floor-ground.jpg`, `floor-second.jpg` | Todd Center floor plans (the `-turned` copies are the same plans turned 90 degrees right, used when `TODD_MAP_TURNED` is on) | Only if building plans change |
 | `scripts/` | The scripts the Actions run | Only if the LMC website changes |
-| `app/` | The Android app's changes to the kiosk: phone and tablet layouts, directions from where you are, entrance positions (`app/app-data.js`). Loads only inside the app, never on the board. See `app/README.md` | To correct an entrance, or for app features |
+| `app/` | Legacy Android layer; current Android builds replace it with files from LMC-Kiosk-Android's `app-web/`. The kiosk's native-only loading hooks remain unchanged. | No; maintain Android-specific features in LMC-Kiosk-Android |
 
 ## Fixing the directory
 

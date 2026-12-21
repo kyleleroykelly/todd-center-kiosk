@@ -1,4 +1,6 @@
-# Android app layer
+# Android app layer (legacy)
+
+> **Current ownership:** Android app features now live in [LMC-Kiosk-Android/app-web](https://github.com/kyleleroykelly/LMC-Kiosk-Android/tree/main/app-web). New builds replace this folder at assembly time. The notes below describe the historical layer; see [the current integration notes](../docs/notes-for-upstream-and-forks.md#android-app-capabilities-and-ownership) for app capabilities and shared-code expectations.
 
 The Android app (the `LMC-Kiosk-Android` repository) shows this kiosk on phones and tablets. Its build copies this repository's files into the app, so the app and the board share one `index.html`, `data.js` and `lang.js`. A directory fix in `data.js` reaches both.
 
