@@ -36,6 +36,7 @@ Current version: see `CHANGELOG.md` (also shown in the kiosk footer).
 | `directory.json` | People and offices from the LMC website | No, updated nightly by the `Update directory` Action |
 | `events.json` | Today's Todd Center events from the LMC calendar | No, updated every 30 minutes by the `Update Todd Center events` Action |
 | `upcoming.json` | Todd Center events for about the next two months, for the Upcoming events calendar | No, updated nightly by the `Update upcoming events` Action |
+| `events-all.json`, `upcoming-all.json` | The same, for every campus, for the Android app (the board doesn't use them) | No, updated by the same two Actions |
 | `maps/` | Floor plans and room positions for the Main Building, Hanson, Welch, and South Haven | Only if building plans change |
 | `fonts/` | The Overpass font (SIL Open Font License, see `fonts/OFL.txt`) | No |
 | `manifest.webmanifest`, `icons/` | Lets the kiosk be added to the board's home screen as a full-screen app | No |

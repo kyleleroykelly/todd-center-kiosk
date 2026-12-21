@@ -9,7 +9,7 @@ The files in this folder change the kiosk for the app. They load **only inside t
 | `app-data.js` | Entrance positions for the Directions buttons, the live data addresses, the campus map's position on the globe | Yes, to correct an entrance or add a building |
 | `app.css` | Phone (upright), tablet (upright) and sideways layouts | For layout changes |
 | `app.js` | No start screen or idle reset; the "Getting there" card; your location on the campus map; the phone's own keyboard for search; tappable phone numbers, emails and links; the Android Back button | For app features |
-| `app-early.js` | Reads the directory and events from the live site while the app runs, falling back to the copy built into the app | Rarely |
+| `app-early.js` | Reads the directory and events from the live site while the app runs, falling back to the copy built into the app. For events it reads the all-campus lists (`events-all.json`, `upcoming-all.json`) | Rarely |
 
 Two more files are added by the app's build, not kept here: `app/capacitor.js` (the Android shell's page library) and `app/build-info.js` (the app's version, shown in the footer as "app 0.N.0-dev").
 
@@ -19,10 +19,15 @@ Two more files are added by the app's build, not kept here: `app/capacitor.js` (
 2. Inside the building, the kiosk's own directions and floor plan take over. On the Todd Center plans the star marks the main lobby, where those directions start.
 3. The campus map shows a blue dot where you are.
 
+## Differences from the board
+
+- Events: every event in the public LMC calendar, at any campus (the board shows only the Todd Center). Tapping an event in another building opens that building with Getting there.
+- Find a person and search always cover all of LMC; the Todd Center / All of LMC switch is hidden.
+
 The app asks for location the first time someone opens a place, and uses it only while the app is on screen. Nothing is sent anywhere: the distance is worked out on the phone, and only the destination goes to Google Maps when someone taps Directions.
 
 ## Keeping it working
 
-`app.js` wraps a few of the kiosk's functions by name: `renderDetail`, `renderMap`, `renderSearch`, `renderEvents`, `progWire`, `showProgKbd`, `ptnEmailQR` and `phoneCard`. It also uses `current`, `stack`, `go`, `back`, `goHome`, `render`, `fitMaps`, `BDIR`, `BUILDING_NAME` and `YOU_ARE_HERE`. If one of these is renamed in `index.html`, update `app.js` too. The app repository's build runs a check (`npm test`) that opens every main screen at phone and tablet sizes and fails if something is missing.
+`app.js` wraps a few of the kiosk's functions by name: `render`, `renderDetail`, `renderMap`, `renderSearch`, `renderEvents`, `eventRowHTML`, `bindEventRows`, `roomFromLocation`, `progWire`, `showProgKbd`, `ptnEmailQR` and `phoneCard`. It also uses `current`, `stack`, `go`, `back`, `goHome`, `applyStatic`, `fitMaps`, `buildingKey`, `campusOf`, `displayRoom`, `fmtTime`, `BDIR`, `BUILDING_NAME` and `YOU_ARE_HERE`. If one of these is renamed in `index.html`, update `app.js` too. The app repository's build runs a check (`npm test`) that opens every main screen at phone and tablet sizes and fails if something is missing.
 
 The first app release is English only.

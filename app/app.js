@@ -42,10 +42,16 @@ const WORDS = {
     "map.youAreHere": "Lobby",
     "dir.thisFloor": "{floor} (the entrance floor).",
     "mapinfo.campus": `<div class="dir">The blue dot shows where you are, when your phone's location is on.</div></div>`,
-    "promo.scan": "Tap here to request a space."
+    "promo.scan": "Tap here to request a space.",
+    /* The app lists everyone at LMC and events at every campus */
+    "tile.people.sub": "Faculty and staff anywhere at LMC",
+    "events.none": "No events are scheduled at LMC today.",
+    "cal.sub": "Events at every LMC campus from the public LMC calendar. Tap a day to see what's on.",
+    "cal.dayEmpty": "No events are scheduled at LMC on this day."
   }
 };
 Object.entries(WORDS).forEach(([lang, w]) => { if (STRINGS[lang]) Object.assign(STRINGS[lang], w); });
+applyStatic();   // the page's fixed wording, again with the app's changes
 
 /* On the Todd Center plans the star is where the kiosk's directions start: the lobby. */
 YOU_ARE_HERE.label = "Main lobby";
@@ -271,6 +277,49 @@ try {
   const SB = window.capacitorExports && window.capacitorExports.SystemBars;
   if (SB) SB.setStyle({style: "DARK"}).catch(() => {});   // light icons on the dark bars
 } catch (_){}
+
+/* ---------- All of LMC: no Todd Center / All of LMC switch ---------- */
+const kioskRender = render;
+render = function(){
+  if (current && (current.view === "people" || current.view === "search")) current.scope = "all";
+  kioskRender();
+};
+
+/* ---------- Events at every campus ----------
+   The app reads events-all.json (app-early.js), where a location reads like
+   "Hanson Technology Center, H-102 (Fab Lab)". Todd Center rooms open the Todd Center map
+   as on the board; events in other buildings open that building, with Getting there. */
+const kioskRoomFromLocation = roomFromLocation;
+roomFromLocation = loc => /^(Todd Center\b|TC-)/.test(loc || "") ? kioskRoomFromLocation(loc) : null;
+function eventPlace(e){
+  if (roomFromLocation(e.location)) return null;
+  const loc = e.location || "", comma = loc.indexOf(",");
+  if (comma < 0) return null;
+  const bkey = buildingKey("", loc.slice(0, comma), "");
+  if (!bkey || bkey === "todd") return null;
+  const rest = loc.slice(comma + 1).trim(), named = (rest.match(/\(([^)]+)\)\s*$/) || [])[1] || "";
+  const code = rest.replace(/\s*\([^)]*\)\s*$/, "");
+  return {bkey, room: /\d/.test(code) ? displayRoom(bkey, code) : (named || code)};
+}
+const kioskEventRowHTML = eventRowHTML;
+eventRowHTML = function(e, i){
+  let html = kioskEventRowHTML(e, i);
+  if (eventPlace(e)) html = html.replace(' noroom"', '"').replace('tabindex="-1"', "")
+    .replace(/(<div class="ev-loc">[\s\S]*?)(<\/div>)/, `$1<span class="ev-map">${t("events.map")}</span>$2`);
+  return html;
+};
+const kioskBindEventRows = bindEventRows;
+bindEventRows = function(box, list){
+  kioskBindEventRows(box, list);
+  if (!box) return;
+  box.querySelectorAll(".ev").forEach(b => {
+    const e = list[+b.dataset.ev], p = e && eventPlace(e);
+    if (!p) return;
+    const when = e.start != null ? (e.end != null ? t("events.timeRange", {start: fmtTime(e.start), end: fmtTime(e.end)}) : fmtTime(e.start)) : "";
+    b.addEventListener("click", () => go({view: "detail", item: {kind: "place", name: e.title, title: [when, e.details].filter(Boolean).join(". "),
+      bkey: p.bkey, campus: campusOf("", p.bkey), buildingName: BUILDING_NAME[p.bkey] || "", room: p.room}}));
+  });
+};
 
 /* Redraw what's on screen with the app's wording. */
 renderEvents();

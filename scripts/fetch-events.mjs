@@ -1,4 +1,6 @@
 // Pulls Todd Center events from the LMC Coursedog calendar into events.json.
+// With OUT_ALL set, the same run also writes every event in the public listing, at any
+// campus, to that file (for the Android app; the board shows only the Todd Center).
 // Runs in GitHub Actions on a schedule. Node 22+, no dependencies.
 import vm from "node:vm";
 import fs from "node:fs";
@@ -7,6 +9,20 @@ const SITE = "https://lakemichigancollege.events.prod.coursedog.com";
 const TZ = "America/Detroit";
 const DAYS_AHEAD = Number(process.env.DAYS_AHEAD || 1);   // today + tomorrow
 const OUT = process.env.OUT || "events.json";
+const OUT_ALL = process.env.OUT_ALL || "";
+/* Calendar room codes start with the building ("HANSON-H-102 (Fab Lab)"). The all-campus
+   list names the building instead: "Hanson Technology Center, H-102 (Fab Lab)". */
+const BUILDING_CODES = {TC: "Todd Center", MAIN: "Main Building", HANSON: "Hanson Technology Center", MENDEL: "Mendel Center",
+  WELCH: "Welch Center", BECKWITH: "Beckwith Hall"};
+function prettyAny(room){
+  if (!room) return "";
+  const m = room.match(/^([A-Z]+)-(.+)$/);
+  if (!m || !BUILDING_CODES[m[1]]) return room;
+  let rest = m[2];
+  const named = rest.match(/^(\S+)\s*\(([^)]+)\)\s*$/);
+  if (named && !/\d/.test(named[1])) rest = named[2];   // "BKSTBL (Bookstore Tabling)" -> "Bookstore Tabling"
+  return BUILDING_CODES[m[1]] + ", " + rest;
+}
 const isTodd = s => /^TC-|Todd Center/i.test(s || "");
 // Pause between page requests. The calendar site starts refusing requests (HTTP 405)
 // if they come too fast, so the two-month upcoming run uses a longer pause.
@@ -136,6 +152,12 @@ async function day(dateStr){
       room = await roomFor(m);
     } catch (e){ console.log(`  could not read location for "${m.eventData.name}": ${e.message}`); }
     console.log(`${dateStr} ${hhmm(m.startTime) || "all day"}  ${m.eventData.name}  @ ${room || "no location"}`);
+    if (OUT_ALL) allEvents.push({
+      date: dateStr, start: hhmm(m.startTime), end: hhmm(m.endTime),
+      title: m.eventData.name, location: prettyAny(room),
+      details: (m.eventData.description || "").replace(/\s+/g, " ").trim().slice(0, 220),
+      url: `${SITE}/events/${m.eventData.id}/${m.id}`
+    });
     if (!isTodd(room)) continue;
     const num = (room.match(/\b([12]\d{3})\b/) || [])[1] || "";
     const pretty = room.replace(/^TC-TC-/, "TC-").replace(/\(TC /, "(");
@@ -151,7 +173,7 @@ async function day(dateStr){
 
 const seenOnDay = new Map(); let described = false;
 const wanted = [...Array(DAYS_AHEAD + 1)].map((_, i) => ymd(new Date(Date.now() + i * 864e5)));
-const dates = [], events = [], failed = [];
+const dates = [], events = [], failed = [], allEvents = [];
 for (const d of wanted){
   await sleep(PAUSE_MS);
   try { events.push(...await day(d)); dates.push(d); }
@@ -167,13 +189,21 @@ if (dates.length < wanted.length / 2) throw new Error(`Only ${dates.length} of $
 const weekday = dates.some(d => { const w = new Date(d + "T12:00:00Z").getUTCDay(); return w >= 1 && w <= 5; });
 if (weekday && dates.every(d => !seenOnDay.get(d)))
   throw new Error(`No events were found anywhere on campus on ${dates.join(", ")}. The calendar page format has probably changed (see the page data line above), so ${OUT} was not updated.`);
-events.sort((a, b) => (a.date + (a.start || "")).localeCompare(b.date + (b.start || "")));
-const body = {source: SITE, building: "Todd Center", dates, events};
-let prev = null;
-try { prev = JSON.parse(fs.readFileSync(OUT, "utf8")); } catch {}
-if (prev && JSON.stringify({...prev, updated: undefined}) === JSON.stringify({...body, updated: undefined})){
-  console.log(`No changes: ${events.length} Todd Center event(s) for ${dates.join(", ")}`);
-} else {
-  fs.writeFileSync(OUT, JSON.stringify({...body, updated: new Date().toISOString()}, null, 2) + "\n");
-  console.log(`Wrote ${events.length} Todd Center event(s) for ${dates.join(", ")} to ${OUT}`);
+/* Writes a file unless only its "updated" time would change. */
+function save(file, body, what){
+  let prev = null;
+  try { prev = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
+  if (prev && JSON.stringify({...prev, updated: undefined}) === JSON.stringify({...body, updated: undefined})){
+    console.log(`No changes: ${body.events.length} ${what} for ${dates.join(", ")}`);
+  } else {
+    fs.writeFileSync(file, JSON.stringify({...body, updated: new Date().toISOString()}, null, 2) + "\n");
+    console.log(`Wrote ${body.events.length} ${what} for ${dates.join(", ")} to ${file}`);
+  }
+}
+const byTime = (a, b) => (a.date + (a.start || "")).localeCompare(b.date + (b.start || ""));
+events.sort(byTime);
+save(OUT, {source: SITE, building: "Todd Center", dates, events}, "Todd Center event(s)");
+if (OUT_ALL){
+  allEvents.sort(byTime);
+  save(OUT_ALL, {source: SITE, building: "All campuses", dates, events: allEvents}, "event(s) at all campuses");
 }

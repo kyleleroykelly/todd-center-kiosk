@@ -11,7 +11,7 @@
 
 /* ---------- Every screen size ---------- */
 html.in-app{background:var(--plate)}              /* the status and navigation bars sit on dark */
-.in-app .attract,.in-app #welcome,.in-app #help-text,.in-app .caret,.in-app #q,.in-app #kbd,.in-app #prog-kbd{display:none !important}
+.in-app #scope,.in-app #sscope,.in-app .attract,.in-app #welcome,.in-app #help-text,.in-app .caret,.in-app #q,.in-app #kbd,.in-app #prog-kbd{display:none !important}
 .in-app header{padding:.6rem 1.2rem .5rem;border-bottom-width:5px;align-items:center}
 .in-app .bldg h1{font-size:clamp(1.5rem,3vw,2.4rem)}
 .in-app .bldg p{font-size:clamp(.85rem,1.4vw,1.05rem);margin-top:.2rem}

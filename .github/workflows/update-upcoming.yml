@@ -27,15 +27,16 @@ jobs:
           DAYS_AHEAD: "62"
           OUT: upcoming.json
           PAUSE_MS: "1500"
-      - name: Save upcoming.json if it changed
+          OUT_ALL: upcoming-all.json   # every campus, for the Android app
+      - name: Save upcoming.json and upcoming-all.json if they changed
         run: |
-          if git diff --quiet -- upcoming.json && git ls-files --error-unmatch upcoming.json >/dev/null 2>&1; then
-            echo "No changes to upcoming.json"
+          if git diff --quiet -- upcoming.json upcoming-all.json && git ls-files --error-unmatch upcoming.json upcoming-all.json >/dev/null 2>&1; then
+            echo "No changes to upcoming.json or upcoming-all.json"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add upcoming.json
+          git add upcoming.json upcoming-all.json
           git commit -m "Update upcoming events"
           git pull --rebase
           git push

@@ -24,15 +24,17 @@ jobs:
           node-version: 22
       - name: Read the LMC calendar
         run: node scripts/fetch-events.mjs
-      - name: Save events.json if it changed
+        env:
+          OUT_ALL: events-all.json   # every campus, for the Android app
+      - name: Save events.json and events-all.json if they changed
         run: |
-          if git diff --quiet -- events.json && git ls-files --error-unmatch events.json >/dev/null 2>&1; then
-            echo "No changes to events.json"
+          if git diff --quiet -- events.json events-all.json && git ls-files --error-unmatch events.json events-all.json >/dev/null 2>&1; then
+            echo "No changes to events.json or events-all.json"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add events.json
+          git add events.json events-all.json
           git commit -m "Update Todd Center events"
           git pull --rebase
           git push

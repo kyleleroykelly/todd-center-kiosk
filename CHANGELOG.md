@@ -8,6 +8,11 @@ Versions use MAJOR.MINOR.PATCH. The current version shows in the kiosk footer an
 
 When you release a change, update `KIOSK_VERSION`, add an entry here, and start the commit message with the version, for example `v2.0.1: fix room for Financial Aid`.
 
+## v2.21.0 (2026-12-21)
+- The calendar Actions also save every event in the public LMC listing, at any campus, to `events-all.json` and `upcoming-all.json`, with locations like "Hanson Technology Center, H-102 (Fab Lab)". The board still shows only the Todd Center (`events.json` and `upcoming.json` are unchanged)
+- Android app: shows events at every campus; an event in another building opens that building with directions
+- Android app: no Todd Center / All of LMC switch; Find a person and every search cover all of LMC
+
 ## v2.20.0 (2026-12-21)
 - Groundwork for the Android app (the `LMC-Kiosk-Android` repository): a new `app/` folder with phone and tablet layouts, a "Getting there" card with walking directions in Google Maps to each building's entrance, your location on the campus map, and live data. See `app/README.md`
 - The app's files load only inside the app. On the board and in a web browser nothing changes and nothing new shows; `index.html` gained only the few lines that load them, and the idle reset and full-screen request now skip themselves inside the app

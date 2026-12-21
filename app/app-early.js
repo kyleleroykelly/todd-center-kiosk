@@ -21,8 +21,20 @@
     }
     return null;
   }
+  /* The app shows events at every campus: events-all.json and upcoming-all.json, which the
+     kiosk's calendar Actions write next to the board's Todd Center lists. If those can't be
+     read, the Todd Center lists are better than nothing. */
+  const ALL_CAMPUSES = /^(events|upcoming)\.json/;
+  async function tryBuiltIn(url, init){
+    try { const res = await baseFetch(url, init); return res.ok ? res : null; } catch (_){ return null; }
+  }
   window.fetch = async function(input, init){
     if (typeof input === "string" && LIVE.test(input)){
+      if (ALL_CAMPUSES.test(input)){
+        const all = input.replace(ALL_CAMPUSES, "$1-all.json");
+        const res = await tryLive(all, init) || await tryBuiltIn(all, init);
+        if (res) return res;
+      }
       const res = await tryLive(input, init);
       if (res) return res;
     }
