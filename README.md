@@ -1,6 +1,9 @@
 # Todd Center Kiosk
 
-Touch-screen directory and wayfinding kiosk for the Todd Center at Lake Michigan College, built for a Clevertouch display.
+Directory and wayfinding for Lake Michigan College. It started as a touch-screen kiosk for the Todd Center (on a Clevertouch display) and now covers people, offices and floor plans across LMC's buildings, with an Android app built from the same code.
+
+- **The board** (this repository's web page): the Todd Center kiosk, as described below.
+- **The Android app** ([kyleleroykelly/LMC-Kiosk-Android](https://github.com/kyleleroykelly/LMC-Kiosk-Android)): the same screens on phones and tablets, plus walking directions from wherever you are, events at every campus, and search across all of LMC. Its changes live in this repository's `app/` folder and load only inside the app, so the board never shows them. See `app/README.md`. Test builds are on that repository's Releases page.
 
 This is Kyle Kelly's working copy, forked from [jmbenak-lmc/todd-center-kiosk](https://github.com/jmbenak-lmc/todd-center-kiosk).
 
