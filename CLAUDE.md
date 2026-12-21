@@ -1,6 +1,6 @@
 # LMC kiosk and app
 
-Read README.md first. This repository is one half of the project:
+Read README.md first. If this repository was forked or merged from elsewhere (for example jmbenak-lmc/todd-center-kiosk), also read docs/notes-for-upstream-and-forks.md. This repository is one half of the project:
 
 - This repository: the web kiosk (Todd Center Clevertouch board) and, in `app/`, the Android app's changes to it.
 - kyleleroykelly/LMC-Kiosk-Android: the Android shell, its build (GitHub Actions, APK on the Releases page) and a phone/tablet screen check. It builds from this repository's `kyle_dev` branch. After an app-related change here, start a build there (Actions > Android test APK > Run workflow).

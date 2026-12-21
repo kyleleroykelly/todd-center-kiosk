@@ -5,7 +5,7 @@ Directory and wayfinding for Lake Michigan College. It started as a touch-screen
 - **The board** (this repository's web page): the Todd Center kiosk, as described below.
 - **The Android app** ([kyleleroykelly/LMC-Kiosk-Android](https://github.com/kyleleroykelly/LMC-Kiosk-Android)): the same screens on phones and tablets, plus walking directions from wherever you are, events at every campus, and search across all of LMC. Its changes live in this repository's `app/` folder and load only inside the app, so the board never shows them. See `app/README.md`. Test builds are on that repository's Releases page.
 
-This is Kyle Kelly's working copy, forked from [jmbenak-lmc/todd-center-kiosk](https://github.com/jmbenak-lmc/todd-center-kiosk).
+This is Kyle Kelly's working copy, forked from [jmbenak-lmc/todd-center-kiosk](https://github.com/jmbenak-lmc/todd-center-kiosk). **Merging back or forking?** Read [docs/notes-for-upstream-and-forks.md](docs/notes-for-upstream-and-forks.md) first: it lists what changed since the fork, what is safe for the board, and the addresses written into the code.
 
 | Site | Address | Built from |
 |---|---|---|
