@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-21",
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
@@ -64,27 +63,10 @@
     "2027-02-18",
     "2027-02-19",
     "2027-02-20",
-    "2027-02-21"
+    "2027-02-21",
+    "2027-02-22"
   ],
   "events": [
-    {
-      "date": "2026-12-21",
-      "start": null,
-      "end": null,
-      "title": "Final grades due by 2pm.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/aTUkgif9X04ibNyXCDwK/i8eTGlXtsxb3bDgtgdMa"
-    },
-    {
-      "date": "2026-12-21",
-      "start": "12:00",
-      "end": "18:00",
-      "title": "Maker Day",
-      "location": "Hanson Technology Center, H-102 (Fab Lab)",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/qDqzv1XHLHNCiXwrcESV/YjByLLGURV8DihNyP4sv"
-    },
     {
       "date": "2026-12-22",
       "start": null,
@@ -264,6 +246,15 @@
       "location": "Main Building, Bookstore Tabling",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/IFDwUnw24bFMHHs2JD0K/eiHRZCXERzomWUIByf7k16"
+    },
+    {
+      "date": "2027-01-05",
+      "start": "16:00",
+      "end": "17:00",
+      "title": "SALT",
+      "location": "Main Building, B-211 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/k6OxJBzSwJfawVYuDVu2/fWGxD3jhnRk1m62xoaEL"
     },
     {
       "date": "2027-01-05",
@@ -1094,6 +1085,15 @@
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/Kg4n7UDWrXjOS35Z0a5L5"
     },
     {
+      "date": "2027-02-13",
+      "start": "19:30",
+      "end": "21:00",
+      "title": "Echoes of Barcelona featuring Bryan Lubeck: A Valentine's Celebration",
+      "location": "MEND-MC-101C (Jenkins Theatre)",
+      "details": "●Looking for the perfect Valentine’s date night? This is it. ●Amazon #1 best-selling guitarist Bryan Lubeck brings back “Echoes of Barcelona” for one romantic night. It’s a mix of instrumental and vocal favorites: fiery ",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/KbpOuYBORg8Hz5aeC2KR/V0PJP0MT4uyb7dCXChGo"
+    },
+    {
       "date": "2027-02-15",
       "start": null,
       "end": null,
@@ -1164,7 +1164,34 @@
       "location": "Main Building, D-105 & MAIN-D-112",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/Kg4n7UDWrXjOS35Z0a5L6"
+    },
+    {
+      "date": "2027-02-22",
+      "start": null,
+      "end": null,
+      "title": "May/Spring 2027 graduation application due.",
+      "location": "",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/NACzO7LhnatarvEyY5bs/Y5rIgHVUkfvGUAKueuk0"
+    },
+    {
+      "date": "2027-02-22",
+      "start": null,
+      "end": null,
+      "title": "Last day to withdraw from first 7-week courses with a guaranteed “W”. Withdraw requests after this date are granted by instructor permission only.",
+      "location": "",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/VJM5y7q4IipYQYt23Dtk/uT5ckuddsVdAAWWosxUP"
+    },
+    {
+      "date": "2027-02-22",
+      "start": "17:00",
+      "end": "20:00",
+      "title": "Athletic Study Tables",
+      "location": "Main Building, D-105 & MAIN-D-112",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/dzTc9TMj1hQJwf3iXATY7"
     }
   ],
-  "updated": "2026-12-21T16:56:51.259Z"
+  "updated": "2026-12-22T14:33:42.378Z"
 }
