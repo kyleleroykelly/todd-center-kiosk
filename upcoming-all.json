@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-22",
     "2026-12-23",
     "2026-12-24",
     "2026-12-25",
@@ -64,45 +63,10 @@
     "2027-02-19",
     "2027-02-20",
     "2027-02-21",
-    "2027-02-22"
+    "2027-02-22",
+    "2027-02-23"
   ],
   "events": [
-    {
-      "date": "2026-12-22",
-      "start": null,
-      "end": null,
-      "title": "Final grades available to students online.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/VoiOMoWV73U4rY34tVti/VJAcfflO3YrCF0zBhe0T"
-    },
-    {
-      "date": "2026-12-22",
-      "start": "11:00",
-      "end": "13:00",
-      "title": "Transfer Tuesday",
-      "location": "Main Building, Bookstore Tabling",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/IFDwUnw24bFMHHs2JD0K/eiHRZCXERzomWUIByf7k14"
-    },
-    {
-      "date": "2026-12-22",
-      "start": "12:00",
-      "end": "18:00",
-      "title": "Maker Day",
-      "location": "Hanson Technology Center, H-102 (Fab Lab)",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/qDqzv1XHLHNCiXwrcESV/Uw62fokGzownyMRHkSB1"
-    },
-    {
-      "date": "2026-12-22",
-      "start": "18:00",
-      "end": "21:00",
-      "title": "Project Management Accelerator",
-      "location": "Todd Center, TC-1413 (Classroom)",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG16"
-    },
     {
       "date": "2026-12-23",
       "start": null,
@@ -1191,7 +1155,61 @@
       "location": "Main Building, D-105 & MAIN-D-112",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/dzTc9TMj1hQJwf3iXATY7"
+    },
+    {
+      "date": "2027-02-23",
+      "start": "11:00",
+      "end": "13:00",
+      "title": "Transfer Tuesday",
+      "location": "Main Building, Bookstore Tabling",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/IFDwUnw24bFMHHs2JD0K/eiHRZCXERzomWUIByf7k23"
+    },
+    {
+      "date": "2027-02-23",
+      "start": "11:30",
+      "end": "13:30",
+      "title": "Earn & Learn Employer Showcase",
+      "location": "Main Building, L-011 (Hall of Pride)",
+      "details": "Jumpstart Your Career With The Earn & Learn Internship Program Lake Michigan College’s Earn & Learn Internship Program connects students with real-world, paid internships right here in our community. Whether you're a stu",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/YrL098Rw899QVDXT8gOP/ZoTgVwBE25Ny2MRU4QGV"
+    },
+    {
+      "date": "2027-02-23",
+      "start": "11:45",
+      "end": "12:45",
+      "title": "Baumgartner Office Hours",
+      "location": "Main Building, B-307 (Computer Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/L8kziTKE9m28EUMJBGuT/pCaA2MdaLkbBtY3GpkOd13"
+    },
+    {
+      "date": "2027-02-23",
+      "start": "12:20",
+      "end": "13:30",
+      "title": "Dr. Cox Office Hours",
+      "location": "Main Building, B-310 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/pKem8j31lyZEKJu88nBt/yRazujTRDTVdLO5MQtPf13"
+    },
+    {
+      "date": "2027-02-23",
+      "start": "16:00",
+      "end": "19:00",
+      "title": "Athletic Study Tables",
+      "location": "Main Building, D-105 & MAIN-D-112",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/e5sAbHzUyuKlO3Mp2gFb7"
+    },
+    {
+      "date": "2027-02-23",
+      "start": "18:00",
+      "end": "21:00",
+      "title": "Project Management Accelerator",
+      "location": "Todd Center, TC-1413 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG25"
     }
   ],
-  "updated": "2026-12-22T14:33:42.378Z"
+  "updated": "2026-12-23T14:17:00.113Z"
 }
