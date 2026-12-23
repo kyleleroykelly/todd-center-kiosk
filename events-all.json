@@ -2,46 +2,10 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
   ],
   "events": [
-    {
-      "date": "2026-12-22",
-      "start": null,
-      "end": null,
-      "title": "Final grades available to students online.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/VoiOMoWV73U4rY34tVti/VJAcfflO3YrCF0zBhe0T"
-    },
-    {
-      "date": "2026-12-22",
-      "start": "11:00",
-      "end": "13:00",
-      "title": "Transfer Tuesday",
-      "location": "Main Building, Bookstore Tabling",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/IFDwUnw24bFMHHs2JD0K/eiHRZCXERzomWUIByf7k14"
-    },
-    {
-      "date": "2026-12-22",
-      "start": "12:00",
-      "end": "18:00",
-      "title": "Maker Day",
-      "location": "Hanson Technology Center, H-102 (Fab Lab)",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/qDqzv1XHLHNCiXwrcESV/Uw62fokGzownyMRHkSB1"
-    },
-    {
-      "date": "2026-12-22",
-      "start": "18:00",
-      "end": "21:00",
-      "title": "Project Management Accelerator",
-      "location": "Todd Center, TC-1413 (Classroom)",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG16"
-    },
     {
       "date": "2026-12-23",
       "start": null,
@@ -50,7 +14,16 @@
       "location": "",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
+    },
+    {
+      "date": "2026-12-24",
+      "start": null,
+      "end": null,
+      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
+      "location": "",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
     }
   ],
-  "updated": "2026-12-22T09:25:49.589Z"
+  "updated": "2026-12-23T11:18:00.644Z"
 }
