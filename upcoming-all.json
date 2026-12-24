@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-23",
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
@@ -64,18 +63,10 @@
     "2027-02-20",
     "2027-02-21",
     "2027-02-22",
-    "2027-02-23"
+    "2027-02-23",
+    "2027-02-24"
   ],
   "events": [
-    {
-      "date": "2026-12-23",
-      "start": null,
-      "end": null,
-      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
-    },
     {
       "date": "2026-12-24",
       "start": null,
@@ -230,6 +221,96 @@
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG18"
     },
     {
+      "date": "2027-01-06",
+      "start": "09:45",
+      "end": "10:45",
+      "title": "Health Sciences: Academic Division Meeting",
+      "location": "Main Building, C-102 (EMS/CPR)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/DM6maFK9ziJ34XLN0ey3/FI3veSbGjUB7Wzbk3QF3"
+    },
+    {
+      "date": "2027-01-06",
+      "start": "09:45",
+      "end": "10:45",
+      "title": "Arts & Sciences: Academic Division Meeting",
+      "location": "Main Building, D-105 (Fettig Lecture Hall)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/pvU6l6hTUrvU8dVMlEJg/wE28JAQZ46t42f7ZXWsD"
+    },
+    {
+      "date": "2027-01-06",
+      "start": "09:45",
+      "end": "10:45",
+      "title": "Career & Workforce Education: Academic Division Meeting",
+      "location": "Todd Center, TC-1413 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/zOsJuB2VvBdThYOb6Ky3/d12UIItpTYVW2KeVIRQB"
+    },
+    {
+      "date": "2027-01-06",
+      "start": "11:00",
+      "end": "12:00",
+      "title": "Accessibility Working Session with TLDE",
+      "location": "Main Building, D-105 (Fettig Lecture Hall)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/GJ73NQDtA5PSVRXbmHNx/xlv5RvedESF2J5tStzC8"
+    },
+    {
+      "date": "2027-01-06",
+      "start": "13:45",
+      "end": "14:45",
+      "title": "Regular and Substantive Interaction (RSI) Guidelines",
+      "location": "Main Building, D-105 (Fettig Lecture Hall)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/S6BeJEq8yXEp4GS44zPk/OrLSfDgbNYEXjAZ4wCB7"
+    },
+    {
+      "date": "2027-01-06",
+      "start": "15:00",
+      "end": "16:00",
+      "title": "Assessment Best Practices",
+      "location": "Main Building, D-105 (Fettig Lecture Hall)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/Wx54oadceFv0Ijxypi59/cBes1HsmIanXuPfv433n"
+    },
+    {
+      "date": "2027-01-07",
+      "start": "08:30",
+      "end": "09:30",
+      "title": "Functional AI Use",
+      "location": "Main Building, D-105 (Fettig Lecture Hall)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/u4Ae2UGhgDjfmNU2zrL0/IwpfApDH1FuN7zGSaNuH"
+    },
+    {
+      "date": "2027-01-07",
+      "start": "09:45",
+      "end": "10:45",
+      "title": "ClassPoint Teaching Software Training",
+      "location": "Todd Center, TC-1413 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/IMyfvoNYQaf6OtA5q8yM/CIS9ewf1zNCbXOsvAZFy"
+    },
+    {
+      "date": "2027-01-07",
+      "start": "09:45",
+      "end": "10:45",
+      "title": "Microsoft 365 Best Practices",
+      "location": "Main Building, D-105 (Fettig Lecture Hall)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/uuFZAz8XNzFaMKhhpAPp/E4xK8UxAqAVWpXneLxCN"
+    },
+    {
+      "date": "2027-01-07",
+      "start": "11:00",
+      "end": "12:00",
+      "title": "Clevertouch Training & Best Practices",
+      "location": "Todd Center, TC-1413 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/lstL20117VeYcdz0cr0x/VsPvQilnDmp43W0WmkNp"
+    },
+    {
       "date": "2027-01-08",
       "start": null,
       "end": null,
@@ -237,6 +318,24 @@
       "location": "",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AUETugGHiinncGErVYV7/IAXslMl4vZaHLW4qpMok"
+    },
+    {
+      "date": "2027-01-08",
+      "start": "09:00",
+      "end": "10:00",
+      "title": "Education Association Meeting",
+      "location": "MAIN - L-310 & L-311 (Combined Room)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/SP7lMlxrxCLYn1boK1Dx/SPyuFRAsgIPDkn1CrglT"
+    },
+    {
+      "date": "2027-01-08",
+      "start": "10:15",
+      "end": "11:15",
+      "title": "Cabinet Faculty Communication Committee Meeting",
+      "location": "MAIN - L-310 & L-311 (Combined Room)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/GrFLUazvSPb47nB11bJo/A8GojNfjaM3RNUjBCmdm"
     },
     {
       "date": "2027-01-09",
@@ -1211,5 +1310,5 @@
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG25"
     }
   ],
-  "updated": "2026-12-23T14:17:00.113Z"
+  "updated": "2026-12-24T14:20:13.720Z"
 }
