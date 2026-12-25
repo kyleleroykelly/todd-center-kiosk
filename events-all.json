@@ -2,19 +2,10 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
   ],
   "events": [
-    {
-      "date": "2026-12-24",
-      "start": null,
-      "end": null,
-      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
-    },
     {
       "date": "2026-12-25",
       "start": null,
@@ -23,7 +14,16 @@
       "location": "",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
+    },
+    {
+      "date": "2026-12-26",
+      "start": null,
+      "end": null,
+      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
+      "location": "",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
     }
   ],
-  "updated": "2026-12-24T11:17:13.185Z"
+  "updated": "2026-12-25T11:25:13.921Z"
 }
