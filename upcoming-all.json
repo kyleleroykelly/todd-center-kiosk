@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-25",
     "2026-12-26",
     "2026-12-27",
     "2026-12-28",
@@ -64,18 +63,10 @@
     "2027-02-22",
     "2027-02-23",
     "2027-02-24",
-    "2027-02-25"
+    "2027-02-25",
+    "2027-02-26"
   ],
   "events": [
-    {
-      "date": "2026-12-25",
-      "start": null,
-      "end": null,
-      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
-    },
     {
       "date": "2026-12-26",
       "start": null,
@@ -1317,7 +1308,52 @@
       "location": "Main Building, B-310 (Classroom)",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/pKem8j31lyZEKJu88nBt/yRazujTRDTVdLO5MQtPf14"
+    },
+    {
+      "date": "2027-02-26",
+      "start": null,
+      "end": null,
+      "title": "Deadline to submit admission application for classes starting March 15.",
+      "location": "",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/qAbbxLnSNkPLRFGDNRax/SIdZaw5Z2H4Pjsz5sShr"
+    },
+    {
+      "date": "2027-02-26",
+      "start": "08:00",
+      "end": "16:00",
+      "title": "Berrien RESA: GSRP Professional Development",
+      "location": "Todd Center, TC-1304/06/08 (Three Rooms Combined)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/lHYTm0FU2N5tZGb4gOGO/roRHJf2sChWsJUlumUOZ"
+    },
+    {
+      "date": "2027-02-26",
+      "start": "08:00",
+      "end": "18:00",
+      "title": "Project Management Accelerator",
+      "location": "Todd Center, TC-1413 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/wFSYKwKRbP739LCivhzW/JeTQ7g2AdxPmX4z0D3tp"
+    },
+    {
+      "date": "2027-02-26",
+      "start": "10:00",
+      "end": "12:00",
+      "title": "Athletic Study Tables",
+      "location": "Main Building, D-105 & MAIN-D-112",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/Kg4n7UDWrXjOS35Z0a5L7"
+    },
+    {
+      "date": "2027-02-26",
+      "start": "13:00",
+      "end": "17:00",
+      "title": "Softball Home Event",
+      "location": "SBALLFD (Softball Field)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/Axr9uTDhy4wr9nJdgZz8/AmNnKBLzUgAxXsY6wx3N"
     }
   ],
-  "updated": "2026-12-25T14:16:22.123Z"
+  "updated": "2026-12-26T13:41:18.740Z"
 }
