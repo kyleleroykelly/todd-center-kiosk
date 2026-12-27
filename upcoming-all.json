@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-26",
     "2026-12-27",
     "2026-12-28",
     "2026-12-29",
@@ -64,18 +63,10 @@
     "2027-02-23",
     "2027-02-24",
     "2027-02-25",
-    "2027-02-26"
+    "2027-02-26",
+    "2027-02-27"
   ],
   "events": [
-    {
-      "date": "2026-12-26",
-      "start": null,
-      "end": null,
-      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
-    },
     {
       "date": "2026-12-27",
       "start": null,
@@ -1353,7 +1344,16 @@
       "location": "SBALLFD (Softball Field)",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/Axr9uTDhy4wr9nJdgZz8/AmNnKBLzUgAxXsY6wx3N"
+    },
+    {
+      "date": "2027-02-27",
+      "start": "10:00",
+      "end": "12:00",
+      "title": "Benton Harbor Campus Tour",
+      "location": "Main Building, A-200 (Hawks Nest Second Floor)",
+      "details": "Students, families, and friends are invited to register for this FREE tour event at Lake Michigan College's main campus located in Benton Harbor, 7 miles from the Lake Michigan shoreline. See our unique classrooms and la",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/oLSOvCR6wFWnbHXFPXMe/vVqa6j5SJRnapmOvAsJe"
     }
   ],
-  "updated": "2026-12-26T13:41:18.740Z"
+  "updated": "2026-12-27T13:55:40.139Z"
 }
