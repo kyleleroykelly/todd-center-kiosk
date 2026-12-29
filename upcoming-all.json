@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-28",
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
@@ -64,18 +63,10 @@
     "2027-02-25",
     "2027-02-26",
     "2027-02-27",
-    "2027-02-28"
+    "2027-02-28",
+    "2027-03-01"
   ],
   "events": [
-    {
-      "date": "2026-12-28",
-      "start": null,
-      "end": null,
-      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
-    },
     {
       "date": "2026-12-29",
       "start": null,
@@ -1344,7 +1335,25 @@
       "location": "Main Building, A-200 (Hawks Nest Second Floor)",
       "details": "Students, families, and friends are invited to register for this FREE tour event at Lake Michigan College's main campus located in Benton Harbor, 7 miles from the Lake Michigan shoreline. See our unique classrooms and la",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/oLSOvCR6wFWnbHXFPXMe/vVqa6j5SJRnapmOvAsJe"
+    },
+    {
+      "date": "2027-03-01",
+      "start": null,
+      "end": null,
+      "title": "Mid-term grades due by 2pm for full term (14-week) courses.",
+      "location": "",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/hTuIMSlF7VkYQpSh3Lsz/NIieH8OFGXuk62pMIH9g"
+    },
+    {
+      "date": "2027-03-01",
+      "start": "17:00",
+      "end": "20:00",
+      "title": "Athletic Study Tables",
+      "location": "Main Building, D-105 & MAIN-D-112",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/dzTc9TMj1hQJwf3iXATY8"
     }
   ],
-  "updated": "2026-12-28T17:13:27.604Z"
+  "updated": "2026-12-29T15:25:29.837Z"
 }
