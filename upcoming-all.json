@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-29",
     "2026-12-30",
     "2026-12-31",
     "2027-01-01",
@@ -64,18 +63,10 @@
     "2027-02-26",
     "2027-02-27",
     "2027-02-28",
-    "2027-03-01"
+    "2027-03-01",
+    "2027-03-02"
   ],
   "events": [
-    {
-      "date": "2026-12-29",
-      "start": null,
-      "end": null,
-      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
-    },
     {
       "date": "2026-12-30",
       "start": null,
@@ -1353,7 +1344,61 @@
       "location": "Main Building, D-105 & MAIN-D-112",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/dzTc9TMj1hQJwf3iXATY8"
+    },
+    {
+      "date": "2027-03-02",
+      "start": null,
+      "end": null,
+      "title": "First 7-week courses end.",
+      "location": "",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/Nr5zCPt7ZA5ejK0Iloae/aYReZleVy9PYB6JV98I1"
+    },
+    {
+      "date": "2027-03-02",
+      "start": "11:00",
+      "end": "13:00",
+      "title": "Transfer Tuesday",
+      "location": "Main Building, Bookstore Tabling",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/IFDwUnw24bFMHHs2JD0K/eiHRZCXERzomWUIByf7k24"
+    },
+    {
+      "date": "2027-03-02",
+      "start": "11:45",
+      "end": "12:45",
+      "title": "Baumgartner Office Hours",
+      "location": "Main Building, B-307 (Computer Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/L8kziTKE9m28EUMJBGuT/pCaA2MdaLkbBtY3GpkOd15"
+    },
+    {
+      "date": "2027-03-02",
+      "start": "12:20",
+      "end": "13:30",
+      "title": "Dr. Cox Office Hours",
+      "location": "Main Building, B-310 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/pKem8j31lyZEKJu88nBt/yRazujTRDTVdLO5MQtPf15"
+    },
+    {
+      "date": "2027-03-02",
+      "start": "16:00",
+      "end": "19:00",
+      "title": "Athletic Study Tables",
+      "location": "Main Building, D-105 & MAIN-D-112",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/e5sAbHzUyuKlO3Mp2gFb8"
+    },
+    {
+      "date": "2027-03-02",
+      "start": "18:00",
+      "end": "21:00",
+      "title": "Project Management Accelerator",
+      "location": "Todd Center, TC-1413 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG26"
     }
   ],
-  "updated": "2026-12-29T15:25:29.837Z"
+  "updated": "2026-12-30T14:42:50.521Z"
 }
