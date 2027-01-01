@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2026-12-31",
     "2027-01-01",
     "2027-01-02",
     "2027-01-03",
@@ -64,18 +63,10 @@
     "2027-02-28",
     "2027-03-01",
     "2027-03-02",
-    "2027-03-03"
+    "2027-03-03",
+    "2027-03-04"
   ],
   "events": [
-    {
-      "date": "2026-12-31",
-      "start": null,
-      "end": null,
-      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
-    },
     {
       "date": "2027-01-01",
       "start": null,
@@ -1389,7 +1380,25 @@
       "location": "Todd Center, TC-1413 (Classroom)",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/LM3hUcUd3xCgf5f67uZf/onuyTPt62LdUgyxcd2HG26"
+    },
+    {
+      "date": "2027-03-04",
+      "start": "11:45",
+      "end": "12:45",
+      "title": "Baumgartner Office Hours",
+      "location": "Main Building, B-307 (Computer Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/L8kziTKE9m28EUMJBGuT/pCaA2MdaLkbBtY3GpkOd16"
+    },
+    {
+      "date": "2027-03-04",
+      "start": "12:20",
+      "end": "13:30",
+      "title": "Dr. Cox Office Hours",
+      "location": "Main Building, B-310 (Classroom)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/pKem8j31lyZEKJu88nBt/yRazujTRDTVdLO5MQtPf16"
     }
   ],
-  "updated": "2026-12-31T14:54:07.665Z"
+  "updated": "2027-01-01T15:21:06.085Z"
 }
