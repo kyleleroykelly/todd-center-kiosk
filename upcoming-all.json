@@ -2,7 +2,6 @@
   "source": "https://lakemichigancollege.events.prod.coursedog.com",
   "building": "All campuses",
   "dates": [
-    "2027-01-01",
     "2027-01-02",
     "2027-01-03",
     "2027-01-04",
@@ -64,18 +63,10 @@
     "2027-03-01",
     "2027-03-02",
     "2027-03-03",
-    "2027-03-04"
+    "2027-03-04",
+    "2027-03-05"
   ],
   "events": [
-    {
-      "date": "2027-01-01",
-      "start": null,
-      "end": null,
-      "title": "Winter break – College closed.  Normal business hours resume on Monday, January 4.",
-      "location": "",
-      "details": "",
-      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/bS3dNO2A1pkCrc1FY3GS/VEYbmOIvzgawmYzKKcxe"
-    },
     {
       "date": "2027-01-02",
       "start": null,
@@ -1398,7 +1389,43 @@
       "location": "Main Building, B-310 (Classroom)",
       "details": "",
       "url": "https://lakemichigancollege.events.prod.coursedog.com/events/pKem8j31lyZEKJu88nBt/yRazujTRDTVdLO5MQtPf16"
+    },
+    {
+      "date": "2027-03-05",
+      "start": null,
+      "end": null,
+      "title": "Last day to register for classes starting March 15.",
+      "location": "",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/tQ9V8Btc9qZ05YDzQ8M9/QSjg8ICRb0tSabzaBkSg"
+    },
+    {
+      "date": "2027-03-05",
+      "start": "10:00",
+      "end": "12:00",
+      "title": "Athletic Study Tables",
+      "location": "Main Building, D-105 & MAIN-D-112",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/AnPn34OqsKLskOV71s9t/Kg4n7UDWrXjOS35Z0a5L8"
+    },
+    {
+      "date": "2027-03-05",
+      "start": "13:00",
+      "end": "17:00",
+      "title": "Softball Home Event",
+      "location": "SBALLFD (Softball Field)",
+      "details": "",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/Axr9uTDhy4wr9nJdgZz8/ogV3KXGINqHdRUBZmo0R"
+    },
+    {
+      "date": "2027-03-05",
+      "start": "19:30",
+      "end": "21:00",
+      "title": "The Disco Circus",
+      "location": "MEND-MC-101C (Jenkins Theatre)",
+      "details": "● Turn the night into a Boogie Wonderland! The Disco Circus brings a fully immersive disco experience, live on stage. Think Studio 54 energy with live musicians, enough glitter to last a decade, and a playlist that will ",
+      "url": "https://lakemichigancollege.events.prod.coursedog.com/events/yhOJfPceiN0vtAOL718e/A3jQItlUsbcBeNOLdXkJ"
     }
   ],
-  "updated": "2027-01-01T15:21:06.085Z"
+  "updated": "2027-01-02T14:02:55.982Z"
 }
